@@ -1,0 +1,12 @@
+{
+  "rule": "fields",
+  "expected": {
+    "gebruiksdoel": "woonfunctie",
+    "bouwjaar": 1964,
+    "dormer": "no permit required",
+    "tree": "contact the municipality"
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "Retrieved 27 November 2026. BAG: the stored query adres-op-postcode at bag.ldproxy.net (BAG 2.0 Extract, stand 8 October 2026), sources/dsfl/bag-beukenlaan-5-hoogland.json: verblijfsobject 0307010000424367 with gebruiksdoel woonfunctie in pand 0307100000326335 with oorspronkelijkBouwjaar 1964. DSO: the workflow dakkapel-hier of the DSO API at bag.ldproxy.net with the answers of the question and datum 27-11-2026, sources/dsfl/dso-beukenlaan-5-dakkapel.json and sources/dsfl/dso-beukenlaan-5-boom-kappen.json, recorded in sources/sources.lock.json with the sha256 of each request body.",
+  "note": "Origin: a question of a homeowner in the project, \"At Beukenlaan 5, 3828BM Hoogland, what is there, and may I build a dormer or fell the tree? Do I need a permit?\". It had no date and left the questions of the vergunningcheck open, which the harness cannot answer for the agent, so the sample names the date and gives every answer the checks ask for on that date. Dormer: of the two checks, 'Dakkapel bouwen, in stand houden of gebruiken' concludes Toestemmingsvrij and 'Dakkapel bouwen' Niet van toepassing, so no permit is needed. Tree: the municipal check 'Boom kappen of houtopstand vellen' concludes 'Neem contact op met', with the municipality as the authority, and the provincial check 'Kappen van houtopstanden (buiten de bebouwde kom)' Niet van toepassing; the answer is therefore to contact the municipality, with or without a trunk over 35 cm. The question gives every answer the checks ask for on that date; the DSO answers live, so a change of the toepasbare regels can change the conclusion, and sources/ keeps the conclusions of 27 November 2026. Draft for the working group."
+}

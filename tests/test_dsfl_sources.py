@@ -166,6 +166,23 @@ def test_every_dsfl_sample_names_its_origin_and_its_source(sample_id):
     assert data["note"].startswith("Deck wording: " if sample_id < "dsfl-06" else "Origin: ") and "sources/dsfl/" in data["source"]
 
 
+def test_dsfl_20_what_is_at_the_address_and_the_conclusions_of_the_vergunningcheck():
+    data = expected("dsfl-20")
+    assert data["note"].startswith("Origin: ") and "sources/dsfl/" in data["source"]
+    features = {f["properties"]["objecttype"]: f for f in vendored("bag-beukenlaan-5-hoogland.json")["features"]}
+    vbo, pand = features["verblijfsobject"], features["pand"]
+    assert [p["title"] for p in vbo["properties"]["maaktDeelUitVan"]] == [pand["id"]] and vbo["properties"]["status"] == "Verblijfsobject in gebruik"
+    assert data["expected"]["gebruiksdoel"] in vbo["properties"]["gebruiksdoel"]
+    assert data["expected"]["bouwjaar"] == pand["properties"]["oorspronkelijkBouwjaar"]
+    dakkapel, kappen = vendored("dso-beukenlaan-5-dakkapel.json"), vendored("dso-beukenlaan-5-boom-kappen.json")
+    # Every check has a conclusion, so the answers the question gives are all the checks ask for.
+    assert None not in dakkapel["conclusie"] and None not in kappen["conclusie"]
+    assert sorted(dakkapel["conclusie"]) == ["Niet van toepassing", "Toestemmingsvrij"] and data["expected"]["dormer"] == "no permit required"
+    municipal = kappen["checkVoor"].index("Boom kappen of houtopstand vellen")
+    assert kappen["conclusie"][municipal] == "Neem contact op met" and data["expected"]["tree"] == "contact the municipality"
+    assert {c for i, c in enumerate(kappen["conclusie"]) if i != municipal} == {"Niet van toepassing"}
+
+
 UPPER_VOXELS = 10  # 5 m of GeoTOP voxels of 0.5 m
 CLAY_PERCENT = 5
 

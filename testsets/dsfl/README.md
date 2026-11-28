@@ -1,6 +1,6 @@
 # Test set dsfl
 
-Questions for the Dataspace Fysieke Leefomgeving, as a citizen asks them about the environment: in plain words, without knowing which registration holds the answer. `dsfl-01` to `dsfl-05` are the questions of scenario 1, "Look back at my surroundings", from the deck "Use case questions" of the use case group (14 October 2026). All of them need the BAG. `dsfl-06` to `dsfl-08` are groundwater questions. `dsfl-16` combines the BGT and GeoTOP per buurt; see [Water accumulation per buurt](#water-accumulation-per-buurt).
+Questions for the Dataspace Fysieke Leefomgeving, as a citizen asks them about the environment: in plain words, without knowing which registration holds the answer. `dsfl-01` to `dsfl-05` are the questions of scenario 1, "Look back at my surroundings", from the deck "Use case questions" of the use case group (14 October 2026). All of them need the BAG. `dsfl-06` to `dsfl-08` are groundwater questions. `dsfl-16` combines the BGT and GeoTOP per buurt; see [Water accumulation per buurt](#water-accumulation-per-buurt). `dsfl-20` asks about the rules of the Omgevingswet at an address; see [A permit at an address](#a-permit-at-an-address).
 
 | Sample | Question | Rule |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ Questions for the Dataspace Fysieke Leefomgeving, as a citizen asks them about t
 | `dsfl-17` | Welke BGT objecten kunnen verhard zijn? | `fields` with a list |
 | `dsfl-18` | Welke soorten verharding in de BGT beinvloeden wateraccumulatie? | `fields` with a list |
 | `dsfl-19` | Hoe bepaal ik met de BGT de oppervlakte van de fysieke objecten die relevant zijn voor wateraccumulatie? | `fields` with a list |
+| `dsfl-20` | At Beukenlaan 5, 3828BM Hoogland, what is there, and may I build a dormer or fell the tree? Do I need a permit? | `fields` |
 
 The deck leaves the place open ("the city I live in", "the municipality") or names Vlaardingen. Every sample uses Amersfoort. The deck wording of each BAG question is in the `note` of its `expected.json`, with the choices the sample makes where the question is open: a definition of "building", "construction" or "house", and a time window fixed at 12 November 2026.
 
@@ -74,3 +75,7 @@ Winkelcentrum Vathorst and Smallepad e.o. lie within 0.002 of each other, so ran
 Since version 1.0.13 the subsurface MCP has the tool `area-summary`, which gives the share of voxels above a probability in a polygon and a depth band in one call. Before it the server answered per point or line only: a buurt of 50 columns took 50 traces, Amersfoort about 6,400. The expected clay shares come from the OPeNDAP server at dinodata.nl, which serves the same GeoTOP version: at the centroids of Isselt-Oost, Schuilenburg-Zuid, De Baken and Laakse Tuinen its kans_2 equals the server's P(K) in each of the upper 10 voxels.
 
 The buurten (in RD and in WGS84), the clipped BGT areas per buurt and the clay probabilities of the upper 12 voxels of each column are in `sources/dsfl/` and recorded in `sources/sources.lock.json`; the GeoTOP block (25 MB) is reduced at fetch time and not kept. `tests/test_dsfl_sources.py` derives the ranking and the values again.
+
+## A permit at an address
+
+`dsfl-20`, tagged `dso`, is a question of a homeowner: what is at Beukenlaan 5, 3828BM Hoogland, and may they build a dormer or fell the tree there without a permit? What is there comes from the BAG, the answer on the permits from the vergunningcheck of the DSO, which concludes per activity once every question it asks is answered. The harness has no user to answer them, so the sample names the date, 27 November 2026, and gives every answer in the question; the original question had neither. It is made for the variant `mcp-dso-ldproxy` joined with `mcp-bag-ldproxy`. The DSO answers live and its toepasbare regels can change, so `sources/dsfl/` keeps the BAG lookup and the two checks with those answers as fetched on that date, and `tests/test_dsfl_sources.py` derives the expected answer from them. The question says that the tree goes with its roots, because the check asks whether it is uprooted ('rooien'), and only then concludes to contact the municipality; without the roots it concludes Vergunningplicht. The tree gets no permit or refusal from the check but that conclusion; whether that is the answer a user needs is for the working group to settle.
