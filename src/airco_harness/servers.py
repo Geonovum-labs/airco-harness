@@ -13,6 +13,9 @@ of tasks.py runs with its own Docker Compose setup, unchanged, with the images o
 in Git LFS; the files come from GitHub's media URL of the commit and are checked against the sha256 of their LFS
 pointer, so git-lfs is not needed. The first start restores the dump into db/data of the checkout under .ldproxy/,
 which takes minutes; a later start reuses it.
+
+up also checks the pinned files of the variants, such as the version file of the dsfl-ai catalog, and stops when
+one changed.
 """
 
 from __future__ import annotations
@@ -30,7 +33,7 @@ from pathlib import Path
 from dotenv import find_dotenv, load_dotenv
 
 from . import pinned
-from .tasks import DSFL_AI_COMMIT, DSFL_AI_REPOSITORY, LDPROXY_DB_IMAGE, LDPROXY_IMAGE, VARIANTS, McpServer, compose, url_variable
+from .tasks import DSFL_AI_COMMIT, DSFL_AI_REPOSITORY, LDPROXY_DB_IMAGE, LDPROXY_IMAGE, VARIANTS, McpServer, compose, file_changed, url_variable
 
 LDPROXY_FOLDER = ".ldproxy"
 LDPROXY_PROJECT = "airco-ldproxy"
@@ -106,6 +109,20 @@ def _start_container(server: McpServer) -> None:
     _run("docker", "run", "-d", "--name", container(server), "--platform", "linux/amd64", "-p", f"{port}:8080", "-e", concepts, server.image)
 
 
+def check_files(variants: list[str]) -> dict[str, str]:
+    """Per pinned file of the variants that does not match: why."""
+    failed = {}
+    for file in {f.url: f for v in variants for f in compose(v).files}.values():
+        try:
+            with urllib.request.urlopen(file.url, timeout=30) as response:
+                why = file_changed(file, response.read())
+        except OSError as e:
+            why = f"{file.url} does not load: {e}"
+        if why:
+            failed[file.url] = why
+    return failed
+
+
 def server_version(url: str) -> str | None:
     """The serverInfo.version a server reports on initialize; None while it does not answer."""
     request = urllib.request.Request(
@@ -139,6 +156,8 @@ def _start(servers: list[McpServer]) -> dict[str, str]:
 
 
 def up(variants: list[str], timeout: int) -> None:
+    if changed := check_files(variants):
+        raise SystemExit("\n".join(changed.values()))
     servers = needed(variants)
     if not servers:
         print("the variants need no server on the host")
