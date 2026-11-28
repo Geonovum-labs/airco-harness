@@ -13,6 +13,7 @@ For a series question they also get plot_series.
 """
 
 import os
+import shutil
 from contextlib import AsyncExitStack
 from dataclasses import asdict, dataclass, replace
 from importlib.metadata import version
@@ -65,18 +66,29 @@ def url_variable(server: McpServer) -> str:
 @dataclass(frozen=True)
 class AgentSkill:
     """A skill a variant adds: the directory at `path` in github.com/<repository> at `commit`, fetched into .skills/ when a task needs it.
-    A skill can point at directories next to its own, such as ../mim-core/; `beside` names them, and they are installed beside it."""
+    A skill can point at directories next to its own, such as ../mim-core/; `beside` names them, and they are installed beside it.
+    A directory can hold more than the skill, such as other versions of it; `only` then names the files of the skill, and only
+    they are installed."""
 
     repository: str
     commit: str
     path: str
     beside: tuple[str, ...] = ()
+    only: tuple[str, ...] = ()
 
     @property
     def directories(self) -> list[Path]:
-        """The skill's directory and those beside it, in the checkout of its commit; each is installed under its own name."""
+        """The skill's directory and those beside it, in the checkout of its commit; each is installed under its own name.
+        With `only`, the skill's directory is a copy next to the checkout with those files alone."""
         root = pinned.checkout(self.repository, self.commit, ".skills")
-        return [root / self.path, *(root / name for name in self.beside)]
+        skill = root / self.path
+        if self.only:
+            skill = root.with_name(f"{root.name}-{self.path.replace('/', '__')}-only")
+            shutil.rmtree(skill, ignore_errors=True)
+            for name in self.only:
+                (skill / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(root / self.path / name, skill / name)
+        return [skill, *(root / name for name in self.beside)]
 
     def _skill_md(self) -> tuple[dict, str]:
         _, frontmatter, instructions = (self.directories[0] / "SKILL.md").read_text(encoding="utf-8").split("---", 2)
@@ -134,6 +146,9 @@ METADATA_SKILL = AgentSkill("Bakkej/skills-metadata", "42902c7267227f229dd7778ce
 # The MIM skill at the head of branch cursor/add-experimental-model-catalog (pull request 1) of 19 November 2026, which adds an experimental
 # model catalog and the MIM ambiguities to mim-core. Its README says to copy mim-interpret together with mim-core, which the skill reads as ../mim-core/.
 MIM_SKILL = AgentSkill("Geonovum-labs/skills-mim", "34c66ee83bc9a3c234512787ea56a74501949232", "mim-interpret", beside=("mim-core",))
+# The combined skill dsfl-ai for the dsfl-ai MCP servers at tag v0.2.2 (27 November 2026), Dutch and self-contained. Its folder skills/ also
+# holds an English and an extended version and the two skills it was made from, which the agent does not get.
+DSFL_AI_SKILL = AgentSkill(DSFL_AI_REPOSITORY, "56f1f9ff2bd5b2ef5b9e016926bfa3d6885a17bd", "skills", only=("SKILL.md",))
 VARIANTS = {
     "0": Variant("The question alone: the agent finds the standard as it is published today, or not."),
     "mcp-groundwater-monitoring": Variant(
@@ -174,6 +189,12 @@ VARIANTS = {
         "Variant 0 plus the MIM interpret skill (github.com/Geonovum-labs/skills-mim) with its shared mim-core, which reads a MIM-conformant "
         "information model to interpret the data it describes: objecttypen, attribuutsoorten, waardelijsten, kardinaliteit.",
         skills=(MIM_SKILL,),
+    ),
+    # Made for the dsfl-ai servers: joined to an MCP variant, such as mcp-bgt-wijkenbuurten-subsurface+skill-mcp-bag-bgt-dso-subsurface, it takes that variant's samples.
+    "skill-mcp-bag-bgt-dso-subsurface": Variant(
+        "Variant 0 plus the skill dsfl-ai (github.com/cportele/dsfl-ai, v0.2.2), which gives the route from a question to an answer with the "
+        "dsfl-ai MCP servers (BAG, BGT, wijken en buurten, postcode areas, DSO, subsurface models, groundwater) and the pitfalls per server.",
+        skills=(DSFL_AI_SKILL,),
     ),
 }
 JOIN = "+"
@@ -419,7 +440,7 @@ def airco(
 
     Args:
       testset: Test set under testsets/.
-      variant: Variant: 0, the question alone; mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-bgt-wijkenbuurten-subsurface or mcp-dsfl-context, variant 0 plus MCP servers; skill-metadata or skill-mim, variant 0 plus a skill. Join variants with +, as in mcp-dsfl-context+skill-metadata. All but 0 for the agents inspect and claude-code.
+      variant: Variant: 0, the question alone; mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-bgt-wijkenbuurten-subsurface or mcp-dsfl-context, variant 0 plus MCP servers; skill-metadata, skill-mim or skill-mcp-bag-bgt-dso-subsurface, variant 0 plus a skill. Join variants with +, as in mcp-dsfl-context+skill-metadata. All but 0 for the agents inspect and claude-code.
       agent: model for the model without prompt or tools; inspect for Inspect's react() with web search and fetch; claude-code for Claude Code in a Docker sandbox.
       ids: Comma-separated sample ids; default the samples the variant is made for, all for variant 0.
       tags: Comma-separated tags; the samples with one of them.
