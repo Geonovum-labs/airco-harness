@@ -12,6 +12,7 @@ agents inspect and claude-code also get show_on_map, the map a user sees.
 For a series question they also get plot_series.
 """
 
+import hashlib
 import os
 import shutil
 from contextlib import AsyncExitStack
@@ -20,6 +21,7 @@ from importlib.metadata import version
 from pathlib import Path
 from typing import Literal, get_args
 
+import httpx
 import yaml
 from dotenv import find_dotenv, load_dotenv
 from inspect_ai import Task, task
@@ -56,6 +58,15 @@ class McpServer:
 def host_server(name: str, url: str, image: str, version: str, config: str = "") -> McpServer:
     """A server that runs on the host from a pinned image. Claude Code reaches it through the recording proxy, also on the host."""
     return McpServer(name, url=url, image=image, version=version, config=config)
+
+
+@dataclass(frozen=True)
+class PinnedFile:
+    """A file on the web that a variant's data depends on, such as the version file of a catalog, pinned by its sha256.
+    A run checks it first and fails when it changed, as it fails on a server that reports another version."""
+
+    url: str
+    sha256: str
 
 
 def url_variable(server: McpServer) -> str:
@@ -119,6 +130,11 @@ class Variant:
     skills: tuple[AgentSkill, ...] = ()
     # The samples the variant is made for: the default selection, which ids or tags override.
     tags: tuple[str, ...] = ()
+    # The files on the web the variant's data depends on, checked before each run.
+    files: tuple[PinnedFile, ...] = ()
+    # Data the agent has to query itself, such as GeoParquet files: only an agent with a query engine of its own takes the
+    # variant, Claude Code with its shell.
+    needs_query_engine: bool = False
 
 
 # The two servers of github.com/sjaakd serve HTTP only, for linux/amd64, so they run on the host; docs/running.md has the docker run commands.
@@ -142,6 +158,17 @@ def ldproxy_server(name: str, version: str) -> McpServer:
     """An API of the ldproxy on the host; its serverInfo.version is the date of its configuration in the repository (yymmddHHMMSS)."""
     return host_server(name, f"http://localhost:7080/{name}/mcp", LDPROXY_IMAGE, version, DSFL_AI_CONFIG)
 
+
+SUBSURFACE_MODELS = host_server("subsurface-models", "http://localhost:18082/mcp", SUBSURFACE_MODELS_IMAGE, "1.0.13")
+
+# The same data as the ldproxy servers, as a Portolan catalog of GeoParquet files in a public S3 bucket, built by
+# github.com/cportele/dsfl-ai-portolan. The bucket is not versioned, so the catalog is pinned by its versions.json, which
+# portolan push rewrites with every new build; this one is the build of commit 43135fb (21 November 2026).
+CATALOG_BUCKET = "dsfl-ai-417829795942-eu-central-1-an"
+CATALOG_URL = f"https://{CATALOG_BUCKET}.s3.eu-central-1.amazonaws.com/"
+CATALOG_VERSIONS = PinnedFile(f"{CATALOG_URL}versions.json", "02cd734d4e123c16f124da39089f2c4d901cca75b0ac10eaab9a96ce60314c4b")
+# The skill that names the catalog and says to read its AGENTS.md first: what an agent needs to know that the catalog exists.
+CATALOG_SKILL = AgentSkill("cportele/dsfl-ai-portolan", "ca333b4ff09a7f811a23b1f3d306d6294bfc4555", "skills/dsfl-ai-amersfoort-geoparquet")
 
 # The two skill repositories have no tags; each is pinned at a commit. The metadata skill at main of 20 November 2026.
 METADATA_SKILL = AgentSkill("Bakkej/skills-metadata", "42902c7267227f229dd7778ce499b9fc27133900", "skills/metadata")
@@ -178,9 +205,26 @@ VARIANTS = {
         mcp=(
             ldproxy_server("bgt", "261120115005"),
             ldproxy_server("wijkenbuurten", "261120104208"),
-            host_server("subsurface-models", "http://localhost:18082/mcp", SUBSURFACE_MODELS_IMAGE, "1.0.13"),
+            SUBSURFACE_MODELS,
         ),
         tags=("bgt",),
+    ),
+    # The subsurface models server alone, to join with a variant that gives the BGT and the CBS buurten in another form.
+    "mcp-subsurface-models": Variant(
+        "Variant 0 plus the subsurface models MCP server (github.com/sjaakd/mcp-subsurface-models) with the Amersfoort extract of GeoTOP and REGIS "
+        "in its image, on the host.",
+        mcp=(SUBSURFACE_MODELS,),
+        tags=("subsurface",),
+    ),
+    # The data of the ldproxy servers as files, for Claude Code, which queries them from its shell.
+    "bag-bgt-portolan": Variant(
+        "Variant 0 plus a skill that points at the Portolan catalog of the dsfl-ai data (github.com/cportele/dsfl-ai-portolan): BAG and BGT of "
+        "Amersfoort with history, CBS wijken en buurten 2026 and CBS postcode areas 2024, as GeoParquet in a public S3 bucket, with an AGENTS.md "
+        "per catalog and collection. The agent queries the files itself.",
+        skills=(CATALOG_SKILL,),
+        files=(CATALOG_VERSIONS,),
+        needs_query_engine=True,
+        tags=("bag", "bgt"),
     ),
     # No question is made for it yet: its tag is on no sample, so a run of it needs ids or tags.
     "mcp-dsfl-context": Variant(
@@ -227,6 +271,8 @@ def compose(variant: str) -> Variant:
         mcp=tuple(server for form in forms for server in form.mcp),
         skills=tuple(s for form in forms for s in form.skills),
         tags=tuple(dict.fromkeys(tag for form in forms for tag in form.tags)),
+        files=tuple(f for form in forms for f in form.files),
+        needs_query_engine=any(form.needs_query_engine for form in forms),
     )
 
 
@@ -234,11 +280,14 @@ def takes(variant: str, agent: AgentName) -> bool:
     """Whether the agent can be given the variant's MCP servers and skills.
 
     The agent model has no tools. Claude Code reaches an HTTP server from its sandbox, but the sandbox cannot run a stdio server's container.
+    Data the agent has to query itself needs a query engine: Claude Code has its shell, the agent inspect none.
     """
     form = compose(variant)
     if agent == "model":
         return not form.mcp and not form.skills
-    return agent == "inspect" or all(server.url for server in form.mcp)
+    if agent == "inspect":
+        return not form.needs_query_engine
+    return all(server.url for server in form.mcp)
 
 
 def samples(testset: str, variant: str, ids: list[str] | None = None, tags: list[str] | None = None) -> MemoryDataset:
@@ -404,12 +453,37 @@ def _claude_code_with_mcp(map_tool: bool, series_tool: bool, mcp: tuple[McpServe
     return execute
 
 
+def file_changed(file: PinnedFile, body: bytes) -> str | None:
+    """Why the file does not match its pin, or None when it does."""
+    found = hashlib.sha256(body).hexdigest()
+    return None if found == file.sha256 else f"{file.url} has sha256 {found}, not the pinned {file.sha256}"
+
+
+@solver
+def check_pinned_files(files: tuple[PinnedFile, ...]) -> Solver:
+    """Check the variant's files on the web before the agent starts, and record their sha256 in the sample store.
+    A file that changed or does not load raises, and Inspect fails the sample, as for a server with another version."""
+
+    async def solve(state: TaskState, generate: Generate) -> TaskState:
+        async with httpx.AsyncClient(follow_redirects=True, timeout=30) as client:
+            for file in files:
+                response = await client.get(file.url)
+                response.raise_for_status()
+                if why := file_changed(file, response.content):
+                    raise RuntimeError(why)
+        store().set("pinned_files", [asdict(file) for file in files])
+        return state
+
+    return solve
+
+
 def _setup(agent: AgentName, form: Variant):
+    checks = [check_pinned_files(form.files)] if form.files else []
     if agent != "claude-code":
-        return remember_format()
+        return chain(remember_format(), *checks) if checks else remember_format()
     from .claude_code import claude_code_setup
 
-    setup = [remember_format(), claude_code_setup([entry for s in form.skills for entry in s.installed()])]
+    setup = [remember_format(), *checks, claude_code_setup([entry for s in form.skills for entry in s.installed()])]
     return chain(*setup, *([probe_mcp_servers(form.mcp)] if form.mcp else []))
 
 
@@ -450,7 +524,7 @@ def airco(
 
     Args:
       testset: Test set under testsets/.
-      variant: Variant: 0, the question alone; mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-dso-ldproxy, mcp-bgt-wijkenbuurten-subsurface or mcp-dsfl-context, variant 0 plus MCP servers; skill-metadata, skill-mim or skill-mcp-bag-bgt-dso-subsurface, variant 0 plus a skill. Join variants with +, as in mcp-dsfl-context+skill-metadata. All but 0 for the agents inspect and claude-code.
+      variant: Variant: 0, the question alone; mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-dso-ldproxy, mcp-bgt-wijkenbuurten-subsurface, mcp-subsurface-models or mcp-dsfl-context, variant 0 plus MCP servers; skill-metadata, skill-mim or skill-mcp-bag-bgt-dso-subsurface, variant 0 plus a skill; bag-bgt-portolan, variant 0 plus a skill that points at a catalog of GeoParquet files. Join variants with +, as in mcp-dsfl-context+skill-metadata. All but 0 for the agents inspect and claude-code; bag-bgt-portolan for claude-code only.
       agent: model for the model without prompt or tools; inspect for Inspect's react() with web search and fetch; claude-code for Claude Code in a Docker sandbox.
       ids: Comma-separated sample ids; default the samples the variant is made for, all for variant 0.
       tags: Comma-separated tags; the samples with one of them.
@@ -466,6 +540,8 @@ def airco(
     if agent not in get_args(AgentName):
         raise ValueError(f"unknown agent {agent!r}; choose from {', '.join(get_args(AgentName))}")
     if not takes(variant, agent):
+        if agent == "inspect":
+            raise ValueError(f"the agent inspect has no query engine for the data of variant {variant}; only claude-code takes it")
         raise ValueError(f"the agent {agent} does not take the MCP servers or skills of variant {variant}")
     load_dotenv(find_dotenv(usecwd=True))
     register_costs()

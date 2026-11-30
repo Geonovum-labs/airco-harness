@@ -1,5 +1,6 @@
 """The airco task end to end with a scripted mock model: logging, metadata and scores, without keys or network."""
 
+import hashlib
 import json
 import re
 import sys
@@ -129,6 +130,8 @@ def test_an_mcp_variant_gives_the_server_tools_under_names_the_model_apis_accept
         "mcp": [{"name": "groundwater-monitoring", "url": "", "command": [sys.executable, str(stub)], "image": "", "version": "", "config": ""}],
         "skills": [],
         "tags": ["bro"],
+        "files": [],
+        "needs_query_engine": False,
     }
     [system] = [m for m in sample.messages if m.role == "system"]
     assert "## stub-groundwater-monitoring\nCall groundwater-monitoring.series.get for a level." in system.text
@@ -543,3 +546,33 @@ def test_the_inspect_agent_has_only_its_submit_tool_when_asked_for_the_format(tm
     [sample] = log.samples
     first, *_, last = [e for e in sample.events if e.event == "model"]
     assert "fetch" in [t.name for t in first.tools] and [t.name for t in last.tools] == ["submit"]
+
+
+def test_the_catalog_variant_points_claude_code_at_the_pinned_catalog_and_takes_the_bag_and_bgt_samples():
+    form = tasks.compose("bag-bgt-portolan")
+    [skill] = form.skills
+    assert (skill.repository, skill.path) == ("cportele/dsfl-ai-portolan", "skills/dsfl-ai-amersfoort-geoparquet")
+    assert form.mcp == () and form.files == (tasks.CATALOG_VERSIONS,) and form.needs_query_engine
+    assert tasks.CATALOG_VERSIONS.url == "https://dsfl-ai-417829795942-eu-central-1-an.s3.eu-central-1.amazonaws.com/versions.json"
+    assert tasks.takes("bag-bgt-portolan", "claude-code") and not tasks.takes("bag-bgt-portolan", "inspect") and not tasks.takes("bag-bgt-portolan", "model")
+    assert [s.id for s in tasks.samples("dsfl", "bag-bgt-portolan")] == [f"dsfl-0{n}" for n in range(1, 6)] + ["dsfl-16"]
+
+
+def test_the_agent_inspect_does_not_take_the_catalog_even_joined_with_a_server():
+    with pytest.raises(ValueError, match="the agent inspect has no query engine for the data of variant bag-bgt-portolan; only claude-code takes it"):
+        airco(testset="dsfl", variant="bag-bgt-portolan", agent="inspect")
+    joined = "bag-bgt-portolan+mcp-subsurface-models"
+    form = tasks.compose(joined)
+    assert [s.name for s in form.mcp] == ["subsurface-models"] and form.needs_query_engine
+    assert not tasks.takes(joined, "inspect") and tasks.takes(joined, "claude-code") and not tasks.takes(joined, "model")
+
+
+def test_the_subsurface_variant_gives_the_server_of_the_bgt_variant_alone():
+    assert tasks.VARIANTS["mcp-subsurface-models"].mcp == (tasks.VARIANTS["mcp-bgt-wijkenbuurten-subsurface"].mcp[2],)
+    assert "dsfl-16" in [s.id for s in tasks.samples("dsfl", "mcp-subsurface-models")]
+
+
+def test_a_pinned_file_that_changed_says_so():
+    file = tasks.PinnedFile("https://example.org/versions.json", "a" * 64)
+    assert tasks.file_changed(tasks.PinnedFile(file.url, hashlib.sha256(b"{}").hexdigest()), b"{}") is None
+    assert tasks.file_changed(file, b"{}") == f"https://example.org/versions.json has sha256 {hashlib.sha256(b'{}').hexdigest()}, not the pinned {'a' * 64}"

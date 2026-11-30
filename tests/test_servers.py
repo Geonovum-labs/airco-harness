@@ -1,5 +1,7 @@
 """airco-servers starts the host servers a measurement's variants need, and no others."""
 
+import pytest
+
 from airco_harness import servers
 
 
@@ -32,3 +34,19 @@ def test_up_starts_nothing_for_variants_without_host_servers(monkeypatch, capsys
     monkeypatch.setattr(servers.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError(f"started {a}")))
     servers.up(["0", "skill-metadata"], timeout=1)
     assert "need no server on the host" in capsys.readouterr().out
+
+
+def test_the_catalog_needs_no_server_and_joined_with_the_subsurface_variant_that_server_once():
+    assert names(["bag-bgt-portolan"]) == []
+    assert names(["bag-bgt-portolan+mcp-subsurface-models", "mcp-bgt-wijkenbuurten-subsurface"]) == [
+        "subsurface-models",
+        "bgt",
+        "wijkenbuurten",
+    ]
+
+
+def test_up_stops_before_starting_a_server_when_a_pinned_file_changed(monkeypatch):
+    monkeypatch.setattr(servers, "check_files", lambda variants: {"u": "https://example.org/versions.json has sha256 b, not the pinned a"})
+    monkeypatch.setattr(servers.subprocess, "run", lambda *a, **k: (_ for _ in ()).throw(AssertionError(f"started {a}")))
+    with pytest.raises(SystemExit, match="not the pinned a"):
+        servers.up(["bag-bgt-portolan"], timeout=1)
