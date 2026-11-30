@@ -237,6 +237,49 @@ def _geotop_clay_url() -> str:
     return f"{GEOTOP_OPENDAP}.ascii?kans_2[{xs}][{ys}][0:1:312]"
 
 
+# Beukenlaan 5, 3828BM Hoogland (gemeente Amersfoort): what is there, and the vergunningcheck of the DSO for a dormer and for felling a tree,
+# with the answers the question gives, on the date it names. The DSO answers live, so a later fetch can differ when the rules change.
+DSFL_BEUKENLAAN = "dsfl/bag-beukenlaan-5-hoogland.json"
+DSFL_DSO_DAKKAPEL = "dsfl/dso-beukenlaan-5-dakkapel.json"
+DSFL_DSO_KAPPEN = "dsfl/dso-beukenlaan-5-boom-kappen.json"
+DSO_DATE = "27-11-2026"
+DSO_DAKKAPEL_ANSWERS = {
+    666057: True,  # Komt er dakbedekking rondom de dakkapel?
+    666058: False,  # Komt de dakkapel uit boven de bestaande daknok?
+    1467220: False,  # Monument of beschermd stadsgezicht?
+    666060: False,  # Komt of ligt de dakkapel aan de voorkant van het gebouw?
+    666061: False,  # Is het dakvlak gekeerd naar openbaar toegankelijk gebied?
+    666065: True,  # Heeft de dakkapel een plat dak?
+    666066: True,  # Is de dakkapel 1,75 meter of lager?
+    666062: True,  # Afstand onderkant dakkapel tot dakvoet groter dan 0,5 m en kleiner dan 1 m?
+    666064: True,  # Afstand bovenkant dakkapel tot daknok groter dan 0,5 m?
+    666063: True,  # Afstand zijkant dakkapel tot grens van het dak groter dan 0,5 m?
+}
+DSO_KAPPEN_ANSWERS = {
+    1064215: True,  # Staat de boom op het perceel bij een woning?
+    1064222: True,  # Bent u eigenaar van het perceel?
+    1064217: True,  # Staat de boom binnen het stedelijk gebied?
+    1064218: False,  # Staat de boom in een beschermd natuurgebied?
+    1064220: False,  # Kappen of snoeien in verband met dunning of onderhoud hakhout?
+    1064221: True,  # Omtrek van de stam op 130 cm groter dan 35 cm?
+    1064216: True,  # Gaat u de boom rooien?
+    1154229: True,  # Staan alle bomen of andere beplanting op een erf of in een tuin? (provincie)
+}
+
+
+def _dakkapel_hier(activiteit: str, answers: dict[int, bool]) -> Callable[[], Post]:
+    """The workflow dakkapel-hier of the DSO API at bag.ldproxy.net, executed synchronously with the answers of the question."""
+    inputs = {
+        "postcode": "3828BM",
+        "huisnummer": "5",
+        "activiteit": activiteit,
+        "datum": DSO_DATE,
+        "antwoorden": [{"id": i, "antwoord": "true" if a else "false"} for i, a in answers.items()],
+    }
+    body = json.dumps({"inputs": inputs}, separators=(",", ":")).encode("utf-8")
+    return lambda: Post(f"{LDPROXY}/dso/processes/dakkapel-hier/execution?f=json", body, "application/json")
+
+
 # Path under sources/ to a URL, an Aggregate, a Reduced, a Derived, or a function that gives the Post (URL, body, content type). Fetched in this order.
 SOURCES: dict[str, str | Aggregate | Reduced | Derived | Callable[[], Post]] = {
     "imgeo-2.2/imgeo2.2-mim-logisch.xml": "https://raw.githubusercontent.com/Geonovum/IMGeo-dev/30d750029fc4b81998d30a95185f78ff2c314ced/mim/imgeo2.2-mim-logisch.xml",
@@ -274,6 +317,9 @@ SOURCES: dict[str, str | Aggregate | Reduced | Derived | Callable[[], Post]] = {
             },
         },
     ),
+    DSFL_BEUKENLAAN: _ldproxy("search/adres-op-postcode", postcode="3828BM", huisnummer=5, weglaten=""),
+    DSFL_DSO_DAKKAPEL: _dakkapel_hier("dakkapel", DSO_DAKKAPEL_ANSWERS),
+    DSFL_DSO_KAPPEN: _dakkapel_hier("kappen", DSO_KAPPEN_ANSWERS),
     DSFL_GEOTOP_KLEI: Reduced(_geotop_clay_url(), lambda raw: area_sources.geotop_clay_per_buurt(raw.decode("utf-8"), path(DSFL_BUURTEN).read_bytes())),
 }
 

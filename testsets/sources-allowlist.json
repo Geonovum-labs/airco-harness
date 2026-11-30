@@ -16,7 +16,7 @@
     ]
   },
   "dsfl": {
-    "note": "The registrations the dsfl questions need: the BAG, the BGT, the CBS buurten, and the BRO groundwater monitoring wells and GeoTOP. bag.ldproxy.net republishes the BAG 2.0 Extract with history, which the PDOK WFS lacks; the working group still has to confirm that it counts as authoritative. publiek.broservices.nl is the public service of the BRO and broloket.nl its public viewer. PDOK publishes the BGT and the CBS wijken en buurten; dinodata.nl serves GeoTOP over OPeNDAP and dinoloket.nl is its viewer.",
+    "note": "The registrations the dsfl questions need: the BAG, the BGT, the CBS buurten, and the BRO groundwater monitoring wells and GeoTOP. bag.ldproxy.net republishes the BAG 2.0 Extract with history, which the PDOK WFS lacks; the working group still has to confirm that it counts as authoritative. publiek.broservices.nl is the public service of the BRO and broloket.nl its public viewer. PDOK publishes the BGT and the CBS wijken en buurten; dinodata.nl serves GeoTOP over OPeNDAP and dinoloket.nl is its viewer. The DSO publishes the rules of the Omgevingswet: the Omgevingsloket and its APIs on omgevingswet.overheid.nl and the plans of the Wro on ruimtelijkeplannen.nl; bag.ldproxy.net/dso runs its workflows on those APIs.",
     "authoritative": [
       "^https?://service\\.pdok\\.nl/(lv|kadaster)/bag/",
       "^https?://api\\.pdok\\.nl/(lv|kadaster)/bag/",
@@ -29,7 +29,9 @@
       "^https?://(api|service)\\.pdok\\.nl/lv/bgt/",
       "^https?://(api|service)\\.pdok\\.nl/cbs/",
       "^https?://(www\\.)?dinodata\\.nl/opendap/",
-      "^https?://(www\\.)?dinoloket\\.nl/"
+      "^https?://(www\\.)?dinoloket\\.nl/",
+      "^https?://([a-z0-9-]+\\.)*omgevingswet\\.overheid\\.nl/",
+      "^https?://(www\\.)?ruimtelijkeplannen\\.nl/"
     ],
     "non_authoritative": []
   }

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "gebruiksdoel": {
+      "type": "string"
+    },
+    "bouwjaar": {
+      "type": "integer"
+    },
+    "dormer": {
+      "enum": ["permit required", "no permit required", "contact the municipality"]
+    },
+    "tree": {
+      "enum": ["permit required", "no permit required", "contact the municipality"]
+    }
+  },
+  "required": [
+    "gebruiksdoel",
+    "bouwjaar",
+    "dormer",
+    "tree"
+  ],
+  "additionalProperties": true
+}

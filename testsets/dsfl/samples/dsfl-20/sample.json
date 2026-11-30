@@ -1,0 +1,16 @@
+{
+  "task": "assess",
+  "standard": "dsfl",
+  "tags": [
+    "dso"
+  ],
+  "input": "On 27 November 2026, at Beukenlaan 5, 3828BM Hoogland: what is there, and may I build a dormer or fell the tree? Do I need a permit? The dormer comes at the back of the house, on a roof slope that does not face a publicly accessible area. It has a flat roof, is 1.75 m high or less, has roofing around it and does not rise above the ridge. Its bottom is more than 0.5 m and less than 1 m above the eaves, its top more than 0.5 m below the ridge, and its sides are more than 0.5 m from the edges of the roof. The house is not a monument and is not in a protected cityscape. The tree stands in the garden of the house, on my own plot, within the urban area and not in a protected nature area. Its trunk is more than 35 cm around at 1.30 m above the ground. I want to remove it with its roots, not thin it or cut it back as coppice.",
+  "format": "Now give your answer as only a JSON object with the keys \"gebruiksdoel\", the use of the object at the address as the BAG names it, \"bouwjaar\", the original construction year of its building, and \"dormer\" and \"tree\", each one of \"permit required\", \"no permit required\" or \"contact the municipality\", as you answered above. Look nothing more up.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The question of a homeowner, made deterministic: it names the date and answers every question of the vergunningcheck of the DSO for the dormer and for the tree, so the check reaches a conclusion. What is there comes from the BAG, the conclusions from the toepasbare regels of the DSO on that date. Likely failures: answering the permit questions from general knowledge (a dormer at the back is often free of a permit, so that part may pass without the DSO, but the tree depends on the rules of Amersfoort); calling the vergunningcheck without the answers the question gives, or inventing answers; reading 'Niet van toepassing' of one check as the whole answer; answering a question of the check without its toelichting, which says what it means (removing the tree with its roots is 'rooien'); taking the building year or use from the street or the neighbourhood instead of the BAG.",
+    "expected_variant": 1,
+    "location": "BAG: verblijfsobject 0307010000424367 and pand 0307100000326335; DSO: vergunningcheck (Uitvoeren services, conclusie/_bepaal) of the activities Dakkapel and HoutopstandVellen of gemeente Amersfoort and those of the Rijk and the provincie, on 27 November 2026",
+    "absence": false
+  }
+}

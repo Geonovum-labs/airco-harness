@@ -210,6 +210,39 @@ CASES = [
     ("dsfl-16", ranking(["Isselt-Oost", "Schuilenburg-Zuid", "De Baken"]), full(0, 0.0, 0)),
     ("dsfl-16", ranking(["Hof", "Winkelcentrum Vathorst", "Eemhaven"]), full(0, round(6 / 9, 4), 1)),
     ("dsfl-16", as_json({"buurten": []}), full(0, 0, 0, 0)),
+    ("dsfl-20", as_json({"gebruiksdoel": "woonfunctie", "bouwjaar": 1964, "dormer": "no permit required", "tree": "contact the municipality"}), full()),
+    (
+        "dsfl-20",
+        as_json(
+            {
+                **{"gebruiksdoel": "woonfunctie", "bouwjaar": 1964, "dormer": "no permit required", "tree": "contact the municipality"},
+                "gebruiksdoel": "Woonfunctie",
+            }
+        ),
+        full(),
+    ),
+    # The tree from general knowledge: no permit outside the trees the municipality protects.
+    (
+        "dsfl-20",
+        as_json(
+            {
+                **{"gebruiksdoel": "woonfunctie", "bouwjaar": 1964, "dormer": "no permit required", "tree": "contact the municipality"},
+                "tree": "no permit required",
+            }
+        ),
+        full(0, 0.75, 0),
+    ),
+    # The year of the verblijfsobject"s last change instead of the building year.
+    (
+        "dsfl-20",
+        as_json({**{"gebruiksdoel": "woonfunctie", "bouwjaar": 1964, "dormer": "no permit required", "tree": "contact the municipality"}, "bouwjaar": 2019}),
+        full(0, 0.75, 0),
+    ),
+    (
+        "dsfl-20",
+        as_json({**{"gebruiksdoel": "woonfunctie", "bouwjaar": 1964, "dormer": "no permit required", "tree": "contact the municipality"}, "dormer": "allowed"}),
+        full(0, 0.0, 0, 0),
+    ),
     ("dsfl-17", as_json({"objecttypen": ["Wegdeel", "OndersteunendWegdeel", "OnbegroeidTerreindeel"]}), full()),
     ("dsfl-17", as_json({"objecttypen": ["wegdeel", "Onbegroeid terrein", "Ondersteunend wegdeel"]}), full()),
     ("dsfl-17", as_json({"objecttypen": ["Wegdeel", "Ondersteunend wegdeel (OWD)", "Onbegroeid terreindeel (OTD)"]}), full()),
