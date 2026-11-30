@@ -1,0 +1,110 @@
+{
+  "2026-11-30T11-25-59-00-00_airco_SWn3pAQEGdFtTj3JYUgCyh.eval": {
+    "eval_id": "gbmBYcR7wMXSUtqFqUaCr9",
+    "run_id": "bzfWDLPWK5iGmqCugA784Z",
+    "task": "airco_harness/airco",
+    "task_id": "SWn3pAQEGdFtTj3JYUgCyh",
+    "task_version": "0.1",
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "anthropic/claude-sonnet-5-5",
+    "started_at": "2026-11-30T11:25:59+00:00",
+    "completed_at": "2026-11-30T11:46:36+00:00",
+    "primary_metric": {
+      "name": "mean",
+      "value": 0.42592592592592593,
+      "params": {}
+    }
+  },
+  "2026-11-30T11-25-59-00-00_airco_ALbkANshKgAPLx8jyE6emZ.eval": {
+    "eval_id": "4fho7HEsZQgZzmasbkCU3p",
+    "run_id": "bzfWDLPWK5iGmqCugA784Z",
+    "task": "airco_harness/airco",
+    "task_id": "ALbkANshKgAPLx8jyE6emZ",
+    "task_version": "0.1",
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "anthropic/claude-haiku-5-5",
+    "started_at": "2026-11-30T11:25:59+00:00",
+    "completed_at": "2026-11-30T11:46:11+00:00",
+    "primary_metric": {
+      "name": "mean",
+      "value": 0.27777777777777773,
+      "params": {}
+    }
+  },
+  "2026-11-30T11-25-59-00-00_airco_LBQpkmAuV7hRhjChBVUwfX.eval": {
+    "eval_id": "cNwXNhCB5PmJfHieKkWC6x",
+    "run_id": "bzfWDLPWK5iGmqCugA784Z",
+    "task": "airco_harness/airco",
+    "task_id": "LBQpkmAuV7hRhjChBVUwfX",
+    "task_version": "0.1",
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "anthropic/claude-sonnet-5-5",
+    "started_at": "2026-11-30T11:25:59+00:00",
+    "completed_at": "2026-11-30T11:32:26+00:00",
+    "primary_metric": {
+      "name": "mean",
+      "value": 0.4259259259259259,
+      "params": {}
+    }
+  },
+  "2026-11-30T11-25-59-00-00_airco_XMXUhA6rVH4eefui2haDTk.eval": {
+    "eval_id": "5BdnUcXQH2gRufMy4A3vn5",
+    "run_id": "bzfWDLPWK5iGmqCugA784Z",
+    "task": "airco_harness/airco",
+    "task_id": "XMXUhA6rVH4eefui2haDTk",
+    "task_version": "0.1",
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "anthropic/claude-sonnet-5-5",
+    "started_at": "2026-11-30T11:25:59+00:00",
+    "completed_at": "2026-11-30T11:28:47+00:00",
+    "primary_metric": {
+      "name": "mean",
+      "value": 0.07407407407407407,
+      "params": {}
+    }
+  },
+  "2026-11-30T11-25-59-00-00_airco_isWnK2ZJBVPDLxbzWbYFjj.eval": {
+    "eval_id": "m6CW9yu28YXbPbm9ZzEZzQ",
+    "run_id": "bzfWDLPWK5iGmqCugA784Z",
+    "task": "airco_harness/airco",
+    "task_id": "isWnK2ZJBVPDLxbzWbYFjj",
+    "task_version": "0.1",
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "anthropic/claude-haiku-5-5",
+    "started_at": "2026-11-30T11:25:59+00:00",
+    "completed_at": "2026-11-30T11:28:17+00:00",
+    "primary_metric": {
+      "name": "mean",
+      "value": 0.574074074074074,
+      "params": {}
+    }
+  },
+  "2026-11-30T11-25-59-00-00_airco_fXGVKohAbEGc53uJk6qkW8.eval": {
+    "eval_id": "4JDn6YERei6fBSSMx35RJs",
+    "run_id": "bzfWDLPWK5iGmqCugA784Z",
+    "task": "airco_harness/airco",
+    "task_id": "fXGVKohAbEGc53uJk6qkW8",
+    "task_version": "0.1",
+    "version": 2,
+    "status": "success",
+    "invalidated": false,
+    "model": "anthropic/claude-haiku-5-5",
+    "started_at": "2026-11-30T11:25:59+00:00",
+    "completed_at": "2026-11-30T11:27:26+00:00",
+    "primary_metric": {
+      "name": "mean",
+      "value": 0.12962962962962962,
+      "params": {}
+    }
+  }
+}

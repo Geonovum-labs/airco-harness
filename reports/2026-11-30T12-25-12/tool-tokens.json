@@ -1,0 +1,42 @@
+{
+ "06afe91dc2a8f8059ea6f2b6": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "tokens": 381,
+  "tools": 1
+ },
+ "08699e6a977da1d04e96d42a": {
+  "model": "anthropic/claude-haiku-5-5",
+  "tokens": 381,
+  "tools": 1
+ },
+ "45367b030bbab24c7c78c8ec": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "tokens": 17106,
+  "tools": 20
+ },
+ "58dfaf23ad6167f112ae799f": {
+  "model": "anthropic/claude-haiku-5-5",
+  "tokens": 3576,
+  "tools": 2
+ },
+ "73dd7d4aef397f91f51259b8": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "tokens": 6741,
+  "tools": 4
+ },
+ "9d5f638dfb7f9086f7d6a7a4": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "tokens": 3569,
+  "tools": 2
+ },
+ "c7eb57c8332e27be7c10c1aa": {
+  "model": "anthropic/claude-haiku-5-5",
+  "tokens": 6748,
+  "tools": 4
+ },
+ "f64320f835b3af49de36353f": {
+  "model": "anthropic/claude-haiku-5-5",
+  "tokens": 17106,
+  "tools": 20
+ }
+}
