@@ -444,7 +444,7 @@ def test_the_inspect_agent_loads_a_skill_with_inspects_skill_tool_and_the_report
     assert "Find the metadata that leads to the right source for the question" in loaded.text
     assert (sample.scores["source"].metadata["skills"], sample.scores["quality"].value["correct"]) == (["metadata"], 1)
     assert log.eval.metadata["variant_form"]["skills"] == [
-        {"repository": "Bakkej/skills-metadata", "commit": "42902c7267227f229dd7778ce499b9fc27133900", "path": "skills/metadata", "beside": []}
+        {"repository": "Bakkej/skills-metadata", "commit": "42902c7267227f229dd7778ce499b9fc27133900", "path": "skills/metadata", "beside": [], "only": []}
     ]
     [row] = report.runs(str(tmp_path)).to_dict("records")
     assert (row["skills"], row["skill_used"]) == ("metadata", 1.0)
@@ -463,6 +463,18 @@ def test_the_mim_skill_brings_mim_core_beside_it_and_loads_in_inspect_under_its_
     assert (form.skills[1].directories[1] / "references" / "reading-rules.md").exists()
     assert [s.for_inspect().name for s in form.skills] == ["metadata", "geonovum-mim-interpret"]
     assert [[name for name, _ in s.installed()] for s in form.skills] == [["metadata"], ["geonovum-mim-interpret", "mim-core"]]
+
+
+def test_the_dsfl_ai_skill_installs_the_combined_skill_alone_and_joins_the_samples_of_the_bgt_variant():
+    joined = "mcp-bgt-wijkenbuurten-subsurface+skill-mcp-bag-bgt-dso-subsurface"
+    form = tasks.compose(joined)
+    [skill] = form.skills
+    [directory] = skill.directories
+    assert sorted(f.name for f in directory.rglob("*") if f.is_file()) == ["SKILL.md"]
+    assert [name for name, _ in skill.installed()] == ["dsfl-ai"] and skill.for_inspect().name == "dsfl-ai"
+    assert [s.name for s in form.mcp] == ["bgt", "wijkenbuurten", "subsurface-models"]
+    assert [s.id for s in tasks.samples("dsfl", joined)] == [s.id for s in tasks.samples("dsfl", "mcp-bgt-wijkenbuurten-subsurface")]
+    assert tasks.takes(joined, "inspect") and tasks.takes(joined, "claude-code")
 
 
 def test_the_inspect_agent_offers_both_skills_of_a_joined_variant(tmp_path):
