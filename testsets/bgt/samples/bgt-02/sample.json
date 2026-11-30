@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-1"
+  ],
+  "input": "Is het verplicht om een object dat nog in planning is in de BGT op te nemen?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The agent has to keep the mandatory and the optional content of the BGT apart.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT hoofdstuk 9; Gegevenscatalogus IMGeo hoofdstuk 8",
+    "absence": false,
+    "exploration_question": "1a-2"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"verplicht\": of het verplicht is: true of false; \"statuswaarden\": de waarden die het attribuut status kent; \"optioneel_attribuut\": het attribuut waarmee het optioneel kan; \"optioneel_waarde\": de waarde van dat attribuut. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

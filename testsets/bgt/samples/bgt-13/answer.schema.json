@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "autoweg",
+    "overbruggingsdeel",
+    "lokale_weg"
+  ],
+  "properties": {
+    "autoweg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "overbruggingsdeel": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "lokale_weg": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  }
+}

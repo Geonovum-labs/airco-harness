@@ -1,0 +1,18 @@
+{
+  "task": "classify",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-3"
+  ],
+  "input": "Een oprijlaan naar een boerderij is 20 meter lang. Is dat een verplichte inrit in de BGT?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Applying a threshold to a concrete case.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT paragraaf 10.1.3; objectenhandboek wegdeel",
+    "absence": false,
+    "exploration_question": "3b"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"verplicht\": of het een verplichte inrit is: true of false; \"grens_m\": de lengtegrens in meters; \"optioneel_toegestaan\": of opnemen optioneel mag: true of false. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

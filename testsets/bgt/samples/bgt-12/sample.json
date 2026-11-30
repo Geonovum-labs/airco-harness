@@ -1,0 +1,18 @@
+{
+  "task": "assess",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-4"
+  ],
+  "input": "Een fietspad gaat over een sloot via een brug zonder voeg. Welke relatieve hoogteligging krijgt het fietspad op de brug in de BGT?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Applying the rule that water always lies at level 0.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT, afbakening overbruggingsdeel; objectenhandboek overbruggingsdeel",
+    "absence": false,
+    "exploration_question": "4a"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"relatieve_hoogteligging\": de relatieve hoogteligging van het fietspad op de brug. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

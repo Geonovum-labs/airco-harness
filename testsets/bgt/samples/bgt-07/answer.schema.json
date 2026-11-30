@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "eigen_objecttype",
+    "vrijliggend_wegdeel_functie",
+    "vrijliggend_spoor_functie",
+    "in_verkeer_wegdeel_functie",
+    "in_verkeer_spoor_functie"
+  ],
+  "properties": {
+    "eigen_objecttype": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "vrijliggend_wegdeel_functie": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "vrijliggend_spoor_functie": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "in_verkeer_wegdeel_functie": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "in_verkeer_spoor_functie": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

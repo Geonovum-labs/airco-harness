@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "verplicht_fietspad",
+    "functie",
+    "optioneel_als_fietspad"
+  ],
+  "properties": {
+    "verplicht_fietspad": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "functie": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "optioneel_als_fietspad": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

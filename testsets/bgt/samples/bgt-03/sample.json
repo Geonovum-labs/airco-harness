@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "ontwikkelaar",
+    "thema-1"
+  ],
+  "input": "Welke waarden moet mijn software verplicht toestaan voor het fysiek voorkomen van een wegdeel in de BGT?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Looking up a domain list without adding the optional refinements.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT hoofdstuk 9; Gegevenscatalogus IMGeo hoofdstuk 8",
+    "absence": false,
+    "exploration_question": "1b"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"waarden\": de waarden die verplicht toegestaan moeten worden. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

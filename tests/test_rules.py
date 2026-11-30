@@ -230,6 +230,100 @@ CASES = [
     ("dsfl-19", as_json(AREA | {"bron_oppervlakte": "attribuut"}), full(0, 0.6667, 0)),
     ("dsfl-19", as_json(AREA | {"filter_attribuut": "bgt-functie"}), full(0, 0.6667, 0)),
     ("dsfl-19", as_json(AREA | {"bron_oppervlakte": "oppervlakte"}), full(0, 0, 0, 0)),
+    # bgt: the good answer, and a mistake an agent could make.
+    ("bgt-01", as_json({"kan": True, "attribuut": "plus-status", "waarde": "plan", "verplicht": False}), full()),
+    # Planned objects are only possible through a status value that does not exist.
+    ("bgt-01", as_json({"kan": True, "attribuut": "status", "waarde": "gepland", "verplicht": False}), full(0, 0.5, 1)),
+    ("bgt-02", as_json({"verplicht": False, "statuswaarden": ["bestaand"], "optioneel_attribuut": "plus-status", "optioneel_waarde": "plan"}), full()),
+    # plan as a value of status: the mandatory and the optional content mixed up.
+    (
+        "bgt-02",
+        as_json({"verplicht": False, "statuswaarden": ["bestaand", "plan"], "optioneel_attribuut": "plus-status", "optioneel_waarde": "plan"}),
+        full(0, 1.0, 0),
+    ),
+    ("bgt-03", as_json({"waarden": ["gesloten verharding", "open verharding", "half verhard", "onverhard"]}), full()),
+    # The optional refinements fetched along with them.
+    ("bgt-03", as_json({"waarden": ["asfalt", "klinkers", "half verhard", "onverhard"]}), full(0, 0.5, 1)),
+    (
+        "bgt-04",
+        as_json(
+            {
+                "attributen": [
+                    "objectBeginTijd",
+                    "objectEindTijd",
+                    "identificatie",
+                    "tijdstipRegistratie",
+                    "eindRegistratie",
+                    "LV-publicatiedatum",
+                    "bronhouder",
+                    "inOnderzoek",
+                    "relatieveHoogteligging",
+                    "status",
+                    "plus-status",
+                ]
+            }
+        ),
+        full(),
+    ),
+    # Without the inherited attributes of the supertype.
+    ("bgt-04", as_json({"attributen": ["identificatie", "bronhouder", "status"]}), full(0, 0.2727, 0)),
+    ("bgt-05", as_json({"is_scheiding_muur": False, "objecttype": "Kunstwerkdeel", "type": "keermuur", "grens_hoogteverschil_m": 0.5}), full()),
+    # The word muur followed.
+    ("bgt-05", as_json({"is_scheiding_muur": True, "objecttype": "Scheiding", "type": "muur", "grens_hoogteverschil_m": None}), full(0, 0.0, 0)),
+    (
+        "bgt-07",
+        as_json(
+            {
+                "eigen_objecttype": False,
+                "vrijliggend_wegdeel_functie": "OV-baan",
+                "vrijliggend_spoor_functie": "tram",
+                "in_verkeer_wegdeel_functie": "rijbaan lokale weg",
+                "in_verkeer_spoor_functie": "tram",
+            }
+        ),
+        full(),
+    ),
+    (
+        "bgt-07",
+        as_json(
+            {
+                "eigen_objecttype": True,
+                "vrijliggend_wegdeel_functie": "trambaan",
+                "vrijliggend_spoor_functie": "tram",
+                "in_verkeer_wegdeel_functie": "rijbaan lokale weg",
+                "in_verkeer_spoor_functie": "tram",
+            }
+        ),
+        full(0, 0.6, 1),
+    ),
+    ("bgt-08", as_json({"verplicht_fietspad": False, "functie": "rijbaan lokale weg", "optioneel_als_fietspad": True}), full()),
+    # The fietssymbool taken as enough.
+    ("bgt-08", as_json({"verplicht_fietspad": True, "functie": "fietspad", "optioneel_als_fietspad": None}), full(0, 0.0, 0)),
+    ("bgt-09", as_json({"verplicht": False, "grens_m": 25, "optioneel_toegestaan": True}), full()),
+    ("bgt-09", as_json({"verplicht": True, "grens_m": 10, "optioneel_toegestaan": True}), full(0, 0.3333, 0)),
+    ("bgt-10", as_json({"apart_inwinnen": False, "grens_m2": 5, "optioneel_toegestaan": True}), full()),
+    ("bgt-10", as_json({"apart_inwinnen": True, "grens_m2": 1, "optioneel_toegestaan": None}), full(0, 0.0, 0)),
+    ("bgt-12", as_json({"relatieve_hoogteligging": 1}), full()),
+    ("bgt-12", as_json({"relatieve_hoogteligging": 0}), full(0, 0.0, 0)),
+    ("bgt-13", as_json({"autoweg": 0, "overbruggingsdeel": -1, "lokale_weg": -2}), full()),
+    # The rule of thumb: what lies on a bridge goes up a level.
+    ("bgt-13", as_json({"autoweg": 1, "overbruggingsdeel": 1, "lokale_weg": 0}), full(0, 0.0, 0)),
+    ("bgt-15", as_json({"nieuw_id": False, "nieuwe_versie": True, "objectBeginTijd_wijzigt": False}), full()),
+    ("bgt-15", as_json({"nieuw_id": False, "nieuwe_versie": True, "objectBeginTijd_wijzigt": True}), full(0, 0.6667, 0)),
+    ("bgt-16", as_json({"tijdzone_bericht": "UTC+1", "zomertijd_in_bericht": False, "zomertijd_in_objecttijdstippen": True}), full()),
+    # Dutch legal time everywhere.
+    ("bgt-16", as_json({"tijdzone_bericht": "Europe/Amsterdam", "zomertijd_in_bericht": True, "zomertijd_in_objecttijdstippen": True}), full(0, 0.3333, 0)),
+    ("bgt-18", as_json({"maanden": 6, "objecttype": "Overbruggingsdeel"}), full()),
+    ("bgt-18", as_json({"maanden": 18, "objecttype": "Kunstwerkdeel"}), full(0, 0.0, 0)),
+    ("bgt-19", as_json({"bronhouder_van": "Waterdeel", "beslist_bij_onenigheid": "de OOB van SVB-BGT"}), full()),
+    ("bgt-19", as_json({"bronhouder_van": "Wegdeel", "beslist_bij_onenigheid": "de gemeente"}), full(0, 0.0, 0)),
+    ("bgt-22", as_json({"objecttype": "Wegdeel", "functie": "voetpad", "relatieve_hoogteligging": 0}), full()),
+    # The BAG outline taken for the BGT pand.
+    ("bgt-22", as_json({"objecttype": "Pand", "functie": None, "relatieve_hoogteligging": 0}), full(0, 0.3333, 0)),
+    ("bgt-24", as_json({"toegestaan": False}), full()),
+    ("bgt-24", as_json({"toegestaan": True}), full(0, 0.0, 0)),
+    ("bgt-27", as_json({"versie_gegevenscatalogus_bgt": "1.2", "versie_gegevenscatalogus_imgeo": "2.2"}), full()),
+    ("bgt-27", as_json({"versie_gegevenscatalogus_bgt": "1.2", "versie_gegevenscatalogus_imgeo": "2.1.1"}), full(0, 0.5, 0)),
 ]
 
 

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "kan",
+    "attribuut",
+    "waarde",
+    "verplicht"
+  ],
+  "properties": {
+    "kan": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "attribuut": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "waarde": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verplicht": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

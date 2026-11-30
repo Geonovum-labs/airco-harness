@@ -1,0 +1,19 @@
+{
+  "rule": "fields",
+  "expected": {
+    "eigen_objecttype": false,
+    "vrijliggend_wegdeel_functie": "OV-baan",
+    "vrijliggend_spoor_functie": "tram",
+    "in_verkeer_wegdeel_functie": "rijbaan lokale weg",
+    "in_verkeer_spoor_functie": "tram"
+  },
+  "term_fields": [
+    "vrijliggend_wegdeel_functie",
+    "vrijliggend_spoor_functie",
+    "in_verkeer_wegdeel_functie",
+    "in_verkeer_spoor_functie"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Synoniemenlijst objectenhandboek; Gegevenscatalogus BGT hoofdstuk 9",
+  "note": "Expert answer: Het is geen eigen objecttype. Een vrijliggende trambaan is een Wegdeel met functie OV-baan; de rails liggen daarop als Spoor met functie tram. Een tram tussen het autoverkeer heeft geen OV-baan: daar ligt een Wegdeel met functie rijbaan lokale weg, met daarop Spoor met functie tram. Key points: geen eigen objecttype; vrijliggend: Wegdeel OV-baan plus Spoor tram; in het verkeer: Wegdeel rijbaan lokale weg plus Spoor tram."
+}

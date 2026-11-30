@@ -1,0 +1,18 @@
+{
+  "task": "coherence",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-7"
+  ],
+  "input": "Een kantoor steekt vanaf de eerste verdieping 3 meter uit over de stoep. Wat ligt er in de BGT onder die overbouw?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The difference in pand geometry between the BAG and the BGT.",
+    "expected_variant": 1,
+    "location": "Objectenhandboek pand",
+    "absence": false,
+    "exploration_question": "7c"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"objecttype\": het objecttype onder de overbouw; \"functie\": de functie ervan; \"relatieve_hoogteligging\": de relatieve hoogteligging ervan. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

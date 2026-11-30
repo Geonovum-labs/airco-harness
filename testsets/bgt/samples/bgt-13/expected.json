@@ -1,0 +1,11 @@
+{
+  "rule": "fields",
+  "expected": {
+    "autoweg": 0,
+    "overbruggingsdeel": -1,
+    "lokale_weg": -2
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT, afbakening overbruggingsdeel; bijhoudingsinstructie ongelijkvloerse kruisingen (13 oktober 2026, concept)",
+  "note": "Expert answer: 0. Er is geen voeg en beide objecten zijn wegdelen, dus de volgorde van de functies beslist. Autoweg staat vóór lokale weg en ligt óp de overbrugging: uitwerking C. De autoweg loopt door op 0, het dek krijgt -1, de pijlers en de lokale weg -2. Key points: 0; uitwerking C, omdat het object met de hoogste hiërarchie op de overbrugging ligt; dek -1, pijlers en lokale weg -2."
+}

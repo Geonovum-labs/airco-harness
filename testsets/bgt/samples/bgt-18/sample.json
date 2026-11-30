@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-6"
+  ],
+  "input": "Binnen hoeveel maanden moet een nieuw viaduct in de BGT staan?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "A table lookup after a translation step: a viaduct is an overbruggingsdeel.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT hoofdstuk 4 (tabel actualiteit, nauwkeurigheid, idealisatie)",
+    "absence": false,
+    "exploration_question": "6a"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"maanden\": het aantal maanden; \"objecttype\": het objecttype van een viaduct. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

@@ -1,0 +1,11 @@
+{
+  "rule": "fields",
+  "expected": {
+    "verplicht": false,
+    "grens_m": 25,
+    "optioneel_toegestaan": true
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT paragraaf 10.1.3; objectenhandboek wegdeel",
+  "note": "Expert answer: Nee. Een inrit is verplichte inhoud bij een lengte van meer dan 25 meter. Een kortere inrit mag optioneel worden opgenomen. Key points: nee, niet verplicht; grens: meer dan 25 meter; korter mag optioneel."
+}

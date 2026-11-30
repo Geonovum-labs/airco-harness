@@ -1,0 +1,16 @@
+{
+  "rule": "fields",
+  "expected": {
+    "is_scheiding_muur": false,
+    "objecttype": "Kunstwerkdeel",
+    "type": "keermuur",
+    "grens_hoogteverschil_m": 0.5
+  },
+  "term_fields": [
+    "objecttype",
+    "type"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT, afbakening Scheiding (beslisboom voor muren, wanden en dammen)",
+  "note": "Expert answer: Nee. Het is een scheiding tussen grond en grond, van beton, maar het maaiveld verschilt aan beide kanten meer dan 0,5 m. Volgens de beslisboom is het dan een keermuur, en dat is een Kunstwerkdeel, geen Scheiding. Key points: nee; hoogteverschil van 0,5 m of meer is bepalend; keermuur, objecttype Kunstwerkdeel."
+}

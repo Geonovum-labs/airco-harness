@@ -1,0 +1,18 @@
+{
+  "task": "mapping",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "afnemer",
+    "thema-2"
+  ],
+  "input": "Hoe heet een trambaan in de BGT?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Translating a word from practice into the formal concept of the model.",
+    "expected_variant": 1,
+    "location": "Synoniemenlijst objectenhandboek; Gegevenscatalogus BGT hoofdstuk 9",
+    "absence": false,
+    "exploration_question": "2c"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"eigen_objecttype\": of een trambaan een eigen objecttype is: true of false; \"vrijliggend_wegdeel_functie\": de functie van het Wegdeel bij een vrijliggende trambaan; \"vrijliggend_spoor_functie\": de functie van het Spoor daarop; \"in_verkeer_wegdeel_functie\": de functie van het Wegdeel bij een tram tussen het autoverkeer; \"in_verkeer_spoor_functie\": de functie van het Spoor daarop. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

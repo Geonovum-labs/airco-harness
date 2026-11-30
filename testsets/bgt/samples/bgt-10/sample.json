@@ -1,0 +1,18 @@
+{
+  "task": "classify",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-3"
+  ],
+  "input": "In een voetpad ligt een boomspiegel van 4 m². Moet ik die in de BGT apart inwinnen?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Applying a threshold without a known discussion: the calibration point next to 3b.",
+    "expected_variant": 1,
+    "location": "Objectenhandboek wegdeel",
+    "absence": false,
+    "exploration_question": "3c"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"apart_inwinnen\": of je hem apart moet inwinnen: true of false; \"grens_m2\": de oppervlaktegrens in vierkante meters; \"optioneel_toegestaan\": of apart inwinnen optioneel mag: true of false. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

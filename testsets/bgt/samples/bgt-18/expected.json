@@ -1,0 +1,13 @@
+{
+  "rule": "fields",
+  "expected": {
+    "maanden": 6,
+    "objecttype": "Overbruggingsdeel"
+  },
+  "term_fields": [
+    "objecttype"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT hoofdstuk 4 (tabel actualiteit, nauwkeurigheid, idealisatie)",
+  "note": "Expert answer: 6 maanden. Een viaduct is een overbruggingsdeel; dat heeft net als pand, wegdeel en tunneldeel een actualiteitseis van 6 maanden. Voor de meeste andere objecten is het 18. Key points: 6 maanden; een viaduct is een overbruggingsdeel."
+}

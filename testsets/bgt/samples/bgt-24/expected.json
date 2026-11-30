@@ -1,0 +1,9 @@
+{
+  "rule": "fields",
+  "expected": {
+    "toegestaan": false
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT hoofdstuk 9; IMGeo-dev issue #299",
+  "note": "Expert answer: Nee, die waarde bestaat niet. Een rotonde krijgt de rijbaanfunctie van het wegtype waar hij bij hoort. Er ligt een voorstel om rotonde toe te voegen (issue #299). Key points: nee, de waarde bestaat niet; de rotonde krijgt een bestaande rijbaanfunctie."
+}

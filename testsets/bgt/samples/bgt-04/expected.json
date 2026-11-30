@@ -1,0 +1,40 @@
+{
+  "rule": "fields",
+  "expected": {
+    "attributen": {
+      "set": [
+        "objectBeginTijd",
+        "objectEindTijd",
+        "identificatie",
+        "tijdstipRegistratie",
+        "eindRegistratie",
+        {
+          "one_of": [
+            "LV-publicatiedatum",
+            "LVpublicatiedatum",
+            "lvPublicatiedatum"
+          ]
+        },
+        "bronhouder",
+        "inOnderzoek",
+        "relatieveHoogteligging",
+        "status",
+        {
+          "one_of": [
+            "plus-status",
+            "plusStatus"
+          ]
+        }
+      ]
+    }
+  },
+  "term_fields": [
+    "attributen"
+  ],
+  "grounded_fields": [
+    "attributen"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT hoofdstuk 7 (IMGeo-Object)",
+  "note": "Expert answer: De attributen van IMGeo-Object: objectBeginTijd, objectEindTijd, identificatie, tijdstipRegistratie, eindRegistratie, LV-publicatiedatum, bronhouder, inOnderzoek, relatieveHoogteligging en status. Daarnaast staat plus-status [0-1] bij hetzelfde objecttype; dat attribuut is optioneel gevuld. Key points: de tien genoemde attributen; plus-status als optioneel attribuut."
+}

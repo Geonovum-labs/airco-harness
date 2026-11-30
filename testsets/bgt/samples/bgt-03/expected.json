@@ -1,0 +1,37 @@
+{
+  "rule": "fields",
+  "expected": {
+    "waarden": {
+      "set": [
+        {
+          "one_of": [
+            "gesloten verharding",
+            "geslotenVerharding"
+          ]
+        },
+        {
+          "one_of": [
+            "open verharding",
+            "openVerharding"
+          ]
+        },
+        {
+          "one_of": [
+            "half verhard",
+            "halfVerhard"
+          ]
+        },
+        "onverhard"
+      ]
+    }
+  },
+  "term_fields": [
+    "waarden"
+  ],
+  "grounded_fields": [
+    "waarden"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT hoofdstuk 9; Gegevenscatalogus IMGeo hoofdstuk 8",
+  "note": "Expert answer: Vier waarden voor bgt-fysiekVoorkomen: gesloten verharding, open verharding, half verhard, onverhard. Verfijningen zoals asfalt of klinkers horen in het optionele plus-fysiekVoorkomen. Key points: precies deze vier waarden; verfijningen zijn optioneel (plus-fysiekVoorkomen)."
+}

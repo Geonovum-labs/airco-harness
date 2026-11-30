@@ -1,0 +1,18 @@
+{
+  "task": "classify",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-3"
+  ],
+  "input": "Op een weg is een strook te zien, door een streep afgezet, waarin een wit fietssymbool staat. Is dat een verplicht fietspad in de BGT?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Applying a boundary rule with an exception to an everyday situation.",
+    "expected_variant": 1,
+    "location": "Objectenhandboek wegdeel; Gegevenscatalogus BGT hoofdstuk 9 (definitie fietspad)",
+    "absence": false,
+    "exploration_question": "3a"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"verplicht_fietspad\": of het een verplicht fietspad is: true of false; \"functie\": de functie die het Wegdeel dan krijgt; \"optioneel_als_fietspad\": of het optioneel als fietspad mag: true of false. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

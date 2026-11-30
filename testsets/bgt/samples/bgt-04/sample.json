@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "afnemer",
+    "thema-1"
+  ],
+  "input": "Welke attributen heeft elk BGT-object, ongeacht het type?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Inheritance: attributes that sit on the supertype, not on the object type itself.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT hoofdstuk 7 (IMGeo-Object)",
+    "absence": false,
+    "exploration_question": "1c"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"attributen\": de attributen. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

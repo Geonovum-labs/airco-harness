@@ -1,0 +1,20 @@
+{
+  "rule": "fields",
+  "expected": {
+    "bronhouder_van": "Waterdeel",
+    "beslist_bij_onenigheid": {
+      "one_of": [
+        "OOB",
+        "OOB van SVB-BGT",
+        "de OOB",
+        "de OOB van SVB-BGT"
+      ]
+    }
+  },
+  "term_fields": [
+    "bronhouder_van"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Bijhoudingsinstructie beheer en bijhouding steigers (SVB-BGT, 8 september 2026)",
+  "note": "Expert answer: Het uitgangspunt is de bronhouder van het waterdeel waarin de steiger ligt. Overdracht kan in overleg met de ontvangende bronhouder; komen ze er niet uit, dan beslist de OOB van SVB-BGT. Key points: de bronhouder van het waterdeel waarin de steiger ligt; overdracht in overleg; bij onenigheid beslist de OOB."
+}

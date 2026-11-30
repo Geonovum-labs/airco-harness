@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-6"
+  ],
+  "input": "Wie is in de BGT bronhouder van een steiger?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Knowledge from the maintenance instructions of SVB-BGT, which are not in the catalog.",
+    "expected_variant": 1,
+    "location": "Bijhoudingsinstructie beheer en bijhouding steigers (SVB-BGT, 8 september 2026)",
+    "absence": false,
+    "exploration_question": "6b"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"bronhouder_van\": het objecttype waarvan de bronhouder het uitgangspunt is; \"beslist_bij_onenigheid\": wie beslist als bronhouders het niet eens worden over overdracht. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

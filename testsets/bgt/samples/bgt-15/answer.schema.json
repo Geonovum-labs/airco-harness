@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "nieuw_id",
+    "nieuwe_versie",
+    "objectBeginTijd_wijzigt"
+  ],
+  "properties": {
+    "nieuw_id": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "nieuwe_versie": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "objectBeginTijd_wijzigt": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}
