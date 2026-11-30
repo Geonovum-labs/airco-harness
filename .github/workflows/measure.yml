@@ -13,7 +13,7 @@ on:
       testset:
         description: Test set
         type: choice
-        options: [dsfl, imgeo]
+        options: [bgt, dsfl, imgeo]
         default: dsfl
       agent_model:
         description: "Agent: model (the model alone)"
