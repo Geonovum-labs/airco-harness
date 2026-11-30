@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "apart_inwinnen",
+    "grens_m2",
+    "optioneel_toegestaan"
+  ],
+  "properties": {
+    "apart_inwinnen": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "grens_m2": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "optioneel_toegestaan": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

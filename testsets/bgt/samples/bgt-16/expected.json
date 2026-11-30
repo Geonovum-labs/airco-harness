@@ -1,0 +1,19 @@
+{
+  "rule": "fields",
+  "expected": {
+    "tijdzone_bericht": {
+      "one_of": [
+        "UTC+1",
+        "UTC+01:00",
+        "+01:00",
+        "UTC+01",
+        "GMT+1"
+      ]
+    },
+    "zomertijd_in_bericht": false,
+    "zomertijd_in_objecttijdstippen": true
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "Werkafspraak tijdzones in berichtenverkeer en formele historie (Geonovum, 2020)",
+  "note": "Expert answer: Continue UTC+1, zonder omschakeling tussen zomer- en wintertijd. Voor tijdstipRegistratie en eindRegistratie van objecten geldt juist wel de Nederlandse wettelijke tijd. Key points: continue UTC+1 voor het bericht; geen zomer- en wintertijd; objecttijdstippen volgen de Nederlandse wettelijke tijd."
+}

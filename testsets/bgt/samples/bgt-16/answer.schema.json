@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "tijdzone_bericht",
+    "zomertijd_in_bericht",
+    "zomertijd_in_objecttijdstippen"
+  ],
+  "properties": {
+    "tijdzone_bericht": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "zomertijd_in_bericht": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "zomertijd_in_objecttijdstippen": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

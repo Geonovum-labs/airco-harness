@@ -1,0 +1,15 @@
+{
+  "rule": "fields",
+  "expected": {
+    "objecttype": "Wegdeel",
+    "functie": "voetpad",
+    "relatieve_hoogteligging": 0
+  },
+  "term_fields": [
+    "objecttype",
+    "functie"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Objectenhandboek pand",
+  "note": "Expert answer: Het voetpad, op niveau 0. De BGT neemt van een pand het grondvlak op maaiveld; de BAG neemt de buitenomtrek, inclusief de overbouw. Key points: het voetpad; niveau 0. Reference date: geldig tot 1 januari 2027."
+}

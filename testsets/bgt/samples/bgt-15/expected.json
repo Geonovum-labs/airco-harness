@@ -1,0 +1,11 @@
+{
+  "rule": "fields",
+  "expected": {
+    "nieuw_id": false,
+    "nieuwe_versie": true,
+    "objectBeginTijd_wijzigt": false
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT, levensduur en historie",
+  "note": "Expert answer: Nee. Het object behoudt zijn identificatie en krijgt een nieuwe versie. De oude versie krijgt een eindRegistratie; de nieuwe een tijdstipRegistratie die daaraan gelijk is. De objectBeginTijd verandert niet. Key points: nee, zelfde ID, nieuwe versie; eindRegistratie oude versie gelijk aan tijdstipRegistratie nieuwe versie; objectBeginTijd ongewijzigd."
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "maanden",
+    "objecttype"
+  ],
+  "properties": {
+    "maanden": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "objecttype": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

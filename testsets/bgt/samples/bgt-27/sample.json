@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "afnemer",
+    "thema-10"
+  ],
+  "input": "Welke versie van de standaard BGT|IMGeo is actueel?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Whether the agent knows the current version and does not answer from outdated knowledge.",
+    "expected_variant": 1,
+    "location": "De catalogi; BGT|IMGeo-pagina Geonovum",
+    "absence": false,
+    "exploration_question": "10a"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"versie_gegevenscatalogus_bgt\": de actuele versie van de Gegevenscatalogus BGT; \"versie_gegevenscatalogus_imgeo\": de actuele versie van de Gegevenscatalogus IMGeo. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

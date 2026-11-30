@@ -1,0 +1,22 @@
+{
+  "rule": "fields",
+  "expected": {
+    "kan": true,
+    "attribuut": {
+      "one_of": [
+        "plus-status",
+        "plusStatus",
+        "plus status"
+      ]
+    },
+    "waarde": "plan",
+    "verplicht": false
+  },
+  "term_fields": [
+    "attribuut",
+    "waarde"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT hoofdstuk 9; Gegevenscatalogus IMGeo hoofdstuk 8",
+  "note": "Expert answer: Ja. Een gepland object kan optioneel worden opgenomen, met plus-status \"plan\". Key points: ja, het kan; het is optioneel; via plus-status \"plan\"."
+}

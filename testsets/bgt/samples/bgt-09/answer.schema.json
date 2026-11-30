@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "verplicht",
+    "grens_m",
+    "optioneel_toegestaan"
+  ],
+  "properties": {
+    "verplicht": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "grens_m": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "optioneel_toegestaan": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

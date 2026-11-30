@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "objecttype",
+    "functie",
+    "relatieve_hoogteligging"
+  ],
+  "properties": {
+    "objecttype": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "functie": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "relatieve_hoogteligging": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  }
+}

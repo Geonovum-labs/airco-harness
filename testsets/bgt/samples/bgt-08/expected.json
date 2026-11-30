@@ -1,0 +1,14 @@
+{
+  "rule": "fields",
+  "expected": {
+    "verplicht_fietspad": false,
+    "functie": "rijbaan lokale weg",
+    "optioneel_als_fietspad": true
+  },
+  "term_fields": [
+    "functie"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Objectenhandboek wegdeel; Gegevenscatalogus BGT hoofdstuk 9 (definitie fietspad)",
+  "note": "Expert answer: Nee. Oranje asfalt ontbreekt, dus het blijft Wegdeel met functie rijbaan lokale weg. Voor het fietspad is een uitzondering gemaakt op de regel over belijning, kleur en symboliek, maar die geldt alleen voor een oranje strook met wit fietssymbool. Optioneel mag de strook als fietspad worden opgenomen. Key points: nee, niet verplicht; de oranje kleur ontbreekt; blijft rijbaan lokale weg; mag optioneel als fietspad."
+}

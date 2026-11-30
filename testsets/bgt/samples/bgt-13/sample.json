@@ -1,0 +1,18 @@
+{
+  "task": "assess",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-4"
+  ],
+  "input": "Een autoweg gaat via een viaduct zonder voeg over een lokale weg. Welke relatieve hoogteligging krijgt de autoweg op het viaduct in de BGT?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Applying a rule of several steps where the rule of thumb fails: a guess is wrong here.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT, afbakening overbruggingsdeel; bijhoudingsinstructie ongelijkvloerse kruisingen (13 oktober 2026, concept)",
+    "absence": false,
+    "exploration_question": "4b"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"autoweg\": de relatieve hoogteligging van de autoweg op het viaduct; \"overbruggingsdeel\": die van het dek van het viaduct; \"lokale_weg\": die van de lokale weg eronder. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

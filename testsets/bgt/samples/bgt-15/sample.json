@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "ontwikkelaar",
+    "thema-5"
+  ],
+  "input": "De geometrie van een wegdeel in de BGT wijzigt, verder niets. Moet mijn software een nieuw object-ID uitgeven?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The basic rule of formal history, which is fully in the catalog.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT, levensduur en historie",
+    "absence": false,
+    "exploration_question": "5a"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"nieuw_id\": of de software een nieuw object-ID moet uitgeven: true of false; \"nieuwe_versie\": of het object een nieuwe versie krijgt: true of false; \"objectBeginTijd_wijzigt\": of objectBeginTijd verandert: true of false. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "ontwikkelaar",
+    "thema-5"
+  ],
+  "input": "Ik bouw het berichtenverkeer met de Landelijke Voorziening BGT. In welke tijdzone moet het tijdstip van een bericht staan?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Whether the agent uses the working agreements as a source and keeps two time regimes apart.",
+    "expected_variant": 1,
+    "location": "Werkafspraak tijdzones in berichtenverkeer en formele historie (Geonovum, 2020)",
+    "absence": false,
+    "exploration_question": "5b"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"tijdzone_bericht\": de tijdzone van het tijdstip van een bericht, als UTC-verschil; \"zomertijd_in_bericht\": of het bericht omschakelt naar zomertijd: true of false; \"zomertijd_in_objecttijdstippen\": of tijdstipRegistratie en eindRegistratie van objecten wel de zomertijd volgen: true of false. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

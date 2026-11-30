@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "versie_gegevenscatalogus_bgt",
+    "versie_gegevenscatalogus_imgeo"
+  ],
+  "properties": {
+    "versie_gegevenscatalogus_bgt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "versie_gegevenscatalogus_imgeo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

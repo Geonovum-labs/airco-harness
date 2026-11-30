@@ -1,0 +1,18 @@
+{
+  "task": "classify",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-2"
+  ],
+  "input": "Een betonnen muur houdt de grond van een hoger gelegen tuin tegen; het hoogteverschil is een meter. Is dat in de BGT een Scheiding van het type muur?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "A decision tree of several steps whose outcome is another object type than the word muur suggests.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT, afbakening Scheiding (beslisboom voor muren, wanden en dammen)",
+    "absence": false,
+    "exploration_question": "2a"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"is_scheiding_muur\": of het een Scheiding van het type muur is: true of false; \"objecttype\": het objecttype dat het wel is; \"type\": het type binnen dat objecttype; \"grens_hoogteverschil_m\": het hoogteverschil in meters dat de keuze bepaalt. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

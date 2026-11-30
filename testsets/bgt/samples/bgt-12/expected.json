@@ -1,0 +1,9 @@
+{
+  "rule": "fields",
+  "expected": {
+    "relatieve_hoogteligging": 1
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT, afbakening overbruggingsdeel; objectenhandboek overbruggingsdeel",
+  "note": "Expert answer: 1. Water ligt altijd op niveau 0, dus het overbruggingsdeel en het fietspad erop krijgen 1. Key points: 1; reden: water ligt altijd op 0."
+}

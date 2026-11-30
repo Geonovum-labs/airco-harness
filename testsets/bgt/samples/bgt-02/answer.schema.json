@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "verplicht",
+    "statuswaarden",
+    "optioneel_attribuut",
+    "optioneel_waarde"
+  ],
+  "properties": {
+    "verplicht": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "statuswaarden": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "optioneel_attribuut": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "optioneel_waarde": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

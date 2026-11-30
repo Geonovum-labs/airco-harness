@@ -1,0 +1,30 @@
+{
+  "rule": "fields",
+  "expected": {
+    "verplicht": false,
+    "statuswaarden": {
+      "set": [
+        "bestaand"
+      ]
+    },
+    "optioneel_attribuut": {
+      "one_of": [
+        "plus-status",
+        "plusStatus",
+        "plus status"
+      ]
+    },
+    "optioneel_waarde": "plan"
+  },
+  "term_fields": [
+    "statuswaarden",
+    "optioneel_attribuut",
+    "optioneel_waarde"
+  ],
+  "grounded_fields": [
+    "statuswaarden"
+  ],
+  "answer_schema": "answer.schema.json",
+  "source": "Gegevenscatalogus BGT hoofdstuk 9; Gegevenscatalogus IMGeo hoofdstuk 8",
+  "note": "Expert answer: Nee. Alleen bestaande objecten zijn verplichte inhoud. Het attribuut status kent alleen de waarde \"bestaand\". Een gepland object kan optioneel worden opgenomen, met plus-status \"plan\". Key points: nee, niet verplicht; status kent alleen \"bestaand\"; optioneel via plus-status \"plan\"."
+}

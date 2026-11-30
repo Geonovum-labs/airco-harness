@@ -1,0 +1,20 @@
+{
+  "rule": "fields",
+  "expected": {
+    "versie_gegevenscatalogus_bgt": {
+      "one_of": [
+        "1.2",
+        "1.2.0"
+      ]
+    },
+    "versie_gegevenscatalogus_imgeo": {
+      "one_of": [
+        "2.2",
+        "2.2.0"
+      ]
+    }
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "De catalogi; BGT|IMGeo-pagina Geonovum",
+  "note": "Expert answer: Gegevenscatalogus BGT 1.2 en Gegevenscatalogus IMGeo 2.2, beide vastgesteld op 1 juli 2020. Key points: BGT 1.2; IMGeo 2.2."
+}

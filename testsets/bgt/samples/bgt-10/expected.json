@@ -1,0 +1,11 @@
+{
+  "rule": "fields",
+  "expected": {
+    "apart_inwinnen": false,
+    "grens_m2": 5,
+    "optioneel_toegestaan": true
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "Objectenhandboek wegdeel",
+  "note": "Expert answer: Nee. Uitsparingen kleiner dan 5 m² worden niet apart ingewonnen; het voetpad loopt door. Optioneel mag het wel. Key points: nee; grens: 5 m²; mag optioneel."
+}

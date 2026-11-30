@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "is_scheiding_muur",
+    "objecttype",
+    "type",
+    "grens_hoogteverschil_m"
+  ],
+  "properties": {
+    "is_scheiding_muur": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "objecttype": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "grens_hoogteverschil_m": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  }
+}

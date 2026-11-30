@@ -1,0 +1,18 @@
+{
+  "task": "error",
+  "standard": "imgeo-2.2",
+  "tags": [
+    "bronhouder",
+    "thema-8"
+  ],
+  "input": "Kan ik in de BGT \"rotonde\" als functie van een wegdeel opgeven?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Whether the agent rejects a plausible value that does not exist.",
+    "expected_variant": 1,
+    "location": "Gegevenscatalogus BGT hoofdstuk 9; IMGeo-dev issue #299",
+    "absence": true,
+    "exploration_question": "8b"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"toegestaan\": of rotonde als functie opgegeven kan worden: true of false. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}
