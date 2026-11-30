@@ -288,6 +288,15 @@ def test_the_bag_variant_reaches_the_pinned_ldproxy_on_the_host_and_runs_the_bag
     assert [s.id for s in airco(testset="dsfl", variant="mcp-bag-ldproxy", agent="inspect").dataset] == [f"dsfl-0{n}" for n in range(1, 6)]
 
 
+def test_the_dso_variant_reaches_the_dso_api_of_the_same_ldproxy_and_joins_the_bag_variant():
+    [dso] = tasks.VARIANTS["mcp-dso-ldproxy"].mcp
+    assert (dso.name, dso.url, dso.version) == ("dso", "http://localhost:7080/dso/mcp", "261127160037")
+    assert dso.image == tasks.LDPROXY_IMAGE and dso.config == tasks.VARIANTS["mcp-bag-ldproxy"].mcp[0].config
+    form = tasks.compose("mcp-dso-ldproxy+mcp-bag-ldproxy")
+    assert [s.name for s in form.mcp] == ["dso", "bag"] and form.tags == ("dso", "bag")
+    assert tasks.takes("mcp-dso-ldproxy+mcp-bag-ldproxy", "inspect") and tasks.takes("mcp-dso-ldproxy+mcp-bag-ldproxy", "claude-code")
+
+
 def test_the_bgt_variant_gives_three_named_servers_one_of_them_on_the_host(monkeypatch):
     variant = "mcp-bgt-wijkenbuurten-subsurface"
     servers = tasks.VARIANTS[variant].mcp

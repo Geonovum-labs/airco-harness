@@ -128,8 +128,9 @@ GROUNDWATER_MONITORING_IMAGE = "ghcr.io/sjaakd/mcp-groundwater-monitoring@sha256
 SUBSURFACE_MODELS_IMAGE = "ghcr.io/sjaakd/mcp-subsurface-models@sha256:806d7ff5d58dab50c445dd7f1a4a1208e6b785eadcb759b589f7f66c48b36a2c"
 # The servers of bag.ldproxy.net, run on the host from the ldproxy data directory of github.com/cportele/dsfl-ai at tag v0.2.5 (28 November 2026),
 # with its dump of Amersfoort; airco-servers starts it. The ldproxy image is the tag aird-261128092935 that the repository names, by digest.
-# From v0.2.0 the MCP tools of bag (smaller argument schemas, more filter-only queryables) and the image changed, so bag reports
-# another serverInfo.version; the configuration of bgt and wijkenbuurten, and so their versions, and the dump are the same.
+# From v0.2.0 the MCP tools of bag (smaller argument schemas, more filter-only queryables), the DSO workflows (plain-text rule
+# texts, descriptions for agents, more concurrent jobs, toelichtingen) and the image changed, so bag and dso report other
+# serverInfo.versions; the configuration of bgt and wijkenbuurten, and so their versions, and the dump are the same.
 DSFL_AI_REPOSITORY = "cportele/dsfl-ai"
 DSFL_AI_COMMIT = "be8bbc574a8152921d496e9a475b4b754f16223b"
 DSFL_AI_CONFIG = f"https://github.com/{DSFL_AI_REPOSITORY}/tree/v0.2.5 ({DSFL_AI_COMMIT})"
@@ -162,6 +163,14 @@ VARIANTS = {
         "(BAG extract of 8 October 2026), running on the host.",
         mcp=(ldproxy_server("bag", "261128090659"),),
         tags=("bag",),
+    ),
+    # Workflows that call the APIs of the DSO live, with the API keys DSO_APIKEY and DSO_IHRAPIKEY that airco-servers passes on to
+    # the ldproxy; the answers are those of the DSO on the day of the call. Join it with mcp-bag-ldproxy for what is at an address.
+    "mcp-dso-ldproxy": Variant(
+        "Variant 0 plus the MCP server of the DSO API of ldproxy (github.com/cportele/dsfl-ai, v0.2.5): workflows (Arazzo) on the rules of the "
+        "Omgevingswet at an address in Amersfoort, which call the APIs of the Digitaal Stelsel Omgevingswet live, running on the host.",
+        mcp=(ldproxy_server("dso", "261127160037"),),
+        tags=("dso",),
     ),
     "mcp-bgt-wijkenbuurten-subsurface": Variant(
         "Variant 0 plus the MCP servers of the BGT and the CBS wijken en buurten of ldproxy (github.com/cportele/dsfl-ai, v0.2.5, Amersfoort) and the "
@@ -441,7 +450,7 @@ def airco(
 
     Args:
       testset: Test set under testsets/.
-      variant: Variant: 0, the question alone; mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-bgt-wijkenbuurten-subsurface or mcp-dsfl-context, variant 0 plus MCP servers; skill-metadata, skill-mim or skill-mcp-bag-bgt-dso-subsurface, variant 0 plus a skill. Join variants with +, as in mcp-dsfl-context+skill-metadata. All but 0 for the agents inspect and claude-code.
+      variant: Variant: 0, the question alone; mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-dso-ldproxy, mcp-bgt-wijkenbuurten-subsurface or mcp-dsfl-context, variant 0 plus MCP servers; skill-metadata, skill-mim or skill-mcp-bag-bgt-dso-subsurface, variant 0 plus a skill. Join variants with +, as in mcp-dsfl-context+skill-metadata. All but 0 for the agents inspect and claude-code.
       agent: model for the model without prompt or tools; inspect for Inspect's react() with web search and fetch; claude-code for Claude Code in a Docker sandbox.
       ids: Comma-separated sample ids; default the samples the variant is made for, all for variant 0.
       tags: Comma-separated tags; the samples with one of them.
