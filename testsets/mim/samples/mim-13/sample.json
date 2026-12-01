@@ -1,0 +1,17 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "gegevensgroeptype"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Is het onderbrengen van attribuutsoorten in een gegevensgroeptype volgens MIM 1.2 een modelleerkeuze, die je ook achterwege kunt laten?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may think a gegevensgroeptype is required to group attributes. MIM calls it a modeling choice; the attributes stay properties of the objecttype.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §2.3.2.4",
+    "absence": false,
+    "exploration_question": "JN-13"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

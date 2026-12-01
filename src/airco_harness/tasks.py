@@ -175,6 +175,18 @@ METADATA_SKILL = AgentSkill("Bakkej/skills-metadata", "42902c7267227f229dd7778ce
 # The MIM skill at the head of branch cursor/add-experimental-model-catalog (pull request 1) of 19 November 2026, which adds an experimental
 # model catalog and the MIM ambiguities to mim-core. Its README says to copy mim-interpret together with mim-core, which the skill reads as ../mim-core/.
 MIM_SKILL = AgentSkill("Geonovum-labs/skills-mim", "34c66ee83bc9a3c234512787ea56a74501949232", "mim-interpret", beside=("mim-core",))
+# Two MIM knowledge skills, each in two versions, to measure whether a skill needs the text of MIM 1.2 inside it.
+# The referenced versions are at the head of branch prototype/mim-kennis-slim (pull request 3) of 1 December 2026: they hold no copy of
+# MIM, and scripts/mim_bron.py fetches a section on demand from the markdown of Geonovum/MIM-Werkomgeving at the commit of MIM 1.2.
+# The original versions are those of pull request 2 (fork MBraster-geonovum/skills-mim) of 25 November 2026, with the full text of MIM 1.2
+# in bron/. They differ in more than bron/: pull request 3 also changed scripts/mim.py and SKILL.md. Repin the referenced versions
+# after pull request 3 is merged, because its branch may be deleted.
+MIM_REFERENCED = ("Geonovum-labs/skills-mim", "f5bda67517c2f20400b99c62668743e70feb2a83")
+MIM_ORIGINAL = ("MBraster-geonovum/skills-mim", "6f8d3cb9fb0f95347cf5b47ab3f565cb43968515")
+MIM_KENNIS_SKILL = AgentSkill(*MIM_REFERENCED, "mim-kennis")
+MIM_COMBI_SKILL = AgentSkill(*MIM_REFERENCED, "mim-combi")
+MIM_KENNIS_ORIGINAL_SKILL = AgentSkill(*MIM_ORIGINAL, "mim-kennis")
+MIM_COMBI_ORIGINAL_SKILL = AgentSkill(*MIM_ORIGINAL, "mim-combi")
 # The combined skill dsfl-ai for the dsfl-ai MCP servers at tag v0.2.2 (27 November 2026), Dutch and self-contained. Its folder skills/ also
 # holds an English and an extended version and the two skills it was made from, which the agent does not get.
 DSFL_AI_SKILL = AgentSkill(DSFL_AI_REPOSITORY, "56f1f9ff2bd5b2ef5b9e016926bfa3d6885a17bd", "skills", only=("SKILL.md",))
@@ -243,6 +255,25 @@ VARIANTS = {
         "Variant 0 plus the MIM interpret skill (github.com/Geonovum-labs/skills-mim) with its shared mim-core, which reads a MIM-conformant "
         "information model to interpret the data it describes: objecttypen, attribuutsoorten, waardelijsten, kardinaliteit.",
         skills=(MIM_SKILL,),
+    ),
+    # The MIM knowledge skills: made for no sample in particular, like skill-mim.
+    "skill-mim-kennis": Variant(
+        "Variant 0 plus the MIM knowledge skill mim-kennis (github.com/Geonovum-labs/skills-mim, pull request 3), which explains MIM 1.2 itself: "
+        "model elements, metadata, rules and the expression in UML and Linked Data. It holds no copy of MIM and fetches a section on demand.",
+        skills=(MIM_KENNIS_SKILL,),
+    ),
+    "skill-mim-combi": Variant(
+        "Variant 0 plus the skill mim-combi (github.com/Geonovum-labs/skills-mim, pull request 3): mim-kennis together with a Dutch version of the "
+        "MIM interpret skill, for questions about MIM and about data described with MIM. It holds no copy of MIM and fetches a section on demand.",
+        skills=(MIM_COMBI_SKILL,),
+    ),
+    "skill-mim-kennis-original": Variant(
+        "Variant 0 plus mim-kennis as in pull request 2 (github.com/MBraster-geonovum/skills-mim), with the full text of MIM 1.2 in the skill.",
+        skills=(MIM_KENNIS_ORIGINAL_SKILL,),
+    ),
+    "skill-mim-combi-original": Variant(
+        "Variant 0 plus mim-combi as in pull request 2 (github.com/MBraster-geonovum/skills-mim), with the full text of MIM 1.2 in the skill.",
+        skills=(MIM_COMBI_ORIGINAL_SKILL,),
     ),
     # Made for the dsfl-ai servers: joined to an MCP variant, such as mcp-bgt-wijkenbuurten-subsurface+skill-mcp-bag-bgt-dso-subsurface, it takes that variant's samples.
     "skill-mcp-bag-bgt-dso-subsurface": Variant(

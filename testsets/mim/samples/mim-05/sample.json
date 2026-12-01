@@ -1,0 +1,17 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "waardelijsten"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Als je de structuur van een externe waardelijst in het informatiemodel wilt beschrijven, moet je dan een referentielijst gebruiken in plaats van een codelijst?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may confuse codelijst and referentielijst. The structure of a codelijst is not in the model; that of a referentielijst is.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §2.3.4.5",
+    "absence": false,
+    "exploration_question": "JN-05"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

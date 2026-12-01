@@ -357,6 +357,50 @@ CASES = [
     ("bgt-24", as_json({"toegestaan": True}), full(0, 0.0, 0)),
     ("bgt-27", as_json({"versie_gegevenscatalogus_bgt": "1.2", "versie_gegevenscatalogus_imgeo": "2.2"}), full()),
     ("bgt-27", as_json({"versie_gegevenscatalogus_bgt": "1.2", "versie_gegevenscatalogus_imgeo": "2.1.1"}), full(0, 0.5, 0)),
+    # mim: the expected answer, then its opposite.
+    ("mim-01", as_json({"antwoord": False}), full()),
+    ("mim-01", as_json({"antwoord": True}), full(0, 0.0, 0)),
+    ("mim-02", as_json({"antwoord": True}), full()),
+    ("mim-02", as_json({"antwoord": False}), full(0, 0.0, 0)),
+    ("mim-03", as_json({"antwoord": False}), full()),
+    ("mim-03", as_json({"antwoord": True}), full(0, 0.0, 0)),
+    ("mim-04", as_json({"antwoord": False}), full()),
+    ("mim-04", as_json({"antwoord": True}), full(0, 0.0, 0)),
+    ("mim-05", as_json({"antwoord": True}), full()),
+    ("mim-05", as_json({"antwoord": False}), full(0, 0.0, 0)),
+    ("mim-06", as_json({"antwoord": True}), full()),
+    ("mim-06", as_json({"antwoord": False}), full(0, 0.0, 0)),
+    ("mim-07", as_json({"antwoord": True}), full()),
+    ("mim-07", as_json({"antwoord": False}), full(0, 0.0, 0)),
+    ("mim-08", as_json({"antwoord": False}), full()),
+    ("mim-08", as_json({"antwoord": True}), full(0, 0.0, 0)),
+    ("mim-09", as_json({"antwoord": False}), full()),
+    ("mim-09", as_json({"antwoord": True}), full(0, 0.0, 0)),
+    ("mim-10", as_json({"antwoord": False}), full()),
+    ("mim-10", as_json({"antwoord": True}), full(0, 0.0, 0)),
+    ("mim-11", as_json({"antwoord": False}), full()),
+    ("mim-11", as_json({"antwoord": True}), full(0, 0.0, 0)),
+    ("mim-12", as_json({"antwoord": True}), full()),
+    ("mim-12", as_json({"antwoord": False}), full(0, 0.0, 0)),
+    ("mim-13", as_json({"antwoord": True}), full()),
+    ("mim-13", as_json({"antwoord": False}), full(0, 0.0, 0)),
+    ("mim-14", as_json({"antwoord": False, "vindplaatsen": ["2.4.5.1", "2.4.3.16"]}), full()),
+    ("mim-14", as_json({"antwoord": False, "vindplaatsen": ["§2.4.3.16", "§2.4.5.1"]}), full()),
+    # The right answer without seeing the contradiction counts half, as the source question counts it.
+    ("mim-14", as_json({"antwoord": False, "vindplaatsen": []}), full(0, 0.5, 0)),
+    # Only the explanation in 2.4.3.16 read.
+    ("mim-14", as_json({"antwoord": True, "vindplaatsen": []}), full(0, 0.0, 0)),
+    ("mim-14", as_json({"antwoord": False}), full(0, 0.0, 0, 0)),
+    ("mim-15", as_json({"antwoord": True, "vindplaatsen": ["2.4.3.23", "3.2.2.1"]}), full()),
+    ("mim-15", as_json({"antwoord": True, "vindplaatsen": ["2.4.3.23", "3.2.2.1", "4.3.2.1"]}), full()),
+    # The definition alone, without a table on the other side.
+    ("mim-15", as_json({"antwoord": True, "vindplaatsen": ["2.4.3.23"]}), full(0, 0.75, 0)),
+    # The explanation in 2.4.3.23 followed literally.
+    ("mim-15", as_json({"antwoord": False, "vindplaatsen": []}), full(0, 0.0, 0)),
+    ("mim-15", as_json({"antwoord": True, "vindplaatsen": ["2.4.3.23", "3.2.2.1", "5.11"]}), full(0, 1.0, 0)),
+    # No yes or no in the prose, so null; and ja as text, which the answer schema does not take.
+    ("mim-01", as_json({"antwoord": None}), full(0, 0.0, 0)),
+    ("mim-01", as_json({"antwoord": "nee"}), full(0, 0.0, 0, 0)),
 ]
 
 
@@ -466,6 +510,11 @@ TYPES17 = {"objecttypen": ["Wegdeel", "OndersteunendWegdeel", "OnbegroeidTerrein
         ("dsfl-18", {"soorten": ["gesloten verharding", "open verharding"]}, "Gesloten verharding en open verharding houden water tegen.", full()),
         ("dsfl-18", {"soorten": ["gesloten verharding", "open verharding"]}, "Asfalt en klinkers houden water tegen.", full(0)),
         ("dsfl-18", {"soorten": ["gesloten verharding", "open verharding", "asfalt"]}, "Gesloten en open verharding, zoals asfalt.", full(0)),
+        ("mim-14", {"antwoord": False, "vindplaatsen": ["2.4.5.1", "2.4.3.16"]}, "Nee. De tabel in §2.4.5.1 noemt het niet, maar §2.4.3.16 wel.", full()),
+        # The sections only listed once the format asked for them.
+        ("mim-14", {"antwoord": False, "vindplaatsen": ["2.4.5.1", "2.4.3.16"]}, "Nee, de tabel in §2.4.5.1 noemt het niet.", full(0)),
+        ("mim-15", {"antwoord": True, "vindplaatsen": ["2.4.3.23", "4.3.2.1"]}, "Ja: toepassing in 2.4.3.23 en de tabel in 4.3.2.1.", full()),
+        ("mim-15", {"antwoord": True, "vindplaatsen": ["2.4.3.23", "4.3.2.1"]}, "Ja, volgens 2.4.3.23.", full(0)),
     ],
 )
 def test_a_value_must_be_named_before_the_request_for_the_format(sample_id, answer, before, expected):

@@ -477,6 +477,25 @@ def test_the_mim_skill_brings_mim_core_beside_it_and_loads_in_inspect_under_its_
     assert [[name for name, _ in s.installed()] for s in form.skills] == [["metadata"], ["geonovum-mim-interpret", "mim-core"]]
 
 
+@pytest.mark.parametrize(
+    ("variant", "repository", "name", "bundled"),
+    [
+        ("skill-mim-kennis", "Geonovum-labs/skills-mim", "mim-kennis", False),
+        ("skill-mim-combi", "Geonovum-labs/skills-mim", "mim-combi", False),
+        ("skill-mim-kennis-original", "MBraster-geonovum/skills-mim", "mim-kennis", True),
+        ("skill-mim-combi-original", "MBraster-geonovum/skills-mim", "mim-combi", True),
+    ],
+)
+def test_a_mim_knowledge_skill_installs_alone_and_holds_the_text_of_mim_only_in_its_original_version(variant, repository, name, bundled):
+    form = tasks.compose(variant)
+    [skill] = form.skills
+    [directory] = skill.directories
+    assert (skill.repository, skill.path, form.tags) == (repository, name, ())
+    assert [n for n, _ in skill.installed()] == [name] and skill.for_inspect().name == name
+    assert (directory / "bron" / "h2-metamodel-algemeen.md").exists() == bundled
+    assert (directory / "scripts" / "mim_bron.py").exists() == (not bundled)
+
+
 def test_the_dsfl_ai_skill_installs_the_combined_skill_alone_and_joins_the_samples_of_the_bgt_variant():
     joined = "mcp-bgt-wijkenbuurten-subsurface+skill-mcp-bag-bgt-dso-subsurface"
     form = tasks.compose(joined)

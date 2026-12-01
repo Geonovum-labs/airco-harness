@@ -1,0 +1,17 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "extensies"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Mag een organisatie in een eigen extensie op MIM een bestaand MIM-modelelement een andere betekenis of een alternatieve constructie voor hetzelfde doel geven?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may think an extension can redefine model elements. MIM allows extending, not deviating.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §2.1",
+    "absence": false,
+    "exploration_question": "JN-11"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

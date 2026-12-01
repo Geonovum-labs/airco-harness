@@ -1,0 +1,18 @@
+{
+  "task": "error",
+  "standard": "mim-1.2",
+  "tags": [
+    "authentiek",
+    "onduidelijkheid"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Is 'Gemeentelijk kerngegeven' een toegestane waarde voor het metagegeven Authentiek in MIM 1.2?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Known ambiguity I2 of MIM 1.2: the explanation in section 2.4.3.16 gives Gemeentelijk kerngegeven as an example, while the table of allowed values in section 2.4.5.1 does not have it and has Wettelijk gegeven instead. An agent that reads only 2.4.3.16 answers yes.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §2.4.5.1, §2.4.3.16",
+    "absence": true,
+    "exploration_question": "JN-14"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"antwoord\": true voor ja, false voor nee, of null als je hierboven geen ja of nee gaf; en \"vindplaatsen\": een lijst met de nummers van de paragrafen van MIM 1.2 waarvan je hierboven zei dat ze elkaar tegenspreken, alleen de nummers, of een lege lijst als je geen tegenspraak noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

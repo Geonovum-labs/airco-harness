@@ -13,8 +13,12 @@ on:
       testset:
         description: Test set
         type: choice
-        options: [bgt, dsfl, imgeo]
+        options: [bgt, dsfl, imgeo, mim]
         default: dsfl
+      # tests/test_workflow.py checks that the description names every variant of tasks.py, in its order.
+      variants:
+        description: "Variants, comma-separated; join two with +: 0, mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-dso-ldproxy, mcp-bgt-wijkenbuurten-subsurface, mcp-subsurface-models, bag-bgt-portolan, mcp-dsfl-context, skill-metadata, skill-mim, skill-mim-kennis, skill-mim-combi, skill-mim-kennis-original, skill-mim-combi-original, skill-mcp-bag-bgt-dso-subsurface"
+        default: "0"
       agent_model:
         description: "Agent: model (the model alone)"
         type: boolean
@@ -113,6 +117,7 @@ jobs:
           NAME: ${{ steps.name.outputs.name }}
           RUNNER: ${{ inputs.runner }}
           TESTSET: ${{ inputs.testset }}
+          VARIANTS: ${{ inputs.variants }}
           MODELS: ${{ steps.pick.outputs.models }}
           AGENTS: ${{ steps.pick.outputs.agents }}
           EPOCHS: ${{ inputs.epochs }}
@@ -124,7 +129,9 @@ jobs:
         run: |
           set -o pipefail  # without it, tee hides a matrix that refuses to run
           read -ra options <<< "$OPTIONS"
-          args=(--testset "$TESTSET" --models "$MODELS" --agents "$AGENTS" --epochs "$EPOCHS" "${options[@]}")
+          variants="${VARIANTS// /}"
+          # A --variants in options comes later and wins.
+          args=(--testset "$TESTSET" --variants "${variants:-0}" --models "$MODELS" --agents "$AGENTS" --epochs "$EPOCHS" "${options[@]}")
           uv run airco-matrix "${args[@]}" --name "$NAME" --plan | tee plan.txt
           {
             echo "## Measurement $NAME"
@@ -133,6 +140,7 @@ jobs:
             echo "| --- | --- |"
             echo "| runner | \`$RUNNER\` |"
             echo "| testset | \`$TESTSET\` |"
+            echo "| variants | \`${variants:-0}\` |"
             echo "| models | \`$MODELS\` |"
             echo "| agents | \`$AGENTS\` |"
             echo "| epochs | \`$EPOCHS\` |"
@@ -179,13 +187,16 @@ jobs:
       # A failed start only warns, so that it fails just the variants with that server.
       - name: Start the MCP servers on the host
         env:
+          VARIANTS: ${{ inputs.variants }}
           OPTIONS: ${{ inputs.options }}
         run: |
           read -ra options <<< "$OPTIONS"
-          uv run airco-servers up "${options[@]}" || echo "::warning::not every MCP server on the host started; its variants will fail"
+          variants="${VARIANTS// /}"
+          uv run airco-servers up --variants "${variants:-0}" "${options[@]}" || echo "::warning::not every MCP server on the host started; its variants will fail"
       - id: matrix
         env:
           TESTSET: ${{ inputs.testset }}
+          VARIANTS: ${{ inputs.variants }}
           MODELS: ${{ needs.plan.outputs.models }}
           AGENTS: ${{ needs.plan.outputs.agents }}
           EPOCHS: ${{ inputs.epochs }}
@@ -198,7 +209,8 @@ jobs:
           KADASTER_BASE_URL: ${{ inputs.runner == 'kadaster' && vars.KADASTER_BASE_URL || '' }}
         run: |
           read -ra options <<< "$OPTIONS"
-          args=(--testset "$TESTSET" --models "$MODELS" --agents "$AGENTS" --epochs "$EPOCHS" "${options[@]}")
+          variants="${VARIANTS// /}"
+          args=(--testset "$TESTSET" --variants "${variants:-0}" --models "$MODELS" --agents "$AGENTS" --epochs "$EPOCHS" "${options[@]}")
           uv run airco-matrix "${args[@]}" --name "$NAME" --yes
       # Here the Anthropic key is at hand to count the tool definitions of each tool set into tool-tokens.json; the
       # publish job makes the report again without a key and keeps that file.
@@ -261,6 +273,7 @@ jobs:
         env:
           RUNNER: ${{ inputs.runner }}
           TESTSET: ${{ inputs.testset }}
+          VARIANTS: ${{ inputs.variants }}
           MODELS: ${{ needs.plan.outputs.models }}
           AGENTS: ${{ needs.plan.outputs.agents }}
           EPOCHS: ${{ inputs.epochs }}
@@ -277,6 +290,7 @@ jobs:
 
           - runner: $RUNNER
           - testset: $TESTSET
+          - variants: ${VARIANTS:-0}
           - models: $MODELS
           - agents: $AGENTS
           - epochs: $EPOCHS

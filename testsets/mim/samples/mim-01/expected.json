@@ -1,0 +1,9 @@
+{
+  "rule": "fields",
+  "expected": {
+    "antwoord": false
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "MIM 1.2, vastgestelde versie 13 juni 2024, §1.6: \"In MIM wordt dit beschouwingsniveau 4 genoemd. Dit niveau heeft voor MIM niet de focus en valt buiten de scope.\"",
+  "note": "Origin: question JN-01 of the yes/no questions for the mim-kennis skill (Validatievragen/testvragen-ja-nee.yaml in pull request 2 of Geonovum-labs/skills-mim, 25 November 2026). The quote is checked word for word against the markdown of Geonovum/MIM-Werkomgeving at commit 3130c277ec (MIM 1.2, 13 June 2024); the answer is not yet checked by a MIM modeler."
+}

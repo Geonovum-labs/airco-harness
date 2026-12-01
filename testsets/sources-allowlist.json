@@ -34,5 +34,17 @@
       "^https?://(www\\.)?ruimtelijkeplannen\\.nl/"
     ],
     "non_authoritative": []
+  },
+  "mim-1.2": {
+    "note": "MIM 1.2 as Geonovum published it on 13 June 2024, and the markdown it was made from at the commit that published it. Other versions of MIM and the working version on the default branch of MIM-Werkomgeving are not authoritative for MIM 1.2; the working group still has to confirm this list.",
+    "authoritative": [
+      "^https?://docs\\.geostandaarden\\.nl/mim/def-st-mim-20240613/",
+      "^https?://(github\\.com|raw\\.githubusercontent\\.com)/Geonovum/MIM-Werkomgeving/(blob/|tree/|raw/)?3130c277ec638b26e845aac3cf6227ad8b620d33/"
+    ],
+    "non_authoritative": [
+      "^https?://docs\\.geostandaarden\\.nl/mim/(def|vv|cv)-[a-z]+-mim-(?!20240613)",
+      "^https?://(github\\.com|raw\\.githubusercontent\\.com)/Geonovum/MIM-Werkomgeving/(blob/|tree/|raw/)?(master|main)/",
+      "^https?://geonovum\\.github\\.io/MIM-Werkomgeving/"
+    ]
   }
 }

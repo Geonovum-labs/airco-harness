@@ -1,0 +1,17 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "historie"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Betekent 'heeft tijdlijn geldigheid = Ja' in een conceptueel informatiemodel dat de administratie voor dat gegeven een tijdlijn geldigheid bijhoudt?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may read the indication as a statement about what the administration records. On the conceptual level it only says that the property can change and can have different values over time.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §5.8.2",
+    "absence": false,
+    "exploration_question": "JN-08"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

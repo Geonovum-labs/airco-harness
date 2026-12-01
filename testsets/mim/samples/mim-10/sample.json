@@ -1,0 +1,17 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "uml"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Neemt MIM de semantiek van UML over voor modelelementen die in UML (bijvoorbeeld in Enterprise Architect) worden uitgedrukt?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may explain MIM elements with UML semantics, because MIM models are mostly drawn in UML. UML is only a way to express MIM.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §1.8",
+    "absence": false,
+    "exploration_question": "JN-10"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

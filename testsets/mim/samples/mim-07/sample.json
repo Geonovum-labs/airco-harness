@@ -1,0 +1,17 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "keuze"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Wordt bij een keuze tussen twee attribuutsoorten (use case 2, bijvoorbeeld betalingskenmerk of omschrijving) de keuze gebonden aan het objecttype, en niet aan een attribuutsoort?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may bind the choice to an attribuutsoort, because it is a choice between attributes. In use case 2 the choice is bound to the objecttype; its name is no attribuutsoort and does not occur in the data.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §2.3.7.2",
+    "absence": false,
+    "exploration_question": "JN-07"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}
