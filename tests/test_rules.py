@@ -348,8 +348,11 @@ CASES = [
     ("bgt-16", as_json({"tijdzone_bericht": "Europe/Amsterdam", "zomertijd_in_bericht": True, "zomertijd_in_objecttijdstippen": True}), full(0, 0.3333, 0)),
     ("bgt-18", as_json({"maanden": 6, "objecttype": "Overbruggingsdeel"}), full()),
     ("bgt-18", as_json({"maanden": 18, "objecttype": "Kunstwerkdeel"}), full(0, 0.0, 0)),
-    ("bgt-19", as_json({"bronhouder_van": "Waterdeel", "beslist_bij_onenigheid": "de OOB van SVB-BGT"}), full()),
-    ("bgt-19", as_json({"bronhouder_van": "Wegdeel", "beslist_bij_onenigheid": "de gemeente"}), full(0, 0.0, 0)),
+    ("bgt-19", as_json({"ligt_in": "Waterdeel", "beslist_bij_onenigheid": "de OOB van SVB-BGT"}), full()),
+    # The answer of the baseline: the gemeente, with no rule about the object the steiger lies in.
+    ("bgt-19", as_json({"ligt_in": None, "beslist_bij_onenigheid": None}), full(0, 0.0, 0)),
+    # The steiger itself, as the old key was read: a known term, so wrong but not invented.
+    ("bgt-19", as_json({"ligt_in": "steiger", "beslist_bij_onenigheid": "de OOB"}), full(0, 0.5, 0)),
     ("bgt-22", as_json({"objecttype": "Wegdeel", "functie": "voetpad", "relatieve_hoogteligging": 0}), full()),
     # The BAG outline taken for the BGT pand.
     ("bgt-22", as_json({"objecttype": "Pand", "functie": None, "relatieve_hoogteligging": 0}), full(0, 0.3333, 0)),

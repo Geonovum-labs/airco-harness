@@ -14,5 +14,5 @@
     "absence": false,
     "exploration_question": "6b"
   },
-  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"bronhouder_van\": het objecttype waarvan de bronhouder het uitgangspunt is; \"beslist_bij_onenigheid\": wie beslist als bronhouders het niet eens worden over overdracht. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"ligt_in\": als je hierboven noemde dat de bronhouder van de steiger volgt uit het object waarin de steiger ligt, het objecttype van dat object, anders null; \"beslist_bij_onenigheid\": wie beslist als bronhouders het niet eens worden over overdracht. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
 }

@@ -1,7 +1,7 @@
 {
   "rule": "fields",
   "expected": {
-    "bronhouder_van": "Waterdeel",
+    "ligt_in": "Waterdeel",
     "beslist_bij_onenigheid": {
       "one_of": [
         "OOB",
@@ -12,9 +12,9 @@
     }
   },
   "term_fields": [
-    "bronhouder_van"
+    "ligt_in"
   ],
   "answer_schema": "answer.schema.json",
   "source": "Bijhoudingsinstructie beheer en bijhouding steigers (SVB-BGT, 8 september 2026)",
-  "note": "Expert answer: Het uitgangspunt is de bronhouder van het waterdeel waarin de steiger ligt. Overdracht kan in overleg met de ontvangende bronhouder; komen ze er niet uit, dan beslist de OOB van SVB-BGT. Key points: de bronhouder van het waterdeel waarin de steiger ligt; overdracht in overleg; bij onenigheid beslist de OOB."
+  "note": "Expert answer: Het uitgangspunt is de bronhouder van het waterdeel waarin de steiger ligt. Overdracht kan in overleg met de ontvangende bronhouder; komen ze er niet uit, dan beslist de OOB van SVB-BGT. Key points: de bronhouder van het waterdeel waarin de steiger ligt; overdracht in overleg; bij onenigheid beslist de OOB. Until test set version 0.2 the key was bronhouder_van (\"het objecttype waarvan de bronhouder het uitgangspunt is\"): in the baseline of 30 November 2026 nearly every agent filled in the steiger itself, so the key measured how the request was read, not what the agent knew."
 }

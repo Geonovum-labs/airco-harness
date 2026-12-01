@@ -2,11 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "required": [
-    "bronhouder_van",
+    "ligt_in",
     "beslist_bij_onenigheid"
   ],
   "properties": {
-    "bronhouder_van": {
+    "ligt_in": {
       "type": [
         "string",
         "null"
