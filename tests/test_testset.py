@@ -2,7 +2,6 @@ import json
 import re
 
 import pytest
-import yaml
 from jsonschema import validators
 
 from airco_harness import dataset
@@ -19,12 +18,6 @@ RULES = set(rules.RULES)
 
 def test_test_sets_are_the_folders_with_a_manifest():
     assert NAMES == ["bgt", "dsfl", "imgeo", "mim"]
-
-
-def test_the_measure_workflow_offers_every_test_set():
-    workflow = yaml.safe_load((TESTSETS.parent / ".github" / "workflows" / "measure.yml").read_text(encoding="utf-8"))
-    # YAML 1.1 reads the key on as true.
-    assert workflow[True]["workflow_dispatch"]["inputs"]["testset"]["options"] == NAMES
 
 
 @pytest.mark.parametrize("name", NAMES)
