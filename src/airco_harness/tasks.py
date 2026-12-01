@@ -240,9 +240,10 @@ VARIANTS = {
     ),
     # No question is made for it yet: its tag is on no sample, so a run of it needs ids or tags.
     "mcp-dsfl-context": Variant(
-        "Variant 0 plus the semantic context MCP server on catalog.modeldesk.io, which answers what a published information standard "
-        "says about its own elements (describe_standard, search_concepts, get_concepts, check_value).",
-        mcp=(McpServer("dsfl-context", url="https://catalog.modeldesk.io/mcp/modeldesk/context"),),
+        "Variant 0 plus the semantic context MCP server of the DSFL catalog on catalog.modeldesk.io, which answers what a published information "
+        "standard says about its own elements (describe_standard, search_concepts, get_concepts, check_value). It serves IMGeo Conceptueel, the "
+        "IMGeo and BAG begrippenkaders, the NEN 3610:2022 basismodel and NL-SBB.",
+        mcp=(McpServer("dsfl-context", url="https://catalog.modeldesk.io/mcp/dsfl/context"),),
         tags=("dsfl-context",),
     ),
     # Made for no sample in particular, like variant 0: on its own it takes every sample, joined to an MCP variant that variant's samples.

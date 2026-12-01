@@ -60,7 +60,7 @@ A variant is what the agent gets besides the question, chosen with `-T variant=`
 | `mcp-bgt-wijkenbuurten-subsurface` | Variant 0 plus three MCP servers: the BGT and the CBS wijken en buurten of ldproxy, and the subsurface models server, all on the host, for the agents `inspect` and `claude-code` | Those tagged `bgt` |
 | `mcp-subsurface-models` | Variant 0 plus the subsurface models server alone, on the host, for the agents `inspect` and `claude-code` | Those tagged `subsurface` |
 | `bag-bgt-portolan` | Variant 0 plus a skill that points at the Portolan catalog of the dsfl-ai data, GeoParquet files in a public S3 bucket, for the agent `claude-code` | Those tagged `bag` or `bgt` |
-| `mcp-dsfl-context` | Variant 0 plus the semantic context MCP server on catalog.modeldesk.io, for the agents `inspect` and `claude-code` | None yet: name `--ids` or `--tags` |
+| `mcp-dsfl-context` | Variant 0 plus the semantic context MCP server of the DSFL catalog on catalog.modeldesk.io, for the agents `inspect` and `claude-code` | None yet: name `--ids` or `--tags` |
 | `skill-metadata` | Variant 0 plus the metadata skill (github.com/Bakkej/skills-metadata), for the agents `inspect` and `claude-code` | All |
 | `skill-mim` | Variant 0 plus the MIM interpret skill with its mim-core (github.com/Geonovum-labs/skills-mim), for the agents `inspect` and `claude-code` | All |
 | `skill-mim-kennis` | Variant 0 plus the MIM knowledge skill mim-kennis of pull request 3 of skills-mim, without a copy of MIM, for the agents `inspect` and `claude-code` | All |
@@ -93,7 +93,7 @@ The four MIM knowledge variants measure two things, on the test set `mim` of yes
 uv run airco-matrix --testset mim --variants 0,skill-mim,skill-mim-kennis,skill-mim-combi,skill-mim-kennis-original,skill-mim-combi-original --agents claude-code ...
 ```
 
-`mcp-dsfl-context` gives the agent the server `dsfl-context`, which answers what a published information standard says about its own elements, from cards compiled from the standard. It is public and not pinned; it reports itself as `@modeldesk/semantic-context` 0.1.0 and offers 4 tools whose definitions take about 3,000 tokens for Sonnet (20 November 2026). No sample is made for it yet, so the matrix skips it unless `--ids` or `--tags` choose samples.
+`mcp-dsfl-context` gives the agent the server `dsfl-context` at `https://catalog.modeldesk.io/mcp/dsfl/context`, the server of the DSFL catalog (catalog.modeldesk.io/dsfl), which answers what a published information standard says about its own elements, from cards compiled from the standard. It serves the released models of that catalog: IMGeo Conceptueel, the IMGeo and BAG begrippenkaders, the NEN 3610:2022 basismodel and NL-SBB (1 December 2026); a model without a release is not served. Until 1 December 2026 the variant pointed at the server of the catalog `modeldesk`, which holds no IMGeo; no measurement used it. It is public and not pinned; it reports itself as `@modeldesk/semantic-context` 0.1.0 and offers 4 tools whose definitions take about 3,000 tokens for Sonnet (20 November 2026). No sample is made for it yet, so the matrix skips it unless `--ids` or `--tags` choose samples.
 
 ### Servers on the host
 

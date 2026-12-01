@@ -319,7 +319,7 @@ def test_the_bgt_variant_gives_three_named_servers_one_of_them_on_the_host(monke
 
 def test_the_dsfl_context_variant_reaches_its_server_over_http_and_has_no_samples_of_its_own_yet():
     variant = "mcp-dsfl-context"
-    assert tasks.VARIANTS[variant].mcp == (tasks.McpServer("dsfl-context", url="https://catalog.modeldesk.io/mcp/modeldesk/context"),)
+    assert tasks.VARIANTS[variant].mcp == (tasks.McpServer("dsfl-context", url="https://catalog.modeldesk.io/mcp/dsfl/context"),)
     assert tasks.takes(variant, "inspect") and tasks.takes(variant, "claude-code") and not tasks.takes(variant, "model")
     with pytest.raises(ValueError, match="no samples of test set dsfl for variant mcp-dsfl-context"):
         airco(testset="dsfl", variant=variant, agent="inspect")
