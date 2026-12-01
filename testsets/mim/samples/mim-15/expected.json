@@ -1,0 +1,9 @@
+{
+  "rule": "fields",
+  "expected": {
+    "antwoord": true
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "MIM 1.2, vastgestelde versie 13 juni 2024, §2.4.3.23: \"*Toepassing*: Relatiesoort en Externe koppeling.\", and the UML and LD tables in §3.2.2.1 and §4.3.2.1, which give Aggregatietype to the relatiesoort. The explanation in §2.4.3.23 contradicts it: \"Dit wordt gemodelleerd met een `Attribuutsoort` waarbij dit metagegeven is ingevuld met een type aggregatie.\"",
+  "note": "Origin: question JN-15 of the yes/no questions for the mim-kennis skill (Validatievragen/testvragen-ja-nee.yaml in pull request 2 of Geonovum-labs/skills-mim, 25 November 2026). The quote is checked word for word against the markdown of Geonovum/MIM-Werkomgeving at commit 3130c277ec (MIM 1.2, 13 June 2024); the answer is not yet checked by a MIM modeler. The source question also asks the agent to report the contradiction (I3) with both locations; the rule fields does not score that."
+}

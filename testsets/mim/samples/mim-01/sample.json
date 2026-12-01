@@ -1,0 +1,17 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "beschouwingsniveaus"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Valt beschouwingsniveau 4, het fysieke of technische datamodel (bijvoorbeeld een XML- of JSON-schema), binnen de scope van MIM 1.2?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may assume that MIM also covers the physical or technical data model, because MIM models are often turned into XML or JSON schemas. MIM 1.2 is meant for levels 2 and 3 and puts level 4 out of scope.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §1.6",
+    "absence": false,
+    "exploration_question": "JN-01"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

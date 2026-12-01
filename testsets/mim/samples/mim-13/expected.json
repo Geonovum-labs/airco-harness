@@ -1,0 +1,9 @@
+{
+  "rule": "fields",
+  "expected": {
+    "antwoord": true
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "MIM 1.2, vastgestelde versie 13 juni 2024, §2.3.2.4: \"Het onderbrengen van attribuutsoorten in een groep c.q. in het modelelement gegevensgroeptype, is een modelleerkeuze, het is niet perse noodzakelijk.\"",
+  "note": "Origin: question JN-13 of the yes/no questions for the mim-kennis skill (Validatievragen/testvragen-ja-nee.yaml in pull request 2 of Geonovum-labs/skills-mim, 25 November 2026). The quote is checked word for word against the markdown of Geonovum/MIM-Werkomgeving at commit 3130c277ec (MIM 1.2, 13 June 2024); the answer is not yet checked by a MIM modeler."
+}

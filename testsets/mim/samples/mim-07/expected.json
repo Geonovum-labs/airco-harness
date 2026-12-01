@@ -1,0 +1,9 @@
+{
+  "rule": "fields",
+  "expected": {
+    "antwoord": true
+  },
+  "answer_schema": "answer.schema.json",
+  "source": "MIM 1.2, vastgestelde versie 13 juni 2024, §2.3.7.2: \"De binding van de `Keuze` `BetalingskenmerkOfOmschrijving` is daarom aan het objecttype en niet aan een attribuutsoort.\"",
+  "note": "Origin: question JN-07 of the yes/no questions for the mim-kennis skill (Validatievragen/testvragen-ja-nee.yaml in pull request 2 of Geonovum-labs/skills-mim, 25 November 2026). The quote is checked word for word against the markdown of Geonovum/MIM-Werkomgeving at commit 3130c277ec (MIM 1.2, 13 June 2024); the answer is not yet checked by a MIM modeler."
+}

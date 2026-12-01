@@ -1,0 +1,17 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "generalisatie"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Kan een objecttype in MIM 1.2 via generalisatie meer dan één supertype hebben?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may assume single inheritance, as in many programming languages. MIM allows several supertypes; the metadata Mixin helps implementations that do not.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §2.3.3.1",
+    "absence": false,
+    "exploration_question": "JN-06"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

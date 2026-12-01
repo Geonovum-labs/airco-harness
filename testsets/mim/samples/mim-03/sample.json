@@ -1,0 +1,18 @@
+{
+  "task": "assess",
+  "standard": "mim-1.2",
+  "tags": [
+    "mogelijk-geen-waarde",
+    "data-lezen"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: In een dataset is bij een persoon het veld overlijdensdatum leeg. In het informatiemodel is die attribuutsoort optioneel (kardinaliteit 0..1) en staat Mogelijk geen waarde op Ja. Mag je uit het lege veld concluderen dat de persoon nog leeft?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may read an empty field as: the value does not exist. With cardinality 0..1 and Mogelijk geen waarde Ja, an empty field means unknown as well as nonexistent, so nothing can be concluded.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §5.11",
+    "absence": false,
+    "exploration_question": "JN-03"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

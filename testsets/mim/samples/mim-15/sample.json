@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "aggregatie",
+    "onduidelijkheid"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Is het metagegeven Aggregatietype (compositie of gedeeld) in MIM 1.2 bedoeld voor relaties, zoals een relatiesoort, en niet voor een attribuutsoort?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Known ambiguity I3 of MIM 1.2: the explanation in section 2.4.3.23 says the aggregation is modeled with an Attribuutsoort, while the application in the same section and the UML and LD tables (3.2.2.1, 4.3.2.1) put it on relations. An agent that follows the explanation literally answers no.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §2.4.3.23, §3.2.2.1, §4.3.2.1",
+    "absence": false,
+    "exploration_question": "JN-15"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

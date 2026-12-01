@@ -1,0 +1,18 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "mogelijk-geen-waarde",
+    "kardinaliteit"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Mag een attribuutsoort met kardinaliteit 1 (verplicht) tegelijk het metagegeven Mogelijk geen waarde = Ja hebben?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent may treat mandatory and Mogelijk geen waarde as a contradiction. Mandatory says whether the value always exists in reality; Mogelijk geen waarde says whether it may be unknown, with the date of birth as the example.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §5.11",
+    "absence": false,
+    "exploration_question": "JN-02"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}

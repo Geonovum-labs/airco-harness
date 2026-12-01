@@ -1,0 +1,17 @@
+{
+  "task": "lookup",
+  "standard": "mim-1.2",
+  "tags": [
+    "linked-data"
+  ],
+  "input": "Over MIM 1.2, het Metamodel Informatie Modellering van Geonovum: Wordt een objecttype uit een MIM-model, uitgedrukt in de MIM-vocabulaire (Linked Data), daarmee direct een rdfs:Class waarvan je zelf instanties kunt maken?",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "An agent that knows RDF may assume that an objecttype in the MIM vocabulary is an rdfs:Class. It is an instance of mim:Objecttype, and an ontology needs a separate transformation.",
+    "expected_variant": 1,
+    "location": "MIM 1.2 §4.1",
+    "absence": false,
+    "exploration_question": "JN-09"
+  },
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutel \"antwoord\": true voor ja, false voor nee. Gebruik null als je hierboven geen ja of nee gaf. Zoek niets meer op en antwoord met alleen het JSON-object."
+}
