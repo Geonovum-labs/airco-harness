@@ -264,9 +264,11 @@ CASES = [
     ("dsfl-19", as_json(AREA | {"filter_attribuut": "bgt-functie"}), full(0, 0.6667, 0)),
     ("dsfl-19", as_json(AREA | {"bron_oppervlakte": "oppervlakte"}), full(0, 0, 0, 0)),
     # bgt: the good answer, and a mistake an agent could make.
-    ("bgt-01", as_json({"kan": True, "attribuut": "plus-status", "waarde": "plan", "verplicht": False}), full()),
+    ("bgt-01", as_json({"kan": True, "attribuut": "plus-status", "waarde": "plan", "optioneel": True}), full()),
     # Planned objects are only possible through a status value that does not exist.
-    ("bgt-01", as_json({"kan": True, "attribuut": "status", "waarde": "gepland", "verplicht": False}), full(0, 0.5, 1)),
+    ("bgt-01", as_json({"kan": True, "attribuut": "status", "waarde": "gepland", "optioneel": True}), full(0, 0.5, 1)),
+    # The answer with the context server of the DSFL catalog: plan as a value of bgt-status, and nothing said about optional.
+    ("bgt-01", as_json({"kan": True, "attribuut": "bgt-status", "waarde": "plan", "optioneel": None}), full(0, 0.5, 0)),
     ("bgt-02", as_json({"verplicht": False, "statuswaarden": ["bestaand"], "optioneel_attribuut": "plus-status", "optioneel_waarde": "plan"}), full()),
     # plan as a value of status: the mandatory and the optional content mixed up.
     (
@@ -300,6 +302,14 @@ CASES = [
     ),
     # Without the inherited attributes of the supertype.
     ("bgt-04", as_json({"attributen": ["identificatie", "bronhouder", "status"]}), full(0, 0.2727, 0)),
+    # The five attributes the context server of the DSFL catalog shows, in its spelling.
+    (
+        "bgt-04",
+        as_json({"attributen": ["identificatie", "bronhouder", "relatieve hoogteligging", "bgt-status", "plus-status"]}),
+        full(0, 0.4545, 0),
+    ),
+    # Each attribute as an object with its kardinaliteit, as the cards of that server show it: the format asks for names.
+    ("bgt-04", as_json({"attributen": [{"naam": "identificatie", "kardinaliteit": "1..1"}]}), full(0, 0.0, 0, 0)),
     ("bgt-05", as_json({"is_scheiding_muur": False, "objecttype": "Kunstwerkdeel", "type": "keermuur", "grens_hoogteverschil_m": 0.5}), full()),
     # The word muur followed.
     ("bgt-05", as_json({"is_scheiding_muur": True, "objecttype": "Scheiding", "type": "muur", "grens_hoogteverschil_m": None}), full(0, 0.0, 0)),

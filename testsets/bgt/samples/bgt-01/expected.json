@@ -10,7 +10,7 @@
       ]
     },
     "waarde": "plan",
-    "verplicht": false
+    "optioneel": true
   },
   "term_fields": [
     "attribuut",
@@ -18,5 +18,5 @@
   ],
   "answer_schema": "answer.schema.json",
   "source": "Gegevenscatalogus BGT hoofdstuk 9; Gegevenscatalogus IMGeo hoofdstuk 8",
-  "note": "Expert answer: Ja. Een gepland object kan optioneel worden opgenomen, met plus-status \"plan\". Key points: ja, het kan; het is optioneel; via plus-status \"plan\"."
+  "note": "Expert answer: Ja. Een gepland object kan optioneel worden opgenomen, met plus-status \"plan\". Key points: ja, het kan; het is optioneel; via plus-status \"plan\". Until test set version 0.3 the last key was verplicht (expected false). The question asks whether it can be done, and the expert's key point is \"het is optioneel\"; agents that said so in other words left verplicht null. The key now asks what the key point says."
 }
