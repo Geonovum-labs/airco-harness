@@ -14,5 +14,5 @@
     "absence": false,
     "exploration_question": "1a-1"
   },
-  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"kan\": of het kan: true of false; \"attribuut\": het attribuut waarmee het gebeurt; \"waarde\": de waarde van dat attribuut; \"verplicht\": of opnemen verplicht is: true of false. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"kan\": of het kan: true of false; \"attribuut\": het attribuut waarmee het gebeurt; \"waarde\": de waarde van dat attribuut; \"optioneel\": of opnemen optioneel is, dus mag maar niet hoeft: true of false. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
 }

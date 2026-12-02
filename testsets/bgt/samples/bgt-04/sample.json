@@ -14,5 +14,5 @@
     "absence": false,
     "exploration_question": "1c"
   },
-  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"attributen\": de attributen. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
+  "format": "Zet je antwoord hierboven in een JSON-object met de sleutels \"attributen\": een lijst met alleen de namen van de attributen, elk als tekst, zonder kardinaliteit of toelichting. Gebruik null voor wat je hierboven niet noemde. Zoek niets meer op en antwoord met alleen het JSON-object."
 }

@@ -12,17 +12,34 @@
           "one_of": [
             "LV-publicatiedatum",
             "LVpublicatiedatum",
-            "lvPublicatiedatum"
+            "lvPublicatiedatum",
+            "LV publicatiedatum"
           ]
         },
         "bronhouder",
-        "inOnderzoek",
-        "relatieveHoogteligging",
-        "status",
+        {
+          "one_of": [
+            "inOnderzoek",
+            "in onderzoek"
+          ]
+        },
+        {
+          "one_of": [
+            "relatieveHoogteligging",
+            "relatieve hoogteligging"
+          ]
+        },
+        {
+          "one_of": [
+            "status",
+            "bgt-status"
+          ]
+        },
         {
           "one_of": [
             "plus-status",
-            "plusStatus"
+            "plusStatus",
+            "plus status"
           ]
         }
       ]
@@ -36,5 +53,5 @@
   ],
   "answer_schema": "answer.schema.json",
   "source": "Gegevenscatalogus BGT hoofdstuk 7 (IMGeo-Object)",
-  "note": "Expert answer: De attributen van IMGeo-Object: objectBeginTijd, objectEindTijd, identificatie, tijdstipRegistratie, eindRegistratie, LV-publicatiedatum, bronhouder, inOnderzoek, relatieveHoogteligging en status. Daarnaast staat plus-status [0-1] bij hetzelfde objecttype; dat attribuut is optioneel gevuld. Key points: de tien genoemde attributen; plus-status als optioneel attribuut."
+  "note": "Expert answer: De attributen van IMGeo-Object: objectBeginTijd, objectEindTijd, identificatie, tijdstipRegistratie, eindRegistratie, LV-publicatiedatum, bronhouder, inOnderzoek, relatieveHoogteligging en status. Daarnaast staat plus-status [0-1] bij hetzelfde objecttype; dat attribuut is optioneel gevuld. Key points: de tien genoemde attributen; plus-status als optioneel attribuut. Since test set version 0.3 the format asks for names only, and the names the context server of the DSFL catalog uses count too (bgt-status, relatieve hoogteligging): in the measurement of 1 December 2026 every run with that server answered a list of objects with name and kardinaliteit, which the answer schema refused, so the question could not be passed whatever the server served."
 }
