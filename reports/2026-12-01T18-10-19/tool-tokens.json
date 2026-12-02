@@ -1,0 +1,22 @@
+{
+ "12f5932547153543ce5c6dfb": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "tokens": 19676,
+  "tools": 24
+ },
+ "58dfaf23ad6167f112ae799f": {
+  "model": "anthropic/claude-haiku-5-5",
+  "tokens": 3576,
+  "tools": 2
+ },
+ "61a24be3d044bdeb96444d45": {
+  "model": "anthropic/claude-haiku-5-5",
+  "tokens": 19676,
+  "tools": 24
+ },
+ "9d5f638dfb7f9086f7d6a7a4": {
+  "model": "anthropic/claude-sonnet-5-5",
+  "tokens": 3569,
+  "tools": 2
+ }
+}
