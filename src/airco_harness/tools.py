@@ -29,6 +29,8 @@ PAGE_CHARS = 40_000
 MAP_STORE = "show_on_map"  # sample store key: {url: GeoJSON the map loaded from it}
 MAP_MAX_BYTES = 50_000_000
 MAP_TIMEOUT = 120
+# The most characters of a server's error message that show_on_map passes on.
+ERROR_DETAIL_CHARS = 500
 USER_AGENT = "Mozilla/5.0 (compatible; airco-harness/0.1; +https://github.com/Geonovum-labs/airco-harness)"
 
 
@@ -119,6 +121,22 @@ def show_on_map() -> Tool:
     return execute
 
 
+def error_detail(resp: httpx.Response) -> str:
+    """Why the server refused a request, in one line: the detail or title of a problem document (RFC 9457), else the
+    start of the body. An API names the cause there, such as an unknown property, which the agent needs to correct
+    its URL."""
+    try:
+        problem = json.loads(resp.content)
+    except ValueError:
+        problem = None
+    if isinstance(problem, dict) and (problem.get("detail") or problem.get("title")):
+        text = str(problem.get("detail") or problem.get("title"))
+    else:
+        text = resp.text
+    text = " ".join(text.split())
+    return text if len(text) <= ERROR_DETAIL_CHARS else text[: ERROR_DETAIL_CHARS - 1] + "…"
+
+
 async def load_geojson(url: str) -> dict:
     """The JSON document at a URL, fetched once."""
     target = fetchable(url)
@@ -130,7 +148,8 @@ async def load_geojson(url: str) -> dict:
     except (httpx.HTTPError, httpx.InvalidURL) as error:
         raise ToolError(f"{type(error).__name__}: {error}") from error
     if not 200 <= resp.status_code < 300:
-        raise ToolError(f"HTTP {resp.status_code}")
+        detail = error_detail(resp)
+        raise ToolError(f"HTTP {resp.status_code}: {detail}" if detail else f"HTTP {resp.status_code}")
     if len(resp.content) > MAP_MAX_BYTES:
         raise ToolError(f"response larger than {MAP_MAX_BYTES // 1_000_000} MB")
     try:
