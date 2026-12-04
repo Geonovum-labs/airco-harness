@@ -285,9 +285,9 @@ def test_a_server_that_reports_another_version_than_its_pin_fails_the_run(tmp_pa
 
 def test_the_bag_variant_reaches_the_pinned_ldproxy_on_the_host_and_runs_the_bag_samples():
     [bag] = tasks.VARIANTS["mcp-bag-ldproxy"].mcp
-    assert (bag.name, bag.url, bag.version) == ("bag", "http://localhost:7080/bag/mcp", "261128090659")
+    assert (bag.name, bag.url, bag.version) == ("bag", "http://localhost:7080/bag/mcp", "261204105330")
     assert bag.image == tasks.LDPROXY_IMAGE and "@sha256:" in bag.image
-    assert bag.config == "https://github.com/cportele/dsfl-ai/tree/v0.2.5 (be8bbc574a8152921d496e9a475b4b754f16223b)"
+    assert bag.config == "https://github.com/cportele/dsfl-ai/tree/v0.2.7 (5ff26ce3fc39bf96474097ded3336809b78b6768)"
     assert [s.id for s in airco(testset="dsfl", variant="mcp-bag-ldproxy", agent="inspect").dataset] == [f"dsfl-0{n}" for n in range(1, 6)]
 
 
@@ -309,7 +309,7 @@ def test_the_bgt_variant_gives_three_named_servers_one_of_them_on_the_host(monke
         ("subsurface-models", "http://localhost:18082/mcp"),
     ]
     assert servers[2].image.endswith("sha256:806d7ff5d58dab50c445dd7f1a4a1208e6b785eadcb759b589f7f66c48b36a2c") and servers[2].version == "1.0.13"
-    assert (servers[0].version, servers[1].version) == ("261120115005", "261120104208")
+    assert (servers[0].version, servers[1].version) == ("261204084903", "261120104208")
     assert tasks.takes(variant, "claude-code") and tasks.takes(variant, "inspect") and not tasks.takes(variant, "model")
     assert [s.id for s in airco(testset="dsfl", variant=variant, agent="inspect").dataset] == ["dsfl-16"]
     monkeypatch.setenv("AIRCO_SUBSURFACE_MODELS_URL", "http://localhost:9000/mcp")

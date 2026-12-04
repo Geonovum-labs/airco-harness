@@ -142,15 +142,17 @@ class Variant:
 GROUNDWATER_MONITORING_IMAGE = "ghcr.io/sjaakd/mcp-groundwater-monitoring@sha256:0f4bd731e90fc2fcf29f0a221f93aa74d5b6c0d40d08a54adff07735a38577ee"
 # Revision cb6b5d6 of 20 November 2026, with the GeoTOP and REGIS tiles of Amersfoort in the image.
 SUBSURFACE_MODELS_IMAGE = "ghcr.io/sjaakd/mcp-subsurface-models@sha256:806d7ff5d58dab50c445dd7f1a4a1208e6b785eadcb759b589f7f66c48b36a2c"
-# The servers of bag.ldproxy.net, run on the host from the ldproxy data directory of github.com/cportele/dsfl-ai at tag v0.2.5 (28 November 2026),
-# with its dump of Amersfoort; airco-servers starts it. The ldproxy image is the tag aird-261128092935 that the repository names, by digest.
-# From v0.2.0 the MCP tools of bag (smaller argument schemas, more filter-only queryables), the DSO workflows (plain-text rule
-# texts, descriptions for agents, more concurrent jobs, toelichtingen) and the image changed, so bag and dso report other
-# serverInfo.versions; the configuration of bgt and wijkenbuurten, and so their versions, and the dump are the same.
+# The servers of bag.ldproxy.net, run on the host from the ldproxy data directory of github.com/cportele/dsfl-ai at tag v0.2.7 (4 December 2026),
+# with its dump of Amersfoort; airco-servers starts it. The ldproxy image is the tag aird-261204122048 that the repository names, by digest.
+# From v0.2.5 the MCP tools of bag and bgt (one tool to query and one to describe all collections, geometry only on request,
+# shorter stored-query arguments), the queryables (bouwjaarPand of verblijfsobject), aggregate-features (no limit on the
+# features read, conditions per collection) and the image changed, so bag and bgt report other serverInfo.versions; the
+# configuration of dso and wijkenbuurten, and so their versions, and the dump are the same. v0.2.7 adds the statuses of
+# objects in use to the bag instructions, and its image validates the arguments of the collection tools like the API.
 DSFL_AI_REPOSITORY = "cportele/dsfl-ai"
-DSFL_AI_COMMIT = "be8bbc574a8152921d496e9a475b4b754f16223b"
-DSFL_AI_CONFIG = f"https://github.com/{DSFL_AI_REPOSITORY}/tree/v0.2.5 ({DSFL_AI_COMMIT})"
-LDPROXY_IMAGE = "iide/ldproxy@sha256:69887e9592bf922b19bf419306bf4d9a3d033e2836cd6c38d003be5b02d987e3"
+DSFL_AI_COMMIT = "5ff26ce3fc39bf96474097ded3336809b78b6768"
+DSFL_AI_CONFIG = f"https://github.com/{DSFL_AI_REPOSITORY}/tree/v0.2.7 ({DSFL_AI_COMMIT})"
+LDPROXY_IMAGE = "iide/ldproxy@sha256:c708955d7b8c3bd38f2f3c85eebd76fa167d9f07390e849e2533000938c60f64"
 LDPROXY_DB_IMAGE = "imresamu/postgis@sha256:b5766ee720aca09c61b9a868abefbf273348a4b90ad4cf146b4f8c9ac85d48e4"
 
 
@@ -198,24 +200,24 @@ VARIANTS = {
         tags=("groundwater",),
     ),
     "mcp-bag-ldproxy": Variant(
-        "Variant 0 plus the MCP server of the BAG API of ldproxy (github.com/cportele/dsfl-ai, v0.2.5), which holds Amersfoort only "
+        "Variant 0 plus the MCP server of the BAG API of ldproxy (github.com/cportele/dsfl-ai, v0.2.7), which holds Amersfoort only "
         "(BAG extract of 8 October 2026), running on the host.",
-        mcp=(ldproxy_server("bag", "261128090659"),),
+        mcp=(ldproxy_server("bag", "261204105330"),),
         tags=("bag",),
     ),
     # Workflows that call the APIs of the DSO live, with the API keys DSO_APIKEY and DSO_IHRAPIKEY that airco-servers passes on to
     # the ldproxy; the answers are those of the DSO on the day of the call. Join it with mcp-bag-ldproxy for what is at an address.
     "mcp-dso-ldproxy": Variant(
-        "Variant 0 plus the MCP server of the DSO API of ldproxy (github.com/cportele/dsfl-ai, v0.2.5): workflows (Arazzo) on the rules of the "
+        "Variant 0 plus the MCP server of the DSO API of ldproxy (github.com/cportele/dsfl-ai, v0.2.7): workflows (Arazzo) on the rules of the "
         "Omgevingswet at an address in Amersfoort, which call the APIs of the Digitaal Stelsel Omgevingswet live, running on the host.",
         mcp=(ldproxy_server("dso", "261127160037"),),
         tags=("dso",),
     ),
     "mcp-bgt-wijkenbuurten-subsurface": Variant(
-        "Variant 0 plus the MCP servers of the BGT and the CBS wijken en buurten of ldproxy (github.com/cportele/dsfl-ai, v0.2.5, Amersfoort) and the "
+        "Variant 0 plus the MCP servers of the BGT and the CBS wijken en buurten of ldproxy (github.com/cportele/dsfl-ai, v0.2.7, Amersfoort) and the "
         "subsurface models MCP server (github.com/sjaakd/mcp-subsurface-models) with the Amersfoort extract of GeoTOP and REGIS in its image, all on the host.",
         mcp=(
-            ldproxy_server("bgt", "261120115005"),
+            ldproxy_server("bgt", "261204084903"),
             ldproxy_server("wijkenbuurten", "261120104208"),
             SUBSURFACE_MODELS,
         ),
