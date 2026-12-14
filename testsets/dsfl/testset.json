@@ -1,7 +1,7 @@
 {
   "purpose": "Questions for the Dataspace Fysieke Leefomgeving as a citizen asks them, whose answers are in the BAG, the BGT, the BRO or the rules of the Omgevingswet in the DSO. Five samples are the BAG questions of scenario 1 of the use case group; the other samples concern groundwater, subsurface models, buurten by paving and clay, what the BGT says about paving, and whether a homeowner needs a permit.",
-  "version": "0.19",
-  "date": "2026-11-27",
+  "version": "0.20",
+  "date": "2026-12-04",
   "bundle": {
     "version": "2026-11",
     "manifest_sha256": "1edb3bb556f7075373adbc2ab70f4f1dcbe46de5ac73b9f00ee386534df1bfb9",

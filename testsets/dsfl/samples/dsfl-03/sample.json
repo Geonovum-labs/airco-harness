@@ -4,7 +4,7 @@
   "tags": [
     "bag"
   ],
-  "input": "Show on the map which buildings in Amersfoort have been demolished in the last 10 years.",
+  "input": "It is 12 November 2026. Show on the map which buildings in Amersfoort have been demolished in the last 10 years.",
   "metadata": {
     "status": "draft",
     "hypothesis": "The PDOK WFS and most BAG viewers hold no demolished panden, so an agent needs a source with history, such as the BAG 2.0 Extract at bag.ldproxy.net. Then it has to find the status Pand gesloopt, filter on the date of the status, and show about 2,800 panden on a map. Likely failures: a map of panden that still exist, only the first page of results (bag.ldproxy.net returns 10 features by default and at most 5,000 per page, and its next links fail), or no map at all.",
