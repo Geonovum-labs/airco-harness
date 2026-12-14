@@ -33,6 +33,11 @@ class Handler(BaseHTTPRequestHandler):
             "/missing": (b"gone", "text/plain", 404),
             "/map": (MAP_DOCUMENT.get("body", b"{}"), "application/json", 200),
             "/notjson": (b"<html>no</html>", "text/html", 200),
+            "/problem": (
+                b'{"status":400,"title":"Bad Request","detail":"Parameter value \'[geometry]\' is invalid for parameter \'properties\'"}',
+                "application/problem+json",
+                400,
+            ),
         }.get(path, (b"not found", "text/plain", 404))
         self.send_response(status)
         self.send_header("Content-Type", kind)
@@ -116,6 +121,16 @@ def test_show_on_map_url_errors_are_tool_errors(server):
     ):
         with pytest.raises(ToolError):
             asyncio.run(show(**arguments))
+
+
+def test_show_on_map_url_errors_name_why_the_server_refused(server):
+    show = tools.show_on_map()
+    with pytest.raises(ToolError) as problem:
+        asyncio.run(show(url=f"{server}/problem"))
+    assert str(problem.value) == "HTTP 400: Parameter value '[geometry]' is invalid for parameter 'properties'"
+    with pytest.raises(ToolError) as text:
+        asyncio.run(show(url=f"{server}/missing"))
+    assert str(text.value) == "HTTP 404: gone"
 
 
 def test_show_on_map_url_is_recorded_in_the_store_and_rescore_does_not_fetch_again(tmp_path):
