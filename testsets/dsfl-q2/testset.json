@@ -1,7 +1,7 @@
 {
  "purpose": "Question 2 of the DSFL use cases, the part 'at this address: what is there', on BAG, BGT and the CBS areas. Cases are composed from quantities and operations and take several dependent steps; places are named without codes and quantities described without property names. Dev and test are mostly combinations that train does not have. The split is by buurt.",
- "version": "0.8",
- "date": "2026-12-09",
+ "version": "0.9",
+ "date": "2026-12-22",
  "seed": 2026,
  "dataset": "BAG 2.0 Extract, stand 8 October 2026",
  "dsfl_ai_tag": "v0.2.7",

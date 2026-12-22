@@ -435,7 +435,7 @@ def _good(want):
     if isinstance(want, dict) and "tolerance" in want:
         return want["value"]
     if isinstance(want, dict) and "one_of" in want:
-        return want["one_of"][0]
+        return _good(want["one_of"][0])
     if isinstance(want, dict) and "set" in want:
         return want["set"]
     return want
@@ -443,8 +443,9 @@ def _good(want):
 
 def _wrong(want):
     good = _good(want)
-    if isinstance(want, dict) and "tolerance" in want:
-        return good + 10 * want["tolerance"] + 1
+    numbers = [w for w in want["one_of"] if isinstance(w, dict)] if isinstance(want, dict) and "one_of" in want else [want]
+    if numbers and all(isinstance(w, dict) and "tolerance" in w for w in numbers):
+        return max(w["value"] + 10 * w["tolerance"] for w in numbers) + 1
     if isinstance(good, bool):
         return not good
     if isinstance(good, (int, float)):
