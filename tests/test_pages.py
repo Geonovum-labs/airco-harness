@@ -373,3 +373,20 @@ def test_the_site_shows_the_start_of_a_long_mcp_message_and_its_length():
     received = "y" * (sitedata.MCP_SHOWN_CHARS + 10)
     [shown] = sitedata.mcp_messages([{"server": "s", "method": "tools/call", "at": 1.0, "sent": "{}", "received": received, "received_chars": 70_000}])
     assert (shown["sent"], len(shown["received"]), shown["received_chars"]) == ("{}", sitedata.MCP_SHOWN_CHARS, 70_000) and "sent_chars" not in shown
+
+
+def test_a_measurement_says_who_made_its_runs_when_another_harness_made_them(tmp_path):
+    from inspect_ai.log import read_eval_log, write_eval_log
+
+    reports = tmp_path / "reports"
+    [path] = imgeo_measurement(reports).glob("*.eval")
+    log = read_eval_log(str(path))
+    entry = {"by": "Gradient Data Science", "harness": "mini-swe-agent 2.4.6 in another benchmark", "note": "Converted from its trajectories."}
+    log.eval.metadata = (log.eval.metadata or {}) | {"imported": entry}
+    write_eval_log(log, str(path))
+
+    [shown] = pages.build(reports, tmp_path / "site")
+
+    assert shown["imported"] == [entry]
+    assert strict(tmp_path / "site" / "data.json")["measurements"][0]["imported"] == [entry]
+    assert sitedata.imported(path.parent) == [entry]

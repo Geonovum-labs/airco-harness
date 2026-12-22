@@ -365,6 +365,21 @@ def started(log_dir: Path) -> str:
     return min(created).astimezone(UTC).isoformat()
 
 
+def imported(log_dir: Path) -> list[dict]:
+    """Who made the runs of a measurement with which harness, when not this one: the "imported" entry of each log's metadata, each once.
+
+    An imported log is an Inspect log converted from the record of another harness, such as {"by": "Gradient Data Science",
+    "harness": "mini-swe-agent 2.4.6 in the kadaster-dsfl benchmark", "note": "..."}. Its trajectory comes from that record; its
+    scores are this harness's, from airco-rescore. The site marks such a measurement, so that nobody takes it for a run of this harness.
+    """
+    found: list[dict] = []
+    for path in sorted(log_dir.glob("*.eval")):
+        entry = (read_eval_log(str(path), header_only=True).eval.metadata or {}).get("imported")
+        if entry and entry not in found:
+            found.append(entry)
+    return found
+
+
 def measurement(name: str, log_dir: Path) -> tuple[dict, list[dict], dict]:
     """One measurement: its facts, its runs, and the map questions among its samples, keyed "<measurement>/<sample>"."""
     table = report.runs(str(log_dir))
@@ -398,6 +413,7 @@ def measurement(name: str, log_dir: Path) -> tuple[dict, list[dict], dict]:
         "agents": _distinct(table["agent"]),
         "variants": _distinct(table["variant"]),
         "questions": questions(log_dir),
+        "imported": imported(log_dir),
     }
     maps = {
         f"{name}/{sample}": {

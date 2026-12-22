@@ -186,6 +186,9 @@ function testsetLabel(m) {
 
 // ---------- overview ----------
 
+/** The samples of a measurement for the list of measurements: each one by name, or for a long list the first and the last. */
+const samplesText = samples => samples.length > 12 ? `${samples.length} samples, ${samples[0]} to ${samples.at(-1)}` : samples.join(", ");
+
 function overview() {
   if (!data.measurements.length) return [h("h1", {text: "Measurements"}), h("p", {class: "empty", text: "No measurements yet."})];
   const p = params();
@@ -234,8 +237,9 @@ function overview() {
   body.push(h("h2", {text: "All measurements", style: "margin-top:1.75rem"}), table(
     ["Start", "Test set and samples", "Agents", "Models", "Runs", "Cost", ""],
     ms.map(m => h("tr", {},
-      h("td", {class: "nowrap"}, h("a", {href: `${m.name}/report.html`, text: when(m.name)}), h("div", {class: "muted", style: "font-size:0.78rem", text: m.name})),
-      h("td", {}, h("div", {class: "nowrap", text: testsetLabel(m)}), h("div", {class: "muted", style: "font-size:0.85rem", text: m.samples.join(", ")})),
+      h("td", {class: "nowrap"}, h("a", {href: `${m.name}/report.html`, text: when(m.name)}), h("div", {class: "muted", style: "font-size:0.78rem", text: m.name}),
+        m.imported?.length ? h("span", {class: "tag", text: "imported"}) : null),
+      h("td", {}, h("div", {class: "nowrap", text: testsetLabel(m)}), h("div", {class: "muted", style: "font-size:0.85rem", text: samplesText(m.samples)})),
       h("td", {class: "nowrap"}, m.agents.map(a => h("div", {text: a}))),
       h("td", {}, m.models.map(x => h("span", {class: "chip", text: x}))),
       h("td", {class: "num", text: String(m.runs)}),
@@ -1095,6 +1099,14 @@ function runDetail(d, m, run, onClose) {
 
 let arriving = true;
 
+/** A measurement whose runs another harness made says so first, with who made them and how. */
+function importedNote(m) {
+  if (!m.imported?.length) return null;
+  return h("div", {class: "warning", role: "note"}, h("b", {text: "Imported runs. "}),
+    "This harness did not make these runs. They were converted to Inspect logs from the record of another harness; the scores are this harness's, from airco-rescore.",
+    h("ul", {}, m.imported.map(i => h("li", {text: [`Made by ${i.by} with ${i.harness}.`, i.note].filter(Boolean).join(" ")}))));
+}
+
 function measurementPage() {
   const name = document.body.dataset.measurement;
   const m = MEASUREMENTS.get(name);
@@ -1146,6 +1158,7 @@ function measurementPage() {
       h("a", {href: `https://github.com/Geonovum-labs/airco-harness/blob/main/reports/${name}/report.md`, text: "report.md"}), " · ",
       h("a", {href: `../compare.html#by=${d.variants.length > 1 ? "variant" : "model"}&measurement=${encodeURIComponent(name)}`, text: d.variants.length > 1 ? "Compare variants" : "Compare"})),
     h("h1", {text: `Measurement of ${when(name)}`}),
+    importedNote(m),
     h("p", {class: "facts"}, facts.map(([k, v]) => h("span", {}, `${k} `, h("b", {text: v})))),
     h("div", {class: "filters"}, select("Metric", Object.entries(PAGE_METRICS).map(([k, v]) => [k, v.option]), metric,
       v => { setParams({metric: v === Object.keys(PAGE_METRICS)[0] ? null : v}); render(); })),
