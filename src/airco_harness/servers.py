@@ -7,7 +7,7 @@ up starts the host servers of the variants named, and no others, and waits until
 serverInfo.version; it takes the options of airco-matrix and reads only --variants. A server whose URL variable
 (AIRCO_<NAME>_URL) is set runs elsewhere, so up checks it but does not start it. down stops every server it can start.
 
-A server of github.com/sjaakd is one container. The ldproxy servers (bag, bgt, wijkenbuurten) are the APIs of one
+A server of github.com/sjaakd is one container. The ldproxy servers (bag, bgt, wijkenbuurten, postcode6) are the APIs of one
 ldproxy with its database, so they start together: the data directory of github.com/cportele/dsfl-ai at the commit
 of tasks.py runs with its own Docker Compose setup, unchanged, with the images of tasks.py. Its dump of Amersfoort is
 in Git LFS; the files come from GitHub's media URL of the commit and are checked against the sha256 of their LFS

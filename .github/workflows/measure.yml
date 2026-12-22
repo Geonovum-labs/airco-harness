@@ -17,7 +17,7 @@ on:
         default: dsfl
       # tests/test_workflow.py checks that the description names every variant of tasks.py, in its order.
       variants:
-        description: "Variants, comma-separated; join two with +: 0, mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-dso-ldproxy, mcp-bgt-wijkenbuurten-subsurface, mcp-subsurface-models, bag-bgt-portolan, mcp-dsfl-context, skill-metadata, skill-mim, skill-mim-kennis, skill-mim-combi, skill-mim-kennis-original, skill-mim-combi-original, skill-mcp-bag-bgt-dso-subsurface"
+        description: "Variants, comma-separated; join two with +: 0, mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-dso-ldproxy, mcp-bgt-wijkenbuurten-subsurface, mcp-bgt-wijkenbuurten-postcode6-ldproxy, mcp-subsurface-models, bag-bgt-portolan, mcp-dsfl-context, skill-metadata, skill-mim, skill-mim-kennis, skill-mim-combi, skill-mim-kennis-original, skill-mim-combi-original, skill-mcp-bag-bgt-dso-subsurface"
         default: "0"
       agent_model:
         description: "Agent: model (the model alone)"

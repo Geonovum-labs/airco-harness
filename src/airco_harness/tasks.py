@@ -223,6 +223,18 @@ VARIANTS = {
         ),
         tags=("bgt",),
     ),
+    # The BGT and both CBS APIs without the subsurface models server; joined with mcp-bag-ldproxy it gives all the data of the
+    # catalog of bag-bgt-portolan, as MCP servers.
+    "mcp-bgt-wijkenbuurten-postcode6-ldproxy": Variant(
+        "Variant 0 plus the MCP servers of the BGT, the CBS wijken en buurten and the CBS postcode areas of ldproxy (github.com/cportele/dsfl-ai, "
+        "v0.2.7, Amersfoort), running on the host.",
+        mcp=(
+            ldproxy_server("bgt", "261204084903"),
+            ldproxy_server("wijkenbuurten", "261120104208"),
+            ldproxy_server("postcode6", "261204080831"),
+        ),
+        tags=("bgt", "postcode6"),
+    ),
     # The subsurface models server alone, to join with a variant that gives the BGT and the CBS buurten in another form.
     "mcp-subsurface-models": Variant(
         "Variant 0 plus the subsurface models MCP server (github.com/sjaakd/mcp-subsurface-models) with the Amersfoort extract of GeoTOP and REGIS "
