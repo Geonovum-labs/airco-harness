@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-wijk-compare",
+    "new-both",
+    "mark",
+    "dev"
+  ],
+  "input": "Which wijk of Amersfoort has more homes within 300 m of a school per 100 homes as a whole: Bosgebied or Nieuwland? Answer with only a JSON object with the keys \"higher\", the name of that wijk, \"first\", the number for the first wijk, and \"second\". A home is a unit of the BAG that is used for living and is in use today; a school is a unit in use for education, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two wijken named without a code, two sums over all the buurten of each, and a comparison of the rates. Likely failures: the buurten of the same names, the mean of the rates of the buurten, one wijk done.",
+    "expected_variant": 1,
+    "location": "near_school/homes of wijken WK030734 and WK030724",
+    "absence": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-compare",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the sports facility nearest to Korvetweg 21, 3813TR Amersfoort, measured between the two locations. It lies in another buurt than the address. Which of the two buurten has more m2 of road surface per 100 buildings? Answer with only a JSON object with the keys \"own_buurt\" and \"other_buurt\", their names, \"own_value\", \"other_value\" and \"higher\", \"own\" or \"other\". Road surface is the area of all road parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Five steps: the address, its buurt, the nearest unit of a kind, the buurt of that unit, and the same rate for both buurten. Likely failures: the surroundings used instead of the buurten, the wrong unit, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000406396 in buurt BU03070600; the nearest unit used as sports facility in buurt BU03070402; road/panden of both",
+    "absence": false
+  }
+}

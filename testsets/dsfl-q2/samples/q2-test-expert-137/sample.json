@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-two-address",
+    "test-only",
+    "mark",
+    "test"
+  ],
+  "input": "Take the buurt in which Muurhuizen 20, 3811EJ Amersfoort lies and the buurt in which Van de Grootevheenerf 9, 3828LJ Hoogland lies. Which of the two buurten has more m2 of footpath per hectare? Answer with only a JSON object with the keys \"higher\", the name of that buurt, \"first\", the number for the buurt of the first address, and \"second\". Footpath is the area of the road parts of the BGT of today at ground level that are footpaths, each counted whole for the buurt it belongs to.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two addresses, each to its buurt, the same computation for both buurten, then a comparison. Likely failures: the surroundings of the addresses used instead of their buurten, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobjecten 0307010000508723 and 0307010000509697; footpath/hectare of buurten BU03070102 and BU03071906",
+    "absence": false
+  }
+}

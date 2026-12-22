@@ -1,0 +1,25 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "second",
+        "Dassenberg e.o.",
+        "BU03072801",
+        "Dassenberg e.o. (BU03072801)",
+        "buurt Dassenberg e.o.",
+        "buurt Dassenberg e.o. (BU03072801)"
+      ]
+    },
+    "first": {
+      "value": 6206.44,
+      "tolerance": 248.26
+    },
+    "second": {
+      "value": 9307.34,
+      "tolerance": 372.29
+    }
+  },
+  "source": "Recorded 2026-12-09; compare: footprint, homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

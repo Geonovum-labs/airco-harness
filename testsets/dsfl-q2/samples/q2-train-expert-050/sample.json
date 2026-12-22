@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-around",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "Take the sports facility nearest to Gruttostraat 3, 3815HG Amersfoort, measured between the two locations. How far is it, and how many homes lie within 200 m of it? Answer with only a JSON object with the keys \"unit\", the identification of the sports facility in the BAG, \"distance_m\" and \"homes\". A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Three steps that each depend on the one before: the address, the nearest object of a kind, the homes around that object. Likely failures: the homes around the address, an object that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000507987, the nearest with sportfunctie, and the homes around that",
+    "absence": false
+  }
+}

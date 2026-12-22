@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-from-address",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "In which buurt does Abraham Blankaartsingel 61, 3813PA Amersfoort lie, and how many homes per hectare does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000433073; homes/hectare of buurt BU03070900",
+    "absence": false
+  }
+}

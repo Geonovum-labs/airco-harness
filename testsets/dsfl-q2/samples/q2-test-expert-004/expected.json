@@ -1,0 +1,25 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "first",
+        "Bekenstein / De Luiaard",
+        "BU03071500",
+        "Bekenstein / De Luiaard (BU03071500)",
+        "buurt Bekenstein / De Luiaard",
+        "buurt Bekenstein / De Luiaard (BU03071500)"
+      ]
+    },
+    "first": {
+      "value": 42472.2,
+      "tolerance": 849.4
+    },
+    "second": {
+      "value": 21738.5,
+      "tolerance": 434.8
+    }
+  },
+  "source": "Recorded 2026-12-09; compare: road in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

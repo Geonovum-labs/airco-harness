@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-from-address",
+    "new-quantity",
+    "mark",
+    "test"
+  ],
+  "input": "In which buurt does Liendertsedreef 39, 3815AB Amersfoort lie, and how many homes within 150 m of a waste container per 100 homes does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A home is a unit of the BAG that is used for living and is in use today; a waste container is a container of the BGT of today for waste or a point where waste is collected separately, in or outside the buurt; measure from the location of the home.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000480145; near_container/homes of buurt BU03071000",
+    "absence": false
+  }
+}

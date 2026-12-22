@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-wijk-compare",
+    "new-both",
+    "mark",
+    "dev"
+  ],
+  "input": "Which wijk of Amersfoort has more homes within 30 m of a parking bay per 100 homes as a whole: Vathorst-De Bron or Bosgebied? Answer with only a JSON object with the keys \"higher\", the name of that wijk, \"first\", the number for the first wijk, and \"second\". A home is a unit of the BAG that is used for living and is in use today; a parking bay is a road part of the BGT of today that serves as a parking bay, in or outside the buurt; measure from the location of the home to the edge of the bay.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two wijken named without a code, two sums over all the buurten of each, and a comparison of the rates. Likely failures: the buurten of the same names, the mean of the rates of the buurten, one wijk done.",
+    "expected_variant": 1,
+    "location": "near_parking/homes of wijken WK030730 and WK030734",
+    "absence": false
+  }
+}

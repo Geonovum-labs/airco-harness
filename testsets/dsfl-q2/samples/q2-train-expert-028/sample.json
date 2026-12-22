@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-compare",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "Which has more homes in a building from before 1945 per 100 buildings: buurt Birkhoven / Bokkeduinen in Amersfoort or buurt Coninckstraat e.o.? Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the buurten are named above, \"first\", the number for the first buurt, and \"second\". A home is a unit of the BAG that is used for living and is in use today; the year is the original construction year of the building it is in. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The same computation for two areas, then a comparison. Likely failures: one area computed and the other guessed, the absolute number compared where a rate is asked.",
+    "expected_variant": 1,
+    "location": "old_homes/panden of buurten BU03073401 and BU03070104",
+    "absence": false
+  }
+}

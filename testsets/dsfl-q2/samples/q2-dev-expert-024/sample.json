@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-compare",
+    "new-quantity",
+    "mark",
+    "dev"
+  ],
+  "input": "Compare buurt Woudzoom e.o. in Amersfoort with buurt Rivierenbuurt-West: where are there more buildings whose footprint differs by more than 10% between the BAG and the BGT per 100 buildings? Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the buurten are named above, \"first\", the number for the first buurt, and \"second\". Take the buildings of the BAG that stand today and have buildings of the BGT of today referring to them; compare the ground area in the BAG with the area of those BGT buildings together, as a share of the BAG area. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The same computation for two areas, then a comparison. Likely failures: one area computed and the other guessed, the absolute number compared where a rate is asked.",
+    "expected_variant": 1,
+    "location": "mismatch/panden of buurten BU03072102 and BU03070301",
+    "absence": false
+  }
+}

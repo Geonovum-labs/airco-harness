@@ -1,0 +1,25 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "second",
+        "Vlasakkers",
+        "BU03073402",
+        "Vlasakkers (BU03073402)",
+        "buurt Vlasakkers",
+        "buurt Vlasakkers (BU03073402)"
+      ]
+    },
+    "first": {
+      "value": 1.08,
+      "tolerance": 0.05
+    },
+    "second": {
+      "value": 3.21,
+      "tolerance": 0.13
+    }
+  },
+  "source": "Recorded 2026-12-09; compare: mismatch, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

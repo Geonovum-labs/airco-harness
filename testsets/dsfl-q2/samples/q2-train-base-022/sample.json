@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "base",
+    "op-single",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many offices does buurt Stadhuisplein in Amersfoort have? Answer with only a JSON object with the key \"value\". An office is a unit of the BAG that is in use today as an office.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "One number over an area, counted or summed on the server. Likely failures: a first page, another reading of what counts.",
+    "expected_variant": 1,
+    "location": "offices of buurt BU03070107",
+    "absence": false
+  }
+}

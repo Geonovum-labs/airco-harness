@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-two-address",
+    "new-both",
+    "mark",
+    "dev"
+  ],
+  "input": "Take the buurt in which Utrechtseweg 302, 3818EV Amersfoort lies and the buurt in which De Koop 78, 3828RJ Hoogland lies. Which of the two buurten has more homes within 150 m of a waste container per 100 homes? Answer with only a JSON object with the keys \"higher\", the name of that buurt, \"first\", the number for the buurt of the first address, and \"second\". A home is a unit of the BAG that is used for living and is in use today; a waste container is a container of the BGT of today for waste or a point where waste is collected separately, in or outside the buurt; measure from the location of the home.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two addresses, each to its buurt, the same computation for both buurten, then a comparison. Likely failures: the surroundings of the addresses used instead of their buurten, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobjecten 0307010000569124 and 0307010000390671; near_container/homes of buurten BU03073403 and BU03071904",
+    "absence": false
+  }
+}

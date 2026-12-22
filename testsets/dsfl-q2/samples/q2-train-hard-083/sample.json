@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-growth",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many homes did buurt De Baken in Amersfoort have on 1 January 2015 and on 1 January 2025, and by what percentage did the number change? Answer with only a JSON object with the keys \"homes_2015\", \"homes_2025\" and \"change_percent\". A home is a unit of the BAG that is used for living and was in use on the date in question.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two counts on the versions valid at two dates, and a percentage. Likely failures: today's count used for 2025, construction years used instead of the history.",
+    "expected_variant": 1,
+    "location": "homes of buurt BU03073103 on both dates",
+    "absence": false
+  }
+}

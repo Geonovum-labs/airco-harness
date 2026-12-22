@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-from-address",
+    "new-quantity",
+    "mark",
+    "test"
+  ],
+  "input": "In which buurt does Zandbergenlaan 120, 3817GS Amersfoort lie, and how many buildings that the BGT does not have per 100 buildings does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". Count the buildings of the BAG that stand today to which no building of the BGT of today refers. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000502128; missing/panden of buurt BU03071602",
+    "absence": false
+  }
+}

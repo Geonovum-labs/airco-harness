@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "verblijfsobject": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gebruiksdoel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "oppervlakte": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "verblijfsobject",
+    "gebruiksdoel",
+    "oppervlakte"
+  ],
+  "additionalProperties": true
+}

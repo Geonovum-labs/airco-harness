@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-buurt",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the school nearest to Garietstraat 217, 3813BL Amersfoort, measured between the two locations. In which buurt does it lie, and how many m2 of ground covered by buildings per 100 buildings does that buurt have? Answer with only a JSON object with the keys \"unit\", the identification of the school in the BAG, \"buurt\", its name, and \"value\". Take the ground area of each building of the BAG that stands today. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps that each depend on the one before: the address, the nearest unit of a kind, the buurt of that unit, a number for that buurt. Likely failures: the buurt of the address used, a unit that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000519018, the nearest unit used as school, and footprint/panden of its buurt BU03070801",
+    "absence": false
+  }
+}

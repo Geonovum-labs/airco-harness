@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "test"
+  ],
+  "input": "For buurt Camera Obscurastraat e.o. in Amersfoort: the number of buildings per hectare. Answer with only a JSON object with the keys \"numerator\", the number of buildings, \"denominator\", the number of hectares of the buurt, and \"ratio\". A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "panden and hectare of buurt BU03070902",
+    "absence": false
+  }
+}

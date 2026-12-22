@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-share",
+    "new-quantity",
+    "mark",
+    "test"
+  ],
+  "input": "In buurt Bieshaar-Noord in Amersfoort, which part of the homes, as a percentage, are homes within 150 m of a waste container? Answer with only a JSON object with the keys \"part\", \"total\" and \"share_percent\". A home is a unit of the BAG that is used for living and is in use today; a waste container is a container of the BGT of today for waste or a point where waste is collected separately, in or outside the buurt; measure from the location of the home.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "A subset and the whole it belongs to, and a percentage. Likely failures: the subset defined differently from the whole, a first page.",
+    "expected_variant": 1,
+    "location": "near_container and homes of buurt BU03071902",
+    "absence": false
+  }
+}

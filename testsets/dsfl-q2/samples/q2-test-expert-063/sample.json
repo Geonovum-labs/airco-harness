@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "postcode6",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-compare",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the care facility nearest to Het Geheugen 55, 3823WS Amersfoort, measured between the two locations. It lies in another buurt than the address. Which of the two buurten has more m2 of road surface per 1,000 inhabitants? Answer with only a JSON object with the keys \"own_buurt\" and \"other_buurt\", their names, \"own_value\", \"other_value\" and \"higher\", \"own\" or \"other\". Road surface is the area of all road parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Five steps: the address, its buurt, the nearest unit of a kind, the buurt of that unit, and the same rate for both buurten. Likely failures: the surroundings used instead of the buurten, the wrong unit, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000394684 in buurt BU03072104; the nearest unit used as care facility in buurt BU03072106; road/inhabitants of both",
+    "absence": false
+  }
+}

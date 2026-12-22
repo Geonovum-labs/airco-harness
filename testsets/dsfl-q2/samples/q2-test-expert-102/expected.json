@@ -1,0 +1,28 @@
+{
+  "rule": "fields",
+  "expected": {
+    "buurt": {
+      "one_of": [
+        "Zuiderzeestedenbuurt-Oost",
+        "BU03073101"
+      ]
+    },
+    "wijk": {
+      "one_of": [
+        "Vathorst-De Laak",
+        "WK030731"
+      ]
+    },
+    "buurt_value": {
+      "value": 2.45,
+      "tolerance": 0.12
+    },
+    "wijk_value": {
+      "value": 2.01,
+      "tolerance": 0.1
+    },
+    "higher": "buurt"
+  },
+  "source": "Recorded 2026-12-09; vs_wijk: mismatch, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

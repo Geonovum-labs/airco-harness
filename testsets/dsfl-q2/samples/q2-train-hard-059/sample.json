@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "hard",
+    "op-around-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "Within 200 m of Lichtpenweg 112, 3821BA Amersfoort: how many parking bays are there per 100 homes? Measure from the location of the address in the BAG. Answer with only a JSON object with the keys \"numerator\", \"denominator\" and \"ratio\". A parking bay is a road part of the BGT of today that serves as a parking bay. A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two searches around the same point in different collections, and a division. Likely failures: the buurt of the address used instead of the circle.",
+    "expected_variant": 1,
+    "location": "parking and homes within 200 m of verblijfsobject 0307010000566430, buurt BU03072500",
+    "absence": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "base",
+    "op-single",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many homes in a building from before 1945 does buurt De Ham in Amersfoort have? Answer with only a JSON object with the key \"value\". A home is a unit of the BAG that is used for living and is in use today; the year is the original construction year of the building it is in.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "One number over an area, counted or summed on the server. Likely failures: a first page, another reading of what counts.",
+    "expected_variant": 1,
+    "location": "old_homes of buurt BU03071900",
+    "absence": false
+  }
+}

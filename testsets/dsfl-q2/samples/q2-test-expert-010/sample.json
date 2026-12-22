@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-from-address",
+    "new-quantity",
+    "mark",
+    "test"
+  ],
+  "input": "In which buurt does Lemairestraat 3, 3814VH Amersfoort lie, and how many homes within 30 m of a parking bay per 100 homes does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A home is a unit of the BAG that is used for living and is in use today; a parking bay is a road part of the BGT of today that serves as a parking bay, in or outside the buurt; measure from the location of the home to the edge of the bay.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000503097; near_parking/homes of buurt BU03070701",
+    "absence": false
+  }
+}

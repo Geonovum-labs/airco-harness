@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-share",
+    "new-quantity",
+    "mark",
+    "test"
+  ],
+  "input": "In buurt Dorrestein in Amersfoort, which part of the buildings, as a percentage, are buildings within 25 m of water? Answer with only a JSON object with the keys \"part\", \"total\" and \"share_percent\". A building is a building of the BAG that stands today; water is a water part of the BGT of today; measure between the edges of the two.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "A subset and the whole it belongs to, and a percentage. Likely failures: the subset defined differently from the whole, a first page.",
+    "expected_variant": 1,
+    "location": "panden_near_water and panden of buurt BU03071503",
+    "absence": false
+  }
+}

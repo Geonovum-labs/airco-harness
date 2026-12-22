@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "expert",
+    "op-two-address",
+    "test-only",
+    "mark",
+    "test"
+  ],
+  "input": "Take the buurt in which Utrechtseweg 30, 3811NB Amersfoort lies and the buurt in which Amsterdamseweg 92, 3812RS Amersfoort lies. Which of the two buurten has more private households per 100 buildings? Answer with only a JSON object with the keys \"higher\", the name of that buurt, \"first\", the number for the buurt of the first address, and \"second\". Take the private households of the CBS postcode areas of the buurt added up; a missing number counts as 0. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two addresses, each to its buurt, the same computation for both buurten, then a comparison. Likely failures: the surroundings of the addresses used instead of their buurten, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobjecten 0307010000484029 and 0307010000541431; households/panden of buurten BU03070204 and BU03070306",
+    "absence": false
+  }
+}

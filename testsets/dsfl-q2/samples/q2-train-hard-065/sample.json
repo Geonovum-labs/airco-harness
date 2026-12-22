@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "hard",
+    "op-from-address",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "In which buurt does Arendshorst 132, 3815VS Amersfoort lie, and how many m2 of ground covered by buildings per 1,000 inhabitants does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". Take the ground area of each building of the BAG that stands today. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000493584; footprint/inhabitants of buurt BU03071002",
+    "absence": false
+  }
+}

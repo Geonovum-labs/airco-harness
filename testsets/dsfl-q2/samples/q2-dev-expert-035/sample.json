@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-buurt",
+    "new-operation",
+    "mark",
+    "dev"
+  ],
+  "input": "Take the school nearest to Galvanistraat 11, 3817KP Amersfoort, measured between the two locations. In which buurt does it lie, and how many m2 of road surface per 100 buildings does that buurt have? Answer with only a JSON object with the keys \"unit\", the identification of the school in the BAG, \"buurt\", its name, and \"value\". Road surface is the area of all road parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps that each depend on the one before: the address, the nearest unit of a kind, the buurt of that unit, a number for that buurt. Likely failures: the buurt of the address used, a unit that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000492541, the nearest unit used as school, and road/panden of its buurt BU03071602",
+    "absence": false
+  }
+}
