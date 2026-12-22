@@ -58,6 +58,7 @@ A variant is what the agent gets besides the question, chosen with `-T variant=`
 | `mcp-bag-ldproxy` | Variant 0 plus the MCP server of the BAG API of ldproxy, on the host, for the agents `inspect` and `claude-code` | Those tagged `bag` |
 | `mcp-dso-ldproxy` | Variant 0 plus the MCP server of the DSO API of ldproxy, workflows on the rules of the Omgevingswet that call the APIs of the DSO live, on the host, for the agents `inspect` and `claude-code`; join it with `mcp-bag-ldproxy` for what is at an address | Those tagged `dso` |
 | `mcp-bgt-wijkenbuurten-subsurface` | Variant 0 plus three MCP servers: the BGT and the CBS wijken en buurten of ldproxy, and the subsurface models server, all on the host, for the agents `inspect` and `claude-code` | Those tagged `bgt` |
+| `mcp-bgt-wijkenbuurten-postcode6-ldproxy` | Variant 0 plus three MCP servers of ldproxy: the BGT, the CBS wijken en buurten and the CBS postcode areas, on the host, for the agents `inspect` and `claude-code` | Those tagged `bgt` or `postcode6` |
 | `mcp-subsurface-models` | Variant 0 plus the subsurface models server alone, on the host, for the agents `inspect` and `claude-code` | Those tagged `subsurface` |
 | `bag-bgt-portolan` | Variant 0 plus a skill that points at the Portolan catalog of the dsfl-ai data, GeoParquet files in a public S3 bucket, for the agent `claude-code` | Those tagged `bag` or `bgt` |
 | `mcp-dsfl-context` | Variant 0 plus the semantic context MCP server of the DSFL catalog on catalog.modeldesk.io, for the agents `inspect` and `claude-code` | None yet: name `--ids` or `--tags` |
@@ -74,6 +75,8 @@ Join variants with a plus to give an agent both: `--variants 0,skill-metadata,mc
 `mcp-bag-ldproxy` gives the agent the server `bag` of an ldproxy on the host, the configuration of bag.ldproxy.net pinned at a commit; see [Servers on the host](#servers-on-the-host). Claude Code gets it as the MCP server `bag` in its own configuration, reaches it from the sandbox, and passes the server's instructions to the model itself. The agent `model` has no tools, so the matrix skips it for every variant with an MCP server. It offers 18 tools whose definitions take about 91,000 tokens, and the token limit of a run counts them with every model call, cached or not (13 November 2026).
 
 `mcp-bgt-wijkenbuurten-subsurface` gives the agent the servers `bgt`, `wijkenbuurten` and `subsurface-models`. The first two are APIs of the same ldproxy as the BAG server. The subsurface models image holds the GeoTOP and REGIS tiles of Amersfoort; outside them it refuses with `OUT_OF_SAMPLE_EXTENT`.
+
+`mcp-bgt-wijkenbuurten-postcode6-ldproxy` gives the agent the servers `bgt`, `wijkenbuurten` and `postcode6` of the same ldproxy, without the subsurface models server. Joined with `mcp-bag-ldproxy` it gives the same data as `bag-bgt-portolan`, as MCP servers, so a measurement can compare the two forms: `--variants mcp-bag-ldproxy+mcp-bgt-wijkenbuurten-postcode6-ldproxy,bag-bgt-portolan`.
 
 `mcp-subsurface-models` gives the agent the server `subsurface-models` of `mcp-bgt-wijkenbuurten-subsurface` alone, to join with a variant that gives the BGT and the CBS buurten in another form, such as `bag-bgt-portolan+mcp-subsurface-models`.
 

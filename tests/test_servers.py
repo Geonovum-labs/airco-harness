@@ -20,6 +20,10 @@ def test_only_the_host_servers_of_the_variants_named_are_needed():
     ]
 
 
+def test_the_bag_and_the_bgt_and_cbs_variants_joined_need_the_four_ldproxy_apis():
+    assert names(["mcp-bag-ldproxy+mcp-bgt-wijkenbuurten-postcode6-ldproxy"]) == ["bag", "bgt", "wijkenbuurten", "postcode6"]
+
+
 def test_a_server_two_variants_share_is_needed_once():
     assert names(["mcp-bgt-wijkenbuurten-subsurface", "mcp-bgt-wijkenbuurten-subsurface+skill-metadata"]) == ["bgt", "wijkenbuurten", "subsurface-models"]
 
