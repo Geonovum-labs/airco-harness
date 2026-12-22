@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-compare",
+    "new-quantity",
+    "mark",
+    "dev"
+  ],
+  "input": "Compare buurt Eilandengroepenbuurt in Amersfoort with buurt Zon en Schild: where are there more homes within 30 m of a parking bay per 100 homes? Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the buurten are named above, \"first\", the number for the first buurt, and \"second\". A home is a unit of the BAG that is used for living and is in use today; a parking bay is a road part of the BGT of today that serves as a parking bay, in or outside the buurt; measure from the location of the home to the edge of the bay.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The same computation for two areas, then a comparison. Likely failures: one area computed and the other guessed, the absolute number compared where a rate is asked.",
+    "expected_variant": 1,
+    "location": "near_parking/homes of buurten BU03072804 and BU03073403",
+    "absence": false
+  }
+}

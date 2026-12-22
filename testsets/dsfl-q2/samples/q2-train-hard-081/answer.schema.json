@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "homes_2015": {
+      "type": "number"
+    },
+    "homes_2025": {
+      "type": "number"
+    },
+    "change_percent": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "homes_2015",
+    "homes_2025",
+    "change_percent"
+  ],
+  "additionalProperties": true
+}

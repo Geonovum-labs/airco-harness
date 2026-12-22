@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-extremes",
+    "test-only",
+    "mark",
+    "test"
+  ],
+  "input": "Of the buurten of the wijk Buitengebied-Oost in Amersfoort, which has the most buildings in the BGT per hectare and which the fewest? Answer with only a JSON object with the keys \"most\" and \"fewest\", the names of the two buurten, \"most_value\" and \"fewest_value\". Count the buildings the BGT has today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The computation for every buurt of a wijk that is named without a code, then both ends of the ranking. Likely failures: a few buurten computed, the largest and smallest buurt taken, a buurt of another wijk.",
+    "expected_variant": 1,
+    "location": "bgt_panden/hectare of the buurten of wijk WK030712",
+    "absence": false
+  }
+}

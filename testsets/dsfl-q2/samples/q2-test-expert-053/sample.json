@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-buurt",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the school nearest to Utrechtseweg 325, 3818EK Amersfoort, measured between the two locations. In which buurt does it lie, and how many homes in a building from before 1945 per 100 homes does that buurt have? Answer with only a JSON object with the keys \"unit\", the identification of the school in the BAG, \"buurt\", its name, and \"value\". A home is a unit of the BAG that is used for living and is in use today; the year is the original construction year of the building it is in.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps that each depend on the one before: the address, the nearest unit of a kind, the buurt of that unit, a number for that buurt. Likely failures: the buurt of the address used, a unit that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000401686, the nearest unit used as school, and old_homes/homes of its buurt BU03073403",
+    "absence": false
+  }
+}

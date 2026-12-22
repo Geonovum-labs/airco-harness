@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-share",
+    "new-quantity",
+    "mark",
+    "dev"
+  ],
+  "input": "In buurt Zon en Schild in Amersfoort, which part of the homes, as a percentage, are homes within 30 m of a parking bay? Answer with only a JSON object with the keys \"part\", \"total\" and \"share_percent\". A home is a unit of the BAG that is used for living and is in use today; a parking bay is a road part of the BGT of today that serves as a parking bay, in or outside the buurt; measure from the location of the home to the edge of the bay.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "A subset and the whole it belongs to, and a percentage. Likely failures: the subset defined differently from the whole, a first page.",
+    "expected_variant": 1,
+    "location": "near_parking and homes of buurt BU03073403",
+    "absence": false
+  }
+}

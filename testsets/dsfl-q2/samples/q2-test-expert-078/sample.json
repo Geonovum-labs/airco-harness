@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-compare",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the care facility nearest to Stationsstraat 107, 3811MH Amersfoort, measured between the two locations. It lies in another buurt than the address. Which of the two buurten has more homes within 300 m of a shop per 100 homes? Answer with only a JSON object with the keys \"own_buurt\" and \"other_buurt\", their names, \"own_value\", \"other_value\" and \"higher\", \"own\" or \"other\". A home is a unit of the BAG that is used for living and is in use today; a shop is a unit in use as a shop, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Five steps: the address, its buurt, the nearest unit of a kind, the buurt of that unit, and the same rate for both buurten. Likely failures: the surroundings used instead of the buurten, the wrong unit, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000436946 in buurt BU03070200; the nearest unit used as care facility in buurt BU03071800; near_shop/homes of both",
+    "absence": false
+  }
+}

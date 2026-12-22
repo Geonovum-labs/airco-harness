@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-wijk-compare",
+    "new-both",
+    "mark",
+    "dev"
+  ],
+  "input": "Which wijk of Amersfoort has more buildings whose footprint differs by more than 10% between the BAG and the BGT per 100 buildings as a whole: De Berg-Zuid or Nederberg? Answer with only a JSON object with the keys \"higher\", the name of that wijk, \"first\", the number for the first wijk, and \"second\". Take the buildings of the BAG that stand today and have buildings of the BGT of today referring to them; compare the ground area in the BAG with the area of those BGT buildings together, as a share of the BAG area. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two wijken named without a code, two sums over all the buurten of each, and a comparison of the rates. Likely failures: the buurten of the same names, the mean of the rates of the buurten, one wijk done.",
+    "expected_variant": 1,
+    "location": "mismatch/panden of wijken WK030717 and WK030702",
+    "absence": false
+  }
+}

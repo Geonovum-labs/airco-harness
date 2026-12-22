@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-vs-wijk",
+    "new-both",
+    "mark",
+    "test"
+  ],
+  "input": "Does the buurt in which Rijpstraat 3, 3814TT Amersfoort lies have more homes within 300 m of a school per 100 homes than the wijk it belongs to as a whole? Answer with only a JSON object with the keys \"buurt\" and \"wijk\", their names, \"buurt_value\", \"wijk_value\" and \"higher\", \"buurt\" or \"wijk\". A home is a unit of the BAG that is used for living and is in use today; a school is a unit in use for education, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps: the address, its buurt, the wijk of that buurt with all its buurten, and the same rate at both levels. Likely failures: the wijk rate taken as the mean of the buurten, the woonplaats taken for the wijk, one level guessed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000435523; near_school/homes of buurt BU03070701 and of its wijk",
+    "absence": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-rank",
+    "test-only",
+    "mark",
+    "test"
+  ],
+  "input": "Which buurt of the wijk Vermeerkwartier in Amersfoort has the most m2 of footpath per 100 buildings, and how many? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". Footpath is the area of the road parts of the BGT of today at ground level that are footpaths, each counted whole for the buurt it belongs to. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The computation for every buurt of a wijk, then a ranking; the next buurt has 3237.6. Likely failures: one buurt computed, the largest buurt taken, the wijk name not resolved.",
+    "expected_variant": 1,
+    "location": "footpath/panden of the buurten of wijk WK030715",
+    "absence": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-wijk-compare",
+    "test-only",
+    "mark",
+    "test"
+  ],
+  "input": "Which wijk of Amersfoort has more m2 of footpath per 100 homes as a whole: De Koppel or Buitengebied-Oost? Answer with only a JSON object with the keys \"higher\", the name of that wijk, \"first\", the number for the first wijk, and \"second\". Footpath is the area of the road parts of the BGT of today at ground level that are footpaths, each counted whole for the buurt it belongs to. A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two wijken named without a code, two sums over all the buurten of each, and a comparison of the rates. Likely failures: the buurten of the same names, the mean of the rates of the buurten, one wijk done.",
+    "expected_variant": 1,
+    "location": "footpath/homes of wijken WK030706 and WK030712",
+    "absence": false
+  }
+}

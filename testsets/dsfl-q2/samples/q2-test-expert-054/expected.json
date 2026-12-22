@@ -1,0 +1,28 @@
+{
+  "rule": "fields",
+  "expected": {
+    "own_buurt": {
+      "one_of": [
+        "Hoekveen e.o.",
+        "BU03072602"
+      ]
+    },
+    "other_buurt": {
+      "one_of": [
+        "Winkelcentrum Vathorst",
+        "BU03072901"
+      ]
+    },
+    "own_value": {
+      "value": 7171.65,
+      "tolerance": 358.58
+    },
+    "other_value": {
+      "value": 90053.96,
+      "tolerance": 4502.7
+    },
+    "higher": "other"
+  },
+  "source": "Recorded 2026-12-09; nearest_then_compare: footprint, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

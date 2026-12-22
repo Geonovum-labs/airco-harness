@@ -1,0 +1,19 @@
+{
+  "rule": "fields",
+  "expected": {
+    "part": {
+      "value": 517,
+      "tolerance": 15.5
+    },
+    "total": {
+      "value": 543,
+      "tolerance": 10.9
+    },
+    "share_percent": {
+      "value": 95.2,
+      "tolerance": 1.5
+    }
+  },
+  "source": "Recorded 2026-12-09; share: near_container, homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

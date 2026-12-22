@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-compare",
+    "new-quantity",
+    "mark",
+    "test"
+  ],
+  "input": "Compare buurt Schuilenburg-Zuid in Amersfoort with buurt Muziekbuurt-Zuid: where are there more homes within 200 m of a care facility per 100 homes? Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the buurten are named above, \"first\", the number for the first buurt, and \"second\". A home is a unit of the BAG that is used for living and is in use today; a care facility is a unit in use for health care, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The same computation for two areas, then a comparison. Likely failures: one area computed and the other guessed, the absolute number compared where a rate is asked.",
+    "expected_variant": 1,
+    "location": "near_care/homes of buurten BU03071302 and BU03072003",
+    "absence": false
+  }
+}

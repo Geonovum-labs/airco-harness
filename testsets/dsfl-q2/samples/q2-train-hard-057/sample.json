@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-around-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "Within 100 m of Lichtpenweg 112, 3821BA Amersfoort: how many buildings are there per 100 homes? Measure from the location of the address in the BAG. Answer with only a JSON object with the keys \"numerator\", \"denominator\" and \"ratio\". A building is a building of the BAG that stands today. A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two searches around the same point in different collections, and a division. Likely failures: the buurt of the address used instead of the circle.",
+    "expected_variant": 1,
+    "location": "panden and homes within 100 m of verblijfsobject 0307010000566430, buurt BU03072500",
+    "absence": false
+  }
+}

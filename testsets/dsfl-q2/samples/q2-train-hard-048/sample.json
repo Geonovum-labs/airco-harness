@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-wijk-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many shops per hectare does the wijk Kruiskamp in Amersfoort have as a whole? Answer with only a JSON object with the keys \"numerator\", \"denominator\" and \"ratio\". A shop is a unit of the BAG that is in use today as a shop.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two sums over a wijk that is named without its code, and a division. Likely failures: the mean of the rates of the buurten, the buurt of the same name.",
+    "expected_variant": 1,
+    "location": "shops/hectare of wijk WK030707",
+    "absence": false
+  }
+}

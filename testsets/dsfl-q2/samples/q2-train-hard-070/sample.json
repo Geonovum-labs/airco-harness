@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-from-address",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "In which buurt does De Stuwdam 49, 3815KM Amersfoort lie, and how many homes in a building from before 1945 per hectare does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A home is a unit of the BAG that is used for living and is in use today; the year is the original construction year of the building it is in.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000485889; old_homes/hectare of buurt BU03071203",
+    "absence": false
+  }
+}

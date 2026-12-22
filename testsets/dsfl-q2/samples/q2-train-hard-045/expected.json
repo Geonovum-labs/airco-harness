@@ -1,0 +1,19 @@
+{
+  "rule": "fields",
+  "expected": {
+    "numerator": {
+      "value": 5625,
+      "tolerance": 56.2
+    },
+    "denominator": {
+      "value": 73.0,
+      "tolerance": 0.7
+    },
+    "ratio": {
+      "value": 77.05,
+      "tolerance": 3.08
+    }
+  },
+  "source": "Recorded 2026-12-09; wijk_ratio: inhabitants, hectare in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

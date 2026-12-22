@@ -13,7 +13,7 @@ A test set is a folder under `testsets/` with questions for one purpose. Each qu
 | `testsets/sample.schema.json` | JSON Schema of a sample, shared by all test sets |
 | `testsets/sources-allowlist.json` | Per standard, which fetched URLs count as an authoritative source |
 
-The sample id is `<name>-G<nn>-<nn>`, where `<name>` is the short name of the standard, such as `imgeo-G04-03`. A sample without a defect has the id `<name>-<nn>`, such as `dsfl-01`. `sample.json` has these fields:
+The sample id is `<name>-G<nn>-<nn>`, where `<name>` is the short name of the standard, such as `imgeo-G04-03`. A sample without a defect has the id `<name>-<nn>`, such as `dsfl-01`. The generated test set `dsfl-q2` numbers its samples per split and kind, such as `q2-test-expert-035`. `sample.json` has these fields:
 
 | Field | Content |
 | --- | --- |
@@ -136,7 +136,7 @@ Every new sample gets `status: draft` until the reviewer of the standard approve
 	uv run pytest -q tests/test_testset.py tests/test_rules.py
 	```
 
-	`test_every_sample_has_a_known_good_answer` fails until every sample has a good answer that scores `full()`.
+	`test_every_sample_has_a_known_good_answer` fails until every sample has a good answer that scores `full()`. A generated test set, such as `dsfl-q2`, is the exception: its samples are too many to answer by hand, so `test_a_generated_sample_takes_its_expected_outcome_and_refuses_a_field_moved_away_from_it` uses each expected outcome as the good answer and moves one field away from it for a wrong one.
 
 5. Run the sample once on the two development models, on every variant, to see that an agent can answer it and that the scorer reads the answer. This costs a few cents.
 

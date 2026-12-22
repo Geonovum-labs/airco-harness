@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "hard",
+    "op-wijk-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many m2 of vegetated ground per 100 homes does the wijk Leusderkwartier in Amersfoort have as a whole? Answer with only a JSON object with the keys \"numerator\", \"denominator\" and \"ratio\". Vegetated ground is the area of the vegetated terrain parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two sums over a wijk that is named without its code, and a division. Likely failures: the mean of the rates of the buurten, the buurt of the same name.",
+    "expected_variant": 1,
+    "location": "green/homes of wijk WK030716",
+    "absence": false
+  }
+}

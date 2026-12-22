@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "postcode6",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many parking bays per 1,000 inhabitants does buurt Zangvogelbuurt in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of parking bays, \"denominator\", the number of inhabitants, and \"ratio\". A parking bay is a road part of the BGT of today that serves as a parking bay. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "parking and inhabitants of buurt BU03071001",
+    "absence": false
+  }
+}

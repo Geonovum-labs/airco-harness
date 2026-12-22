@@ -1,0 +1,23 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "first",
+        "Liendert-Zuid",
+        "BU03071004",
+        "De Bosuil 25, 3815XW Amersfoort"
+      ]
+    },
+    "first": {
+      "value": 98.26,
+      "tolerance": 4.91
+    },
+    "second": {
+      "value": 48.69,
+      "tolerance": 2.43
+    }
+  },
+  "source": "Recorded 2026-12-09; two_address: near_school, homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

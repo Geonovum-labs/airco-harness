@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "in_dataset": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "gebruiksdoel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bouwjaar": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "verblijfsobject": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pand": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "oppervlakte": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "in_dataset",
+    "gebruiksdoel",
+    "bouwjaar",
+    "verblijfsobject",
+    "pand",
+    "oppervlakte"
+  ],
+  "additionalProperties": true
+}

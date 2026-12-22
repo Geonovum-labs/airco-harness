@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-two-address",
+    "new-both",
+    "mark",
+    "dev"
+  ],
+  "input": "Take the buurt in which Utrechtseweg 302, 3818EV Amersfoort lies and the buurt in which Lampenist 12, 3812BS Amersfoort lies. Which of the two buurten has more homes within 30 m of a parking bay per 100 homes? Answer with only a JSON object with the keys \"higher\", the name of that buurt, \"first\", the number for the buurt of the first address, and \"second\". A home is a unit of the BAG that is used for living and is in use today; a parking bay is a road part of the BGT of today that serves as a parking bay, in or outside the buurt; measure from the location of the home to the edge of the bay.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two addresses, each to its buurt, the same computation for both buurten, then a comparison. Likely failures: the surroundings of the addresses used instead of their buurten, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobjecten 0307010000569124 and 0307010000572790; near_parking/homes of buurten BU03073403 and BU03070304",
+    "absence": false
+  }
+}

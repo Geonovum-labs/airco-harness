@@ -1,0 +1,25 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "first",
+        "Erasmusstraat e.o.",
+        "BU03072001",
+        "Erasmusstraat e.o. (BU03072001)",
+        "buurt Erasmusstraat e.o.",
+        "buurt Erasmusstraat e.o. (BU03072001)"
+      ]
+    },
+    "first": {
+      "value": 643,
+      "tolerance": 12.9
+    },
+    "second": {
+      "value": 272,
+      "tolerance": 5.4
+    }
+  },
+  "source": "Recorded 2026-12-09; compare: homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many offices per 100 homes does buurt Boerderijenkamer in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of offices, \"denominator\", the number of homes, and \"ratio\". An office is a unit of the BAG that is in use today as an office. A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "offices and homes of buurt BU03072107",
+    "absence": false
+  }
+}

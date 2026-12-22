@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "expert",
+    "op-compare",
+    "seen",
+    "mark",
+    "test"
+  ],
+  "input": "Compare buurt Architectenbuurt-Oost in Amersfoort with buurt Jericho / Jeruzalem: where are there more inhabitants per 100 buildings? Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the buurten are named above, \"first\", the number for the first buurt, and \"second\". Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The same computation for two areas, then a comparison. Likely failures: one area computed and the other guessed, the absolute number compared where a rate is asked.",
+    "expected_variant": 1,
+    "location": "inhabitants/panden of buurten BU03072004 and BU03070600",
+    "absence": false
+  }
+}

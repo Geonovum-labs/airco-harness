@@ -1,0 +1,28 @@
+{
+  "rule": "fields",
+  "expected": {
+    "own_buurt": {
+      "one_of": [
+        "Leusderkwartier-West",
+        "BU03071601"
+      ]
+    },
+    "other_buurt": {
+      "one_of": [
+        "Leusderkwartier-Oost",
+        "BU03071602"
+      ]
+    },
+    "own_value": {
+      "value": 0.62,
+      "tolerance": 0.05
+    },
+    "other_value": {
+      "value": 0.41,
+      "tolerance": 0.05
+    },
+    "higher": "own"
+  },
+  "source": "Recorded 2026-12-09; nearest_then_compare: offices, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

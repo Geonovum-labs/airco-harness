@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "part": {
+      "type": "number"
+    },
+    "total": {
+      "type": "number"
+    },
+    "share_percent": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "part",
+    "total",
+    "share_percent"
+  ],
+  "additionalProperties": true
+}

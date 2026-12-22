@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-two-address",
+    "new-both",
+    "mark",
+    "test"
+  ],
+  "input": "Take the buurt in which Garietstraat 287, 3813BM Amersfoort lies and the buurt in which Aalscholverpad 42, 3815DZ Amersfoort lies. Which of the two buurten has more homes within 200 m of a care facility per 100 homes? Answer with only a JSON object with the keys \"higher\", the name of that buurt, \"first\", the number for the buurt of the first address, and \"second\". A home is a unit of the BAG that is used for living and is in use today; a care facility is a unit in use for health care, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two addresses, each to its buurt, the same computation for both buurten, then a comparison. Likely failures: the surroundings of the addresses used instead of their buurten, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobjecten 0307010000445629 and 0307010000576139; near_care/homes of buurten BU03070800 and BU03071003",
+    "absence": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-compare",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the school nearest to Aalscholverpad 42, 3815DZ Amersfoort, measured between the two locations. It lies in another buurt than the address. Which of the two buurten has more shops per 100 homes? Answer with only a JSON object with the keys \"own_buurt\" and \"other_buurt\", their names, \"own_value\", \"other_value\" and \"higher\", \"own\" or \"other\". A shop is a unit of the BAG that is in use today as a shop. A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Five steps: the address, its buurt, the nearest unit of a kind, the buurt of that unit, and the same rate for both buurten. Likely failures: the surroundings used instead of the buurten, the wrong unit, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000576139 in buurt BU03071003; the nearest unit used as school in buurt BU03071001; shops/homes of both",
+    "absence": false
+  }
+}

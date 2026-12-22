@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-share",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "What percentage of the homes in buurt Willem III in Amersfoort are homes in a building from before 1945? Answer with only a JSON object with the keys \"part\", \"total\" and \"share_percent\". A home is a unit of the BAG that is used for living and is in use today; the year is the original construction year of the building it is in.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "A subset and the whole it belongs to, and a percentage. Likely failures: the subset defined differently from the whole, a first page.",
+    "expected_variant": 1,
+    "location": "old_homes and homes of buurt BU03071400",
+    "absence": false
+  }
+}

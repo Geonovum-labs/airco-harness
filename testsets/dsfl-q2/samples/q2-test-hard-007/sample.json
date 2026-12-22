@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-wijk-ratio",
+    "seen",
+    "mark",
+    "test"
+  ],
+  "input": "How many buildings per hectare does the wijk De Koppel in Amersfoort have as a whole? Answer with only a JSON object with the keys \"numerator\", \"denominator\" and \"ratio\". A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two sums over a wijk that is named without its code, and a division. Likely failures: the mean of the rates of the buurten, the buurt of the same name.",
+    "expected_variant": 1,
+    "location": "panden/hectare of wijk WK030706",
+    "absence": false
+  }
+}

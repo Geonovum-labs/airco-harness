@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-buurt",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the care facility nearest to Nijkerkerstraat 18, 3821CE Amersfoort, measured between the two locations. In which buurt does it lie, and how many buildings does that buurt have? Answer with only a JSON object with the keys \"unit\", the identification of the care facility in the BAG, \"buurt\", its name, and \"value\". A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps that each depend on the one before: the address, the nearest unit of a kind, the buurt of that unit, a number for that buurt. Likely failures: the buurt of the address used, a unit that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000486630, the nearest unit used as care facility, and panden of its buurt BU03072600",
+    "absence": false
+  }
+}

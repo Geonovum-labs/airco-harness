@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-buurt",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the care facility nearest to Rustenburgerweg 77, 3815NB Amersfoort, measured between the two locations. In which buurt does it lie, and how many offices does that buurt have? Answer with only a JSON object with the keys \"unit\", the identification of the care facility in the BAG, \"buurt\", its name, and \"value\". An office is a unit of the BAG that is in use today as an office.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps that each depend on the one before: the address, the nearest unit of a kind, the buurt of that unit, a number for that buurt. Likely failures: the buurt of the address used, a unit that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000425007, the nearest unit used as care facility, and offices of its buurt BU03071003",
+    "absence": false
+  }
+}

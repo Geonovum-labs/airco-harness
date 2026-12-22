@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many shops per 100 buildings does buurt Kruiskamp-Zuid in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of shops, \"denominator\", the number of buildings, and \"ratio\". A shop is a unit of the BAG that is in use today as a shop. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "shops and panden of buurt BU03070702",
+    "absence": false
+  }
+}
