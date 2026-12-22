@@ -1,0 +1,20 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "base",
+    "op-trap",
+    "seen",
+    "anna",
+    "train"
+  ],
+  "input": "What is at Achter de Heilige Geest 4, 3811KE Amersfoort? What is it used for, and in what year was the building built? Answer with only a JSON object with the keys \"in_dataset\", true or false: whether the data covers this address, \"verblijfsobject\", the identificatie of the object at this address, \"gebruiksdoel\", the use as the BAG names it, and \"bouwjaar\". Use null for what the data cannot tell.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The address is a secondary address (nevenadres) of a unit, so no unit has it as its main address. Likely failures: 'no data here', the neighbour's unit.",
+    "expected_variant": 1,
+    "location": "BAG: nevenadres of verblijfsobject 0307010000506094, buurt BU03070101",
+    "absence": false
+  }
+}

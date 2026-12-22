@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "dev"
+  ],
+  "input": "For buurt Regentesselaan e.o. in Amersfoort: the number of offices per hectare. Answer with only a JSON object with the keys \"numerator\", the number of offices, \"denominator\", the number of hectares of the buurt, and \"ratio\". An office is a unit of the BAG that is in use today as an office.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "offices and hectare of buurt BU03071800",
+    "absence": false
+  }
+}

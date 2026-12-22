@@ -1,0 +1,19 @@
+{
+  "rule": "fields",
+  "expected": {
+    "numerator": {
+      "value": 3414,
+      "tolerance": 68.3
+    },
+    "denominator": {
+      "value": 2390,
+      "tolerance": 47.8
+    },
+    "ratio": {
+      "value": 142.85,
+      "tolerance": 5.71
+    }
+  },
+  "source": "Recorded 2026-12-09; wijk_ratio: homes, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

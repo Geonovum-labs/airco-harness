@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "hard",
+    "op-wijk-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many m2 of road surface per 100 buildings does the wijk Calveen in Amersfoort have as a whole? Answer with only a JSON object with the keys \"numerator\", \"denominator\" and \"ratio\". Road surface is the area of all road parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two sums over a wijk that is named without its code, and a division. Likely failures: the mean of the rates of the buurten, the buurt of the same name.",
+    "expected_variant": 1,
+    "location": "road/panden of wijk WK030722",
+    "absence": false
+  }
+}

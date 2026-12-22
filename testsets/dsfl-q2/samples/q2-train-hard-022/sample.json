@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many shops per hectare does buurt Eemplein-Nieuwe Stad in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of shops, \"denominator\", the number of hectares of the buurt, and \"ratio\". A shop is a unit of the BAG that is in use today as a shop.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "shops and hectare of buurt BU03070401",
+    "absence": false
+  }
+}

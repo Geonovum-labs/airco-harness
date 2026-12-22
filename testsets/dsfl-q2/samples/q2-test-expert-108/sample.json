@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-vs-wijk",
+    "new-both",
+    "mark",
+    "test"
+  ],
+  "input": "Does the buurt in which Graaf Lodewijklaan 15, 3818DP Amersfoort lies have more buildings whose footprint differs by more than 10% between the BAG and the BGT per 100 buildings than the wijk it belongs to as a whole? Answer with only a JSON object with the keys \"buurt\" and \"wijk\", their names, \"buurt_value\", \"wijk_value\" and \"higher\", \"buurt\" or \"wijk\". Take the buildings of the BAG that stand today and have buildings of the BGT of today referring to them; compare the ground area in the BAG with the area of those BGT buildings together, as a share of the BAG area. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps: the address, its buurt, the wijk of that buurt with all its buurten, and the same rate at both levels. Likely failures: the wijk rate taken as the mean of the buurten, the woonplaats taken for the wijk, one level guessed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000493499; mismatch/panden of buurt BU03071701 and of its wijk",
+    "absence": false
+  }
+}

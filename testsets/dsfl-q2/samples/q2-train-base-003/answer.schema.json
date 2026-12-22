@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "in_dataset": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "gebruiksdoel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bouwjaar": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "in_dataset",
+    "gebruiksdoel",
+    "bouwjaar"
+  ],
+  "additionalProperties": true
+}

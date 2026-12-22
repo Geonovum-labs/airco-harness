@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "hard",
+    "op-from-address",
+    "seen",
+    "mark",
+    "dev"
+  ],
+  "input": "In which buurt does Grote Haag 47, 3811HH Amersfoort lie, and how many buildings per 1,000 inhabitants does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A building is a building of the BAG that stands today. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000454806; panden/inhabitants of buurt BU03070106",
+    "absence": false
+  }
+}

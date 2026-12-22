@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many homes in a building from before 1945 per hectare does buurt Staatsliedenbuurt-Oost in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of homes in a building from before 1945, \"denominator\", the number of hectares of the buurt, and \"ratio\". A home is a unit of the BAG that is used for living and is in use today; the year is the original construction year of the building it is in.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "old_homes and hectare of buurt BU03071802",
+    "absence": false
+  }
+}

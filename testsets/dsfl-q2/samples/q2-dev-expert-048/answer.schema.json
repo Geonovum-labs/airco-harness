@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "most": {},
+    "fewest": {},
+    "most_value": {
+      "type": "number"
+    },
+    "fewest_value": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "most",
+    "fewest",
+    "most_value",
+    "fewest_value"
+  ],
+  "additionalProperties": true
+}

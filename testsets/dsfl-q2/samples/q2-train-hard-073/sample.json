@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-from-address",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "In which buurt does Lijsterstraat 142, 3815DW Amersfoort lie, and how many buildings per hectare does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000384878; panden/hectare of buurt BU03071001",
+    "absence": false
+  }
+}

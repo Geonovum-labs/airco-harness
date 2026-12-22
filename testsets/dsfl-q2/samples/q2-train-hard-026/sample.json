@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many m2 of vegetated ground per 100 buildings does buurt Stadstuin in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of m2 of vegetated ground, \"denominator\", the number of buildings, and \"ratio\". Vegetated ground is the area of the vegetated terrain parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "green and panden of buurt BU03072404",
+    "absence": false
+  }
+}

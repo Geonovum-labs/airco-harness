@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-compare",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the care facility nearest to Overnes 49, 3813NS Amersfoort, measured between the two locations. It lies in another buurt than the address. Which of the two buurten has more m2 of vegetated ground per 100 homes? Answer with only a JSON object with the keys \"own_buurt\" and \"other_buurt\", their names, \"own_value\", \"other_value\" and \"higher\", \"own\" or \"other\". Vegetated ground is the area of the vegetated terrain parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Five steps: the address, its buurt, the nearest unit of a kind, the buurt of that unit, and the same rate for both buurten. Likely failures: the surroundings used instead of the buurten, the wrong unit, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000511241 in buurt BU03070903; the nearest unit used as care facility in buurt BU03070803; green/homes of both",
+    "absence": false
+  }
+}

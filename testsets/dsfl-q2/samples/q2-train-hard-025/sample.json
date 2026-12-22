@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many m2 of road surface per hectare does buurt Isselt-Oost in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of m2 of road surface, \"denominator\", the number of hectares of the buurt, and \"ratio\". Road surface is the area of all road parts of the BGT of today at ground level, each counted whole for the buurt it belongs to.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "road and hectare of buurt BU03070504",
+    "absence": false
+  }
+}

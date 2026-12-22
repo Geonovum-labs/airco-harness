@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "postcode6",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-buurt",
+    "new-operation",
+    "mark",
+    "dev"
+  ],
+  "input": "Take the sports facility nearest to Woestijgerweg 80, 3817SM Amersfoort, measured between the two locations. In which buurt does it lie, and how many m2 of road surface per 1,000 inhabitants does that buurt have? Answer with only a JSON object with the keys \"unit\", the identification of the sports facility in the BAG, \"buurt\", its name, and \"value\". Road surface is the area of all road parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps that each depend on the one before: the address, the nearest unit of a kind, the buurt of that unit, a number for that buurt. Likely failures: the buurt of the address used, a unit that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000457195, the nearest unit used as sports facility, and road/inhabitants of its buurt BU03071701",
+    "absence": false
+  }
+}

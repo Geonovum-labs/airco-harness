@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "expert",
+    "op-compare",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "Which has more shops per 1,000 inhabitants: buurt Hoefkwartier in Amersfoort or buurt Snouckaertlaan e.o.? Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the buurten are named above, \"first\", the number for the first buurt, and \"second\". A shop is a unit of the BAG that is in use today as a shop. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The same computation for two areas, then a comparison. Likely failures: one area computed and the other guessed, the absolute number compared where a rate is asked.",
+    "expected_variant": 1,
+    "location": "shops/inhabitants of buurten BU03072500 and BU03070202",
+    "absence": false
+  }
+}

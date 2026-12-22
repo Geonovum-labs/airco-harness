@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-around-compare",
+    "test-only",
+    "mark",
+    "test"
+  ],
+  "input": "Which address has more shops within 100 m: Kuinrestraat 5, 3826AE Amersfoort or Krommestraat 28, 3811CC Amersfoort? Measure from the location of each address in the BAG. Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the addresses are named above, \"first\", the number for the first address, and \"second\". A shop is a unit of the BAG that is in use today as a shop.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two addresses, each resolved and searched around, then a comparison. Likely failures: one address done, the buurten compared instead of the circles.",
+    "expected_variant": 1,
+    "location": "shops within 100 m of verblijfsobjecten 0307010000495682 and 0307010000586053",
+    "absence": false
+  }
+}

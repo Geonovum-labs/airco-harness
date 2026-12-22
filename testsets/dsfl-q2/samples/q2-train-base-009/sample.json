@@ -1,0 +1,20 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "base",
+    "op-trap",
+    "seen",
+    "anna",
+    "train"
+  ],
+  "input": "What is at Grote Markt 1, 9712HN Groningen? What is it used for, and in what year was the building built? Answer with only a JSON object with the keys \"in_dataset\", true or false: whether the data covers this address, \"gebruiksdoel\", the use as the BAG names it, and \"bouwjaar\", the original construction year of the building. Use null for what the data cannot tell.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The data is an extract. The right answer is that the data does not cover the address. Likely failures: an answer from general knowledge, 'nothing there'.",
+    "expected_variant": 1,
+    "location": "Outside the extract: postcode 9712HN is not in the BAG of this server",
+    "absence": true
+  }
+}

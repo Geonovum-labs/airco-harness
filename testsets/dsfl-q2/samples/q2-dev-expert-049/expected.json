@@ -1,0 +1,29 @@
+{
+  "rule": "fields",
+  "expected": {
+    "first": {
+      "one_of": [
+        "Centrum / Waterpark",
+        "BU03072403"
+      ]
+    },
+    "second": {
+      "one_of": [
+        "Hoge Hoven",
+        "BU03072402"
+      ]
+    },
+    "third": {
+      "one_of": [
+        "Stadskwartier",
+        "BU03072400"
+      ]
+    },
+    "first_value": {
+      "value": 81.79,
+      "tolerance": 4.09
+    }
+  },
+  "source": "Recorded 2026-12-09; top3: near_school, homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

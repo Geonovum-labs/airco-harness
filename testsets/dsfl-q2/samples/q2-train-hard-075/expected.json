@@ -1,0 +1,19 @@
+{
+  "rule": "fields",
+  "expected": {
+    "homes_2015": {
+      "value": 1127,
+      "tolerance": 22.5
+    },
+    "homes_2025": {
+      "value": 1280,
+      "tolerance": 25.6
+    },
+    "change_percent": {
+      "value": 13.6,
+      "tolerance": 1.4
+    }
+  },
+  "source": "Recorded 2026-12-09; growth: homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

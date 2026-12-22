@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "test-only",
+    "mark",
+    "test"
+  ],
+  "input": "For buurt Rustenburg-Zuid in Amersfoort: the number of buildings in the BGT per 100 buildings. Answer with only a JSON object with the keys \"numerator\", the number of buildings in the BGT, \"denominator\", the number of buildings, and \"ratio\". Count the buildings the BGT has today. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "bgt_panden and panden of buurt BU03071101",
+    "absence": false
+  }
+}

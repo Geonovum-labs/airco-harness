@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "postcode6",
+    "wijkenbuurten",
+    "expert",
+    "op-rank",
+    "test-only",
+    "mark",
+    "test"
+  ],
+  "input": "Which buurt of the wijk Vermeerkwartier in Amersfoort has the most buildings in the BGT per 1,000 inhabitants, and how many? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". Count the buildings the BGT has today. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The computation for every buurt of a wijk, then a ranking; the next buurt has 550.6. Likely failures: one buurt computed, the largest buurt taken, the wijk name not resolved.",
+    "expected_variant": 1,
+    "location": "bgt_panden/inhabitants of the buurten of wijk WK030715",
+    "absence": false
+  }
+}

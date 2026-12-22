@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-rank",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Which buurt of the wijk Schothorst-Noord in Amersfoort has the most homes within 300 m of a shop per 100 homes, and how many? Leave out buurten with fewer than 100 homes. Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A home is a unit of the BAG that is used for living and is in use today; a shop is a unit in use as a shop, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The computation for every buurt of a wijk, then a ranking; the next buurt has 76.0. Likely failures: one buurt computed, the largest buurt taken, the wijk name not resolved.",
+    "expected_variant": 1,
+    "location": "near_shop/homes of the buurten of wijk WK030709",
+    "absence": false
+  }
+}

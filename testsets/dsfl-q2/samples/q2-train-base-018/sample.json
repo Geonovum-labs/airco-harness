@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "postcode6",
+    "wijkenbuurten",
+    "base",
+    "op-single",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many inhabitants does buurt Rivierenbuurt-Oost in Amersfoort have? Answer with only a JSON object with the key \"value\". Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "One number over an area, counted or summed on the server. Likely failures: a first page, another reading of what counts.",
+    "expected_variant": 1,
+    "location": "inhabitants of buurt BU03070300",
+    "absence": false
+  }
+}

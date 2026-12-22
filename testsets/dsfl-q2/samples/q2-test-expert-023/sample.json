@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-share",
+    "new-quantity",
+    "mark",
+    "test"
+  ],
+  "input": "In buurt Vlasakkers in Amersfoort, which part of the buildings, as a percentage, are buildings whose footprint differs by more than 10% between the BAG and the BGT? Answer with only a JSON object with the keys \"part\", \"total\" and \"share_percent\". Take the buildings of the BAG that stand today and have buildings of the BGT of today referring to them; compare the ground area in the BAG with the area of those BGT buildings together, as a share of the BAG area. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "A subset and the whole it belongs to, and a percentage. Likely failures: the subset defined differently from the whole, a first page.",
+    "expected_variant": 1,
+    "location": "mismatch and panden of buurt BU03073402",
+    "absence": false
+  }
+}

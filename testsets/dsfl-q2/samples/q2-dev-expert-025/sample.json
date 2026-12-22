@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-from-address",
+    "new-quantity",
+    "mark",
+    "dev"
+  ],
+  "input": "In which buurt does Utrechtseweg 302, 3818EV Amersfoort lie, and how many buildings within 25 m of water per 100 buildings does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A building is a building of the BAG that stands today; water is a water part of the BGT of today; measure between the edges of the two.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000569124; panden_near_water/panden of buurt BU03073403",
+    "absence": false
+  }
+}

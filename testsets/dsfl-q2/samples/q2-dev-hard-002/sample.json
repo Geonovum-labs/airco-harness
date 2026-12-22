@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "dev"
+  ],
+  "input": "For buurt Componistenbuurt-Noord in Amersfoort: the number of m2 of road surface per 100 homes. Answer with only a JSON object with the keys \"numerator\", the number of m2 of road surface, \"denominator\", the number of homes, and \"ratio\". Road surface is the area of all road parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "road and homes of buurt BU03071401",
+    "absence": false
+  }
+}

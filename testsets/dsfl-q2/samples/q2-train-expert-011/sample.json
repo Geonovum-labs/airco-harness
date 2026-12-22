@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-share",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "What percentage of the homes in buurt Staatsliedenbuurt-West in Amersfoort are homes within 300 m of a shop? Answer with only a JSON object with the keys \"part\", \"total\" and \"share_percent\". A home is a unit of the BAG that is used for living and is in use today; a shop is a unit in use as a shop, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "A subset and the whole it belongs to, and a percentage. Likely failures: the subset defined differently from the whole, a first page.",
+    "expected_variant": 1,
+    "location": "near_shop and homes of buurt BU03071803",
+    "absence": false
+  }
+}

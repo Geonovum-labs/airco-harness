@@ -1,0 +1,28 @@
+{
+  "rule": "fields",
+  "expected": {
+    "own_buurt": {
+      "one_of": [
+        "Queekhoven e.o.",
+        "BU03070903"
+      ]
+    },
+    "other_buurt": {
+      "one_of": [
+        "Koperhorst",
+        "BU03070803"
+      ]
+    },
+    "own_value": {
+      "value": 3836.44,
+      "tolerance": 191.82
+    },
+    "other_value": {
+      "value": 9536.65,
+      "tolerance": 476.83
+    },
+    "higher": "other"
+  },
+  "source": "Recorded 2026-12-09; nearest_then_compare: green, homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}
