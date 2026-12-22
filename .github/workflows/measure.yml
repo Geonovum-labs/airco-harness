@@ -31,6 +31,10 @@ on:
         description: "Agent: claude-code (Claude Code, Anthropic models only)"
         type: boolean
         default: true
+      agent_mini_swe_agent:
+        description: "Agent: mini-swe-agent (a shell alone, any model)"
+        type: boolean
+        default: false
       haiku:
         description: "Model: anthropic/claude-haiku-5-5"
         type: boolean
@@ -98,6 +102,7 @@ jobs:
             ${{ inputs.agent_model && 'model' || '' }}
             ${{ inputs.agent_inspect && 'inspect' || '' }}
             ${{ inputs.agent_claude_code && 'claude-code' || '' }}
+            ${{ inputs.agent_mini_swe_agent && 'mini-swe-agent' || '' }}
           MODELS: |
             ${{ inputs.haiku && 'anthropic/claude-haiku-5-5' || '' }}
             ${{ inputs.sonnet && 'anthropic/claude-sonnet-5-5' || '' }}

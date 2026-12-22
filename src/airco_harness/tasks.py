@@ -286,7 +286,7 @@ VARIANTS = {
     ),
 }
 JOIN = "+"
-AgentName = Literal["model", "inspect", "claude-code"]
+AgentName = Literal["model", "inspect", "claude-code", "mini-swe-agent"]
 MAX_TOOL_OUTPUT = 48 * 1024
 SANDBOX_COMPOSE = Path(__file__).parent / "sandbox" / "compose.yaml"
 
@@ -314,13 +314,16 @@ def takes(variant: str, agent: AgentName) -> bool:
     """Whether the agent can be given the variant's MCP servers and skills.
 
     The agent model has no tools. Claude Code reaches an HTTP server from its sandbox, but the sandbox cannot run a stdio server's container.
-    Data the agent has to query itself needs a query engine: Claude Code has its shell, the agent inspect none.
+    mini-swe-agent has no MCP client. Data the agent has to query itself needs a query engine: Claude Code and mini-swe-agent have
+    their shell, the agent inspect none.
     """
     form = compose(variant)
     if agent == "model":
         return not form.mcp and not form.skills
     if agent == "inspect":
         return not form.needs_query_engine
+    if agent == "mini-swe-agent":
+        return not form.mcp
     return all(server.url for server in form.mcp)
 
 
@@ -389,6 +392,10 @@ def _agent(agent: AgentName, map_tool: bool, series_tool: bool, variant: Variant
             return _formatted(react(tools=tools, submit=AgentSubmit(answer_only=True)), react(prompt=None, tools=[], submit=AgentSubmit(answer_only=True)))
         # The MCP server comes on top of the tools of variant 0, so that the server is the one difference.
         return _with_mcp(tools, variant.mcp)
+    if agent == "mini-swe-agent":
+        from .mini_swe import mini_swe_agent_agent
+
+        return _formatted(mini_swe_agent_agent())
     from .claude_code import claude_code_agent
 
     if not variant.mcp:
@@ -513,6 +520,10 @@ def check_pinned_files(files: tuple[PinnedFile, ...]) -> Solver:
 
 def _setup(agent: AgentName, form: Variant):
     checks = [check_pinned_files(form.files)] if form.files else []
+    if agent == "mini-swe-agent":
+        from .mini_swe import mini_swe_setup
+
+        return chain(remember_format(), *checks, mini_swe_setup([entry for s in form.skills for entry in s.installed()]))
     if agent != "claude-code":
         return chain(remember_format(), *checks) if checks else remember_format()
     from .claude_code import claude_code_setup
@@ -522,7 +533,7 @@ def _setup(agent: AgentName, form: Variant):
 
 
 def _sandbox(agent: AgentName, form: Variant):
-    if agent == "claude-code":
+    if agent in ("claude-code", "mini-swe-agent"):
         # A path relative to the working directory, so that the log names no home directory.
         return ("docker", os.path.relpath(SANDBOX_COMPOSE))
     # Inspect's skill tool writes the skills to a sandbox; a temporary directory on the host serves, as the agent runs nothing in it.
@@ -533,7 +544,7 @@ def _metadata(testset: str, variant: str, agent: AgentName, form: Variant) -> di
     """What a run used besides the code, which the git revision in the log identifies."""
     return {
         "harness": {"airco-harness": version("airco-harness"), "inspect-ai": version("inspect-ai")},
-        "setup": 2 if agent == "claude-code" else 1,
+        "setup": 2 if agent in ("claude-code", "mini-swe-agent") else 1,
         "agent": agent,
         "testset": {"name": testset, "version": dataset.manifest(testset)["version"]},
         "variant": variant,
@@ -558,8 +569,8 @@ def airco(
 
     Args:
       testset: Test set under testsets/.
-      variant: Variant: 0, the question alone; mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-dso-ldproxy, mcp-bgt-wijkenbuurten-subsurface, mcp-subsurface-models or mcp-dsfl-context, variant 0 plus MCP servers; skill-metadata, skill-mim or skill-mcp-bag-bgt-dso-subsurface, variant 0 plus a skill; bag-bgt-portolan, variant 0 plus a skill that points at a catalog of GeoParquet files. Join variants with +, as in mcp-dsfl-context+skill-metadata. All but 0 for the agents inspect and claude-code; bag-bgt-portolan for claude-code only.
-      agent: model for the model without prompt or tools; inspect for Inspect's react() with web search and fetch; claude-code for Claude Code in a Docker sandbox.
+      variant: Variant: 0, the question alone; mcp-groundwater-monitoring, mcp-bag-ldproxy, mcp-dso-ldproxy, mcp-bgt-wijkenbuurten-subsurface, mcp-subsurface-models or mcp-dsfl-context, variant 0 plus MCP servers; skill-metadata, skill-mim or skill-mcp-bag-bgt-dso-subsurface, variant 0 plus a skill; bag-bgt-portolan, variant 0 plus a skill that points at a catalog of GeoParquet files. Join variants with +, as in mcp-dsfl-context+skill-metadata. All but 0 for the agents inspect and claude-code; bag-bgt-portolan for claude-code and mini-swe-agent only; no MCP variant for mini-swe-agent.
+      agent: model for the model without prompt or tools; inspect for Inspect's react() with web search and fetch; claude-code for Claude Code in a Docker sandbox; mini-swe-agent for mini-swe-agent, a shell alone, in a Docker sandbox.
       ids: Comma-separated sample ids; default the samples the variant is made for, all for variant 0.
       tags: Comma-separated tags; the samples with one of them.
       model: The model of this task, when the matrix pairs agents and models; otherwise the model comes from --model.
@@ -575,8 +586,10 @@ def airco(
         raise ValueError(f"unknown agent {agent!r}; choose from {', '.join(get_args(AgentName))}")
     if not takes(variant, agent):
         if agent == "inspect":
-            raise ValueError(f"the agent inspect has no query engine for the data of variant {variant}; only claude-code takes it")
+            raise ValueError(f"the agent inspect has no query engine for the data of variant {variant}; only claude-code and mini-swe-agent take it")
         raise ValueError(f"the agent {agent} does not take the MCP servers or skills of variant {variant}")
+    if agent == "mini-swe-agent" and (dataset.asks_for_map(testset) or dataset.asks_for_series(testset)):
+        raise ValueError(f"the agent mini-swe-agent has no tool to show a map or plot a series, which test set {testset} asks for")
     load_dotenv(find_dotenv(usecwd=True))
     register_costs()
     form = variant_form(variant)

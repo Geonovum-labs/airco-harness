@@ -578,7 +578,9 @@ def test_the_catalog_variant_points_claude_code_at_the_pinned_catalog_and_takes_
 
 
 def test_the_agent_inspect_does_not_take_the_catalog_even_joined_with_a_server():
-    with pytest.raises(ValueError, match="the agent inspect has no query engine for the data of variant bag-bgt-portolan; only claude-code takes it"):
+    with pytest.raises(
+        ValueError, match="the agent inspect has no query engine for the data of variant bag-bgt-portolan; only claude-code and mini-swe-agent take it"
+    ):
         airco(testset="dsfl", variant="bag-bgt-portolan", agent="inspect")
     joined = "bag-bgt-portolan+mcp-subsurface-models"
     form = tasks.compose(joined)
@@ -595,3 +597,17 @@ def test_a_pinned_file_that_changed_says_so():
     file = tasks.PinnedFile("https://example.org/versions.json", "a" * 64)
     assert tasks.file_changed(tasks.PinnedFile(file.url, hashlib.sha256(b"{}").hexdigest()), b"{}") is None
     assert tasks.file_changed(file, b"{}") == f"https://example.org/versions.json has sha256 {hashlib.sha256(b'{}').hexdigest()}, not the pinned {'a' * 64}"
+
+
+def test_mini_swe_agent_takes_the_catalog_and_skills_but_no_mcp_server_and_no_map_question():
+    from airco_harness import mini_swe
+
+    assert tasks.takes("0", "mini-swe-agent") and tasks.takes("bag-bgt-portolan", "mini-swe-agent") and tasks.takes("skill-metadata", "mini-swe-agent")
+    assert not tasks.takes("mcp-bag-ldproxy", "mini-swe-agent") and not tasks.takes("bag-bgt-portolan+mcp-subsurface-models", "mini-swe-agent")
+    task = airco(testset="imgeo", variant="0", agent="mini-swe-agent")
+    assert (task.sandbox.type, task.metadata["setup"], task.metadata["agent"]) == ("docker", 2, "mini-swe-agent")
+    with pytest.raises(ValueError, match="the agent mini-swe-agent does not take the MCP servers or skills of variant mcp-bag-ldproxy"):
+        airco(testset="dsfl", variant="mcp-bag-ldproxy", agent="mini-swe-agent")
+    with pytest.raises(ValueError, match="the agent mini-swe-agent has no tool to show a map or plot a series, which test set dsfl asks for"):
+        airco(testset="dsfl", variant="0", agent="mini-swe-agent")
+    assert mini_swe.MINI_SWE_AGENT_VERSION.count(".") == 2
