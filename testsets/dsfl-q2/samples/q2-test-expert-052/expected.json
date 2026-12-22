@@ -1,0 +1,27 @@
+{
+  "rule": "fields",
+  "expected": {
+    "most": {
+      "one_of": [
+        "Camera Obscurastraat e.o.",
+        "BU03070902"
+      ]
+    },
+    "fewest": {
+      "one_of": [
+        "Elly Takmastraat e.o.",
+        "BU03070900"
+      ]
+    },
+    "most_value": {
+      "value": 99.26,
+      "tolerance": 4.96
+    },
+    "fewest_value": {
+      "value": 20.59,
+      "tolerance": 1.03
+    }
+  },
+  "source": "Recorded 2026-12-09; extremes: near_shop, homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

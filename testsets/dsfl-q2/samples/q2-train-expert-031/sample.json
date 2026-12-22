@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-compare",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "Which has more m2 of vegetated ground per 100 buildings: buurt Het Gein in Amersfoort or buurt Rivierenbuurt-Oost? Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the buurten are named above, \"first\", the number for the first buurt, and \"second\". Vegetated ground is the area of the vegetated terrain parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The same computation for two areas, then a comparison. Likely failures: one area computed and the other guessed, the absolute number compared where a rate is asked.",
+    "expected_variant": 1,
+    "location": "green/panden of buurten BU03070905 and BU03070300",
+    "absence": false
+  }
+}

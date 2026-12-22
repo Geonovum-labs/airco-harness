@@ -1,0 +1,20 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "base",
+    "op-trap",
+    "seen",
+    "sam",
+    "train"
+  ],
+  "input": "How many addresses does the BAG have at Meridiaan 41, 3813AT Amersfoort, counting every house letter and addition, and how many of them have the gebruiksdoel woonfunctie? Count addresses of objects in use. Answer with only a JSON object with the keys \"adressen\" and \"woonfunctie\".",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The house number exists only with letters or additions. The address lookup takes the first one. Likely failures: an answer about one address.",
+    "expected_variant": 1,
+    "location": "BAG: nummeraanduidingen 3813AT 41, buurt BU03070601",
+    "absence": false
+  }
+}

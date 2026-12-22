@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many homes in a building from before 1945 per 1,000 inhabitants does buurt Kruiskamp-Noord in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of homes in a building from before 1945, \"denominator\", the number of inhabitants, and \"ratio\". A home is a unit of the BAG that is used for living and is in use today; the year is the original construction year of the building it is in. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "old_homes and inhabitants of buurt BU03070700",
+    "absence": false
+  }
+}

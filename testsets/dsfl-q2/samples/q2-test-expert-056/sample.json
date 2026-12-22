@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-buurt",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the care facility nearest to Leilat 49, 3829ET Hooglanderveen, measured between the two locations. In which buurt does it lie, and how many buildings per 1,000 inhabitants does that buurt have? Answer with only a JSON object with the keys \"unit\", the identification of the care facility in the BAG, \"buurt\", its name, and \"value\". A building is a building of the BAG that stands today. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps that each depend on the one before: the address, the nearest unit of a kind, the buurt of that unit, a number for that buurt. Likely failures: the buurt of the address used, a unit that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000517017, the nearest unit used as care facility, and panden/inhabitants of its buurt BU03072600",
+    "absence": false
+  }
+}

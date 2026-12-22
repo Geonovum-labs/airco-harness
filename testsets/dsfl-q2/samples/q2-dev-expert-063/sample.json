@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-vs-wijk",
+    "new-both",
+    "mark",
+    "dev"
+  ],
+  "input": "Does the buurt in which Utrechtseweg 302, 3818EV Amersfoort lies have more homes within 150 m of a waste container per 100 homes than the wijk it belongs to as a whole? Answer with only a JSON object with the keys \"buurt\" and \"wijk\", their names, \"buurt_value\", \"wijk_value\" and \"higher\", \"buurt\" or \"wijk\". A home is a unit of the BAG that is used for living and is in use today; a waste container is a container of the BGT of today for waste or a point where waste is collected separately, in or outside the buurt; measure from the location of the home.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps: the address, its buurt, the wijk of that buurt with all its buurten, and the same rate at both levels. Likely failures: the wijk rate taken as the mean of the buurten, the woonplaats taken for the wijk, one level guessed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000569124; near_container/homes of buurt BU03073403 and of its wijk",
+    "absence": false
+  }
+}

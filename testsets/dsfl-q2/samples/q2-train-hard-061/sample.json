@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-from-address",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "In which buurt does Balans 14, 3823GD Amersfoort lie, and how many shops per 100 buildings does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A shop is a unit of the BAG that is in use today as a shop. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000474901; shops/panden of buurt BU03072105",
+    "absence": false
+  }
+}

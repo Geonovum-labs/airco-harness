@@ -1,0 +1,20 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "base",
+    "op-lookup",
+    "seen",
+    "sam",
+    "train"
+  ],
+  "input": "For Zielhorsterweg 61, 3813ZX Amersfoort, give from the BAG: the identificatie of the verblijfsobject and of the pand it lies in, its gebruiksdoel, its oppervlakte in m² and the original construction year of the pand. Answer with only a JSON object with the keys \"in_dataset\", true or false: whether the data covers this address, \"verblijfsobject\", \"pand\", \"gebruiksdoel\", \"oppervlakte\" and \"bouwjaar\". Use null for what the data cannot tell.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "One address, one call. Likely failures: a guess from the street or the neighbourhood, the identificatie of the nummeraanduiding given as that of the verblijfsobject.",
+    "expected_variant": 1,
+    "location": "BAG: verblijfsobject 0307010000555404 in pand 0307100000587705, buurt BU03070905",
+    "absence": false
+  }
+}

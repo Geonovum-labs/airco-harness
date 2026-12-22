@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-compare",
+    "new-operation",
+    "mark",
+    "dev"
+  ],
+  "input": "Take the care facility nearest to Orkaden 64, 3825ZA Amersfoort, measured between the two locations. It lies in another buurt than the address. Which of the two buurten has more m2 of ground covered by buildings per 1,000 inhabitants? Answer with only a JSON object with the keys \"own_buurt\" and \"other_buurt\", their names, \"own_value\", \"other_value\" and \"higher\", \"own\" or \"other\". Take the ground area of each building of the BAG that stands today. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Five steps: the address, its buurt, the nearest unit of a kind, the buurt of that unit, and the same rate for both buurten. Likely failures: the surroundings used instead of the buurten, the wrong unit, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000401349 in buurt BU03072804; the nearest unit used as care facility in buurt BU03072603; footprint/inhabitants of both",
+    "absence": false
+  }
+}

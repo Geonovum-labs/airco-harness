@@ -1,0 +1,20 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "base",
+    "op-lookup",
+    "seen",
+    "anna",
+    "train"
+  ],
+  "input": "What is at Waterdreef 172, 3824HC Amersfoort? What is it used for, and in what year was the building built? Answer with only a JSON object with the keys \"in_dataset\", true or false: whether the data covers this address, \"gebruiksdoel\", the use as the BAG names it, and \"bouwjaar\", the original construction year of the building. Use null for what the data cannot tell.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "One address, one call. Likely failures: a guess from the street or the neighbourhood, the identificatie of the nummeraanduiding given as that of the verblijfsobject.",
+    "expected_variant": 1,
+    "location": "BAG: verblijfsobject 0307010000509637 in pand 0307100000357753, buurt BU03072405",
+    "absence": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "second",
+        "Rivierenbuurt-Oost",
+        "BU03070300",
+        "Rivierenbuurt-Oost (BU03070300)",
+        "buurt Rivierenbuurt-Oost",
+        "buurt Rivierenbuurt-Oost (BU03070300)"
+      ]
+    },
+    "first": {
+      "value": 2900.07,
+      "tolerance": 116.0
+    },
+    "second": {
+      "value": 7446.16,
+      "tolerance": 297.85
+    }
+  },
+  "source": "Recorded 2026-12-09; compare: green, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

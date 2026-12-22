@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-from-address",
+    "seen",
+    "mark",
+    "test"
+  ],
+  "input": "In which buurt does Ganzenstraat 49, 3815JB Amersfoort lie, and how many shops does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A shop is a unit of the BAG that is in use today as a shop.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000494737; shops of buurt BU03071003",
+    "absence": false
+  }
+}

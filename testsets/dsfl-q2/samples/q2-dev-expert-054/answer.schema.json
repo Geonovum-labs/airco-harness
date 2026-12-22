@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "buurt": {},
+    "wijk": {},
+    "buurt_value": {
+      "type": "number"
+    },
+    "wijk_value": {
+      "type": "number"
+    },
+    "higher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "buurt",
+    "wijk",
+    "buurt_value",
+    "wijk_value",
+    "higher"
+  ],
+  "additionalProperties": true
+}

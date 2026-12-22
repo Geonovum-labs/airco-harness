@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-top3",
+    "new-both",
+    "mark",
+    "dev"
+  ],
+  "input": "Name the three buurten of the wijk Nieuwland in Amersfoort with the most homes within 300 m of a school per 100 homes, in order, and give the number for the first. Leave out buurten with fewer than 100 homes. Answer with only a JSON object with the keys \"first\", \"second\" and \"third\", the names of the buurten, and \"first_value\". A home is a unit of the BAG that is used for living and is in use today; a school is a unit in use for education, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The computation for every buurt of a wijk named without a code, and the order of the first three. Likely failures: a few buurten computed, the order by size of the buurt, a buurt of another wijk.",
+    "expected_variant": 1,
+    "location": "near_school/homes of the buurten of wijk WK030724",
+    "absence": false
+  }
+}

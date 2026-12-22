@@ -423,7 +423,43 @@ def test_rule_scores(sample_id, answer, expected):
 
 
 def test_every_sample_has_a_known_good_answer():
-    assert {c[0] for c in CASES if c[2] == full()} == SAMPLES
+    assert {c[0] for c in CASES if c[2] == full()} == SAMPLES - GENERATED
+
+
+# A generated test set has too many samples to write answers by hand. Its expected outcome is the good answer, and the
+# first field moved away from it is a wrong one.
+GENERATED = {sample for sample, target in TARGETS.items() if target.startswith("dsfl-q2/")}
+
+
+def _good(want):
+    if isinstance(want, dict) and "tolerance" in want:
+        return want["value"]
+    if isinstance(want, dict) and "one_of" in want:
+        return _good(want["one_of"][0])
+    if isinstance(want, dict) and "set" in want:
+        return want["set"]
+    return want
+
+
+def _wrong(want):
+    good = _good(want)
+    numbers = [w for w in want["one_of"] if isinstance(w, dict)] if isinstance(want, dict) and "one_of" in want else [want]
+    if numbers and all(isinstance(w, dict) and "tolerance" in w for w in numbers):
+        return max(w["value"] + 10 * w["tolerance"] for w in numbers) + 1
+    if isinstance(good, bool):
+        return not good
+    if isinstance(good, (int, float)):
+        return good + 1
+    return "none of these"
+
+
+@pytest.mark.parametrize("sample_id", sorted(GENERATED))
+def test_a_generated_sample_takes_its_expected_outcome_and_refuses_a_field_moved_away_from_it(sample_id):
+    expected = json.loads((rules.TESTSETS_DIR / TARGETS[sample_id]).read_text(encoding="utf-8"))["expected"]
+    good = {key: _good(want) for key, want in expected.items()}
+    first = next(iter(expected))
+    assert score(sample_id, as_json(good)) == full()
+    assert score(sample_id, as_json(good | {first: _wrong(expected[first])}))["correct"] == 0
 
 
 def test_rules_are_repeatable():

@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-compare",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "Which has more homes within 300 m of a shop per 100 homes: buurt Wintertuinen in Amersfoort or buurt Damespolderbuurt? Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the buurten are named above, \"first\", the number for the first buurt, and \"second\". A home is a unit of the BAG that is used for living and is in use today; a shop is a unit in use as a shop, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The same computation for two areas, then a comparison. Likely failures: one area computed and the other guessed, the absolute number compared where a rate is asked.",
+    "expected_variant": 1,
+    "location": "near_shop/homes of buurten BU03072103 and BU03072902",
+    "absence": false
+  }
+}

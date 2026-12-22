@@ -1,0 +1,27 @@
+{
+  "rule": "fields",
+  "expected": {
+    "most": {
+      "one_of": [
+        "Het Gein",
+        "BU03070905"
+      ]
+    },
+    "fewest": {
+      "one_of": [
+        "Elly Takmastraat e.o.",
+        "BU03070900"
+      ]
+    },
+    "most_value": {
+      "value": 90.93,
+      "tolerance": 4.55
+    },
+    "fewest_value": {
+      "value": 33.92,
+      "tolerance": 1.7
+    }
+  },
+  "source": "Recorded 2026-12-09; extremes: near_school, homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

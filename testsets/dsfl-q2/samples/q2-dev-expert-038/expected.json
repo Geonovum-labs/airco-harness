@@ -1,0 +1,18 @@
+{
+  "rule": "fields",
+  "expected": {
+    "unit": "0307010000448376",
+    "buurt": {
+      "one_of": [
+        "De Verwondering e.o.",
+        "BU03072104"
+      ]
+    },
+    "value": {
+      "value": 4818.13,
+      "tolerance": 240.91
+    }
+  },
+  "source": "Recorded 2026-12-09; nearest_then_buurt: footprint, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many homes per 1,000 inhabitants does buurt Kruidenbuurt in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of homes, \"denominator\", the number of inhabitants, and \"ratio\". A home is a unit of the BAG that is used for living and is in use today. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "homes and inhabitants of buurt BU03072407",
+    "absence": false
+  }
+}

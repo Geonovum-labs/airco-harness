@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "wijkenbuurten",
+    "base",
+    "op-single",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many parking bays does buurt Staatsliedenbuurt-West in Amersfoort have? Answer with only a JSON object with the key \"value\". A parking bay is a road part of the BGT of today that serves as a parking bay.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "One number over an area, counted or summed on the server. Likely failures: a first page, another reading of what counts.",
+    "expected_variant": 1,
+    "location": "parking of buurt BU03071803",
+    "absence": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-compare",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "Which has more m2 of vegetated ground per 100 homes: buurt Heideweg e.o. in Amersfoort or buurt Stadstuin? Answer with only a JSON object with the keys \"higher\", \"first\" or \"second\" as the buurten are named above, \"first\", the number for the first buurt, and \"second\". Vegetated ground is the area of the vegetated terrain parts of the BGT of today at ground level, each counted whole for the buurt it belongs to. A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The same computation for two areas, then a comparison. Likely failures: one area computed and the other guessed, the absolute number compared where a rate is asked.",
+    "expected_variant": 1,
+    "location": "green/homes of buurten BU03072603 and BU03072404",
+    "absence": false
+  }
+}

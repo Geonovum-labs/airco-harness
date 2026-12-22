@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "first": {},
+    "second": {},
+    "third": {},
+    "first_value": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "first",
+    "second",
+    "third",
+    "first_value"
+  ],
+  "additionalProperties": true
+}

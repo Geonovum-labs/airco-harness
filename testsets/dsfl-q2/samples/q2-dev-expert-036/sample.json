@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-compare",
+    "new-operation",
+    "mark",
+    "dev"
+  ],
+  "input": "Take the school nearest to Stephensonstraat 71, 3817JB Amersfoort, measured between the two locations. It lies in another buurt than the address. Which of the two buurten has more m2 of vegetated ground per hectare? Answer with only a JSON object with the keys \"own_buurt\" and \"other_buurt\", their names, \"own_value\", \"other_value\" and \"higher\", \"own\" or \"other\". Vegetated ground is the area of the vegetated terrain parts of the BGT of today at ground level, each counted whole for the buurt it belongs to.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Five steps: the address, its buurt, the nearest unit of a kind, the buurt of that unit, and the same rate for both buurten. Likely failures: the surroundings used instead of the buurten, the wrong unit, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000382286 in buurt BU03071601; the nearest unit used as school in buurt BU03071602; green/hectare of both",
+    "absence": false
+  }
+}

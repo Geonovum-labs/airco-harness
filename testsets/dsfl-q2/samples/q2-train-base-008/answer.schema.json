@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "adressen": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "woonfunctie": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "adressen",
+    "woonfunctie"
+  ],
+  "additionalProperties": true
+}

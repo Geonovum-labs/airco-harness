@@ -1,0 +1,20 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "base",
+    "op-trap",
+    "seen",
+    "sam",
+    "train"
+  ],
+  "input": "For Stadsring 187C, 3817BA Amersfoort, give from the BAG the identificatie of the verblijfsobject, its gebruiksdoel and its oppervlakte in m². Answer with only a JSON object with the keys \"verblijfsobject\", \"gebruiksdoel\" and \"oppervlakte\".",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "The address lookup of the server takes the first address at a house number. Likely failures: the unit of the first letter, with another size.",
+    "expected_variant": 1,
+    "location": "BAG: verblijfsobject 0307010000567633, letter C of 10 addresses at this number",
+    "absence": false
+  }
+}

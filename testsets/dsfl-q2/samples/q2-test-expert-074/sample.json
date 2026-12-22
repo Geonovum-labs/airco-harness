@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-buurt",
+    "new-operation",
+    "mark",
+    "test"
+  ],
+  "input": "Take the sports facility nearest to Wagenmeester 31, 3812BW Amersfoort, measured between the two locations. In which buurt does it lie, and how many m2 of ground covered by buildings does that buurt have? Answer with only a JSON object with the keys \"unit\", the identification of the sports facility in the BAG, \"buurt\", its name, and \"value\". Take the ground area of each building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps that each depend on the one before: the address, the nearest unit of a kind, the buurt of that unit, a number for that buurt. Likely failures: the buurt of the address used, a unit that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000566060, the nearest unit used as sports facility, and footprint of its buurt BU03070301",
+    "absence": false
+  }
+}

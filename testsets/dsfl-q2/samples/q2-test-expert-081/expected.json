@@ -1,0 +1,28 @@
+{
+  "rule": "fields",
+  "expected": {
+    "own_buurt": {
+      "one_of": [
+        "Bekenstein / De Luiaard",
+        "BU03071500"
+      ]
+    },
+    "other_buurt": {
+      "one_of": [
+        "Vermeerkwartier-West",
+        "BU03071502"
+      ]
+    },
+    "own_value": {
+      "value": 1.64,
+      "tolerance": 0.08
+    },
+    "other_value": {
+      "value": 0.38,
+      "tolerance": 0.05
+    },
+    "higher": "own"
+  },
+  "source": "Recorded 2026-12-09; nearest_then_compare: offices, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

@@ -1,0 +1,28 @@
+{
+  "rule": "fields",
+  "expected": {
+    "own_buurt": {
+      "one_of": [
+        "Jericho / Jeruzalem",
+        "BU03070600"
+      ]
+    },
+    "other_buurt": {
+      "one_of": [
+        "Kop van Isselt",
+        "BU03070402"
+      ]
+    },
+    "own_value": {
+      "value": 5356.02,
+      "tolerance": 267.8
+    },
+    "other_value": {
+      "value": 66845.51,
+      "tolerance": 3342.28
+    },
+    "higher": "other"
+  },
+  "source": "Recorded 2026-12-09; nearest_then_compare: road, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

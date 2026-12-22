@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many shops per 1,000 inhabitants does buurt De Horsten in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of shops, \"denominator\", the number of inhabitants, and \"ratio\". A shop is a unit of the BAG that is in use today as a shop. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "shops and inhabitants of buurt BU03071002",
+    "absence": false
+  }
+}

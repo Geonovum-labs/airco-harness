@@ -1,0 +1,18 @@
+{
+  "rule": "fields",
+  "expected": {
+    "unit": "0307010000392629",
+    "buurt": {
+      "one_of": [
+        "Westerstraat e.o.",
+        "BU03071700"
+      ]
+    },
+    "value": {
+      "value": 18097.2,
+      "tolerance": 361.9
+    }
+  },
+  "source": "Recorded 2026-12-09; nearest_then_buurt: footprint in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

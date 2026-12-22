@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-from-address",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "In which buurt does Arabellapad 9, 3816SW Amersfoort lie, and how many homes per 100 buildings does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A home is a unit of the BAG that is used for living and is in use today. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000457042; homes/panden of buurt BU03071300",
+    "absence": false
+  }
+}

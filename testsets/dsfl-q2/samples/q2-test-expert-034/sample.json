@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "expert",
+    "op-from-address",
+    "new-quantity",
+    "mark",
+    "test"
+  ],
+  "input": "In which buurt does Zevenhuizerstraat 66, 3828BE Hoogland lie, and how many homes within 200 m of a care facility per 100 homes does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A home is a unit of the BAG that is used for living and is in use today; a care facility is a unit in use for health care, in or outside the buurt; measure between the two locations.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000470596; near_care/homes of buurt BU03071901",
+    "absence": false
+  }
+}

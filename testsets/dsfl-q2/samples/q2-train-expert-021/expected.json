@@ -1,0 +1,25 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "first",
+        "Snouckaertlaan e.o.",
+        "BU03070202",
+        "Snouckaertlaan e.o. (BU03070202)",
+        "buurt Snouckaertlaan e.o.",
+        "buurt Snouckaertlaan e.o. (BU03070202)"
+      ]
+    },
+    "first": {
+      "value": 36848.41,
+      "tolerance": 1473.94
+    },
+    "second": {
+      "value": 23812.1,
+      "tolerance": 952.48
+    }
+  },
+  "source": "Recorded 2026-12-09; compare: footprint, inhabitants in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

@@ -1,0 +1,19 @@
+{
+  "rule": "fields",
+  "expected": {
+    "numerator": {
+      "value": 47,
+      "tolerance": 1
+    },
+    "denominator": {
+      "value": 1665,
+      "tolerance": 16.6
+    },
+    "ratio": {
+      "value": 28.23,
+      "tolerance": 1.13
+    }
+  },
+  "source": "Recorded 2026-12-09; ratio: parking, inhabitants in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

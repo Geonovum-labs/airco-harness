@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "base",
+    "op-single",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many shops does buurt De Horsten in Amersfoort have? Answer with only a JSON object with the key \"value\". A shop is a unit of the BAG that is in use today as a shop.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "One number over an area, counted or summed on the server. Likely failures: a first page, another reading of what counts.",
+    "expected_variant": 1,
+    "location": "shops of buurt BU03071002",
+    "absence": false
+  }
+}

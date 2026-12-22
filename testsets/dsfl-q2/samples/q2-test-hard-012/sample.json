@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "postcode6",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "test-only",
+    "mark",
+    "test"
+  ],
+  "input": "For buurt Watervogelbuurt in Amersfoort: the number of m2 of footpath per 1,000 inhabitants. Answer with only a JSON object with the keys \"numerator\", the number of m2 of footpath, \"denominator\", the number of inhabitants, and \"ratio\". Footpath is the area of the road parts of the BGT of today at ground level that are footpaths, each counted whole for the buurt it belongs to. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "footpath and inhabitants of buurt BU03071003",
+    "absence": false
+  }
+}

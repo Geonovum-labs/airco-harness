@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "base",
+    "op-single",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many buildings does buurt Zangvogelbuurt in Amersfoort have? Answer with only a JSON object with the key \"value\". A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "One number over an area, counted or summed on the server. Likely failures: a first page, another reading of what counts.",
+    "expected_variant": 1,
+    "location": "panden of buurt BU03071001",
+    "absence": false
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-two-address",
+    "new-both",
+    "mark",
+    "test"
+  ],
+  "input": "Take the buurt in which Fluitekamp 23, 3828WC Hoogland lies and the buurt in which Albert Cuijpstraat 12, 3817RC Amersfoort lies. Which of the two buurten has more buildings that the BGT does not have per 100 buildings? Answer with only a JSON object with the keys \"higher\", the name of that buurt, \"first\", the number for the buurt of the first address, and \"second\". Count the buildings of the BAG that stand today to which no building of the BGT of today refers. A building is a building of the BAG that stands today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two addresses, each to its buurt, the same computation for both buurten, then a comparison. Likely failures: the surroundings of the addresses used instead of their buurten, one buurt computed.",
+    "expected_variant": 1,
+    "location": "verblijfsobjecten 0307010000428905 and 0307010000500893; missing/panden of buurten BU03071902 and BU03071502",
+    "absence": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "first",
+        "Calveen",
+        "BU03072201",
+        "Calveen (BU03072201)",
+        "buurt Calveen",
+        "buurt Calveen (BU03072201)"
+      ]
+    },
+    "first": {
+      "value": 3.68,
+      "tolerance": 0.15
+    },
+    "second": {
+      "one_of": [
+        {
+          "value": 1.25,
+          "tolerance": 0.05
+        },
+        {
+          "value": 1.87,
+          "tolerance": 0.07
+        }
+      ]
+    }
+  },
+  "source": "Recorded 2026-12-09; compare: mismatch, panden in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers. Since version 0.9 the numbers of the ground area in the BAG (grondoppervlakte) count too; see the README.",
+  "answer_schema": "answer.schema.json"
+}

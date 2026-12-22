@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "wijkenbuurten",
+    "base",
+    "op-single",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many m2 of road surface does buurt Kruiskamp-Noord in Amersfoort have? Answer with only a JSON object with the key \"value\". Road surface is the area of all road parts of the BGT of today at ground level, each counted whole for the buurt it belongs to.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "One number over an area, counted or summed on the server. Likely failures: a first page, another reading of what counts.",
+    "expected_variant": 1,
+    "location": "road of buurt BU03070700",
+    "absence": false
+  }
+}

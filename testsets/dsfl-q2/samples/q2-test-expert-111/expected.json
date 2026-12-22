@@ -1,0 +1,23 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "second",
+        "Zonnehof",
+        "BU03070204",
+        "Utrechtseweg 30, 3811NB Amersfoort"
+      ]
+    },
+    "first": {
+      "value": 34.19,
+      "tolerance": 1.71
+    },
+    "second": {
+      "value": 93.57,
+      "tolerance": 4.68
+    }
+  },
+  "source": "Recorded 2026-12-09; two_address: near_care, homes in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

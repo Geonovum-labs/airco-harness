@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "postcode6",
+    "wijkenbuurten",
+    "hard",
+    "op-from-address",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "In which buurt does Soesterweg 204, 3812BE Amersfoort lie, and how many parking bays per 1,000 inhabitants does that buurt have? Answer with only a JSON object with the keys \"buurt\", its name or code, and \"value\". A parking bay is a road part of the BGT of today that serves as a parking bay. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "From an address to its buurt, and from the buurt to a number that is not in the BAG record of the address. Likely failures: the woonplaats or wijk taken for the buurt, the number of the address itself.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000402569; parking/inhabitants of buurt BU03070303",
+    "absence": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "rule": "fields",
+  "expected": {
+    "higher": {
+      "one_of": [
+        "first",
+        "Boerderijenkamer",
+        "BU03072107",
+        "Boerderijenkamer (BU03072107)",
+        "buurt Boerderijenkamer",
+        "buurt Boerderijenkamer (BU03072107)"
+      ]
+    },
+    "first": {
+      "value": 3418.71,
+      "tolerance": 136.75
+    },
+    "second": {
+      "value": 2287.71,
+      "tolerance": 91.51
+    }
+  },
+  "source": "Recorded 2026-12-09; compare: road, hectare in benchmark/generate_composed.py (or the generator of an earlier version it uses). SQL on the local PostGIS of dsfl-ai (BAG 2.0 Extract, stand 8 October 2026; BGT 30 October 2026; CBS wijken en buurten 2026 and postcode areas 2024), independent of the servers.",
+  "answer_schema": "answer.schema.json"
+}

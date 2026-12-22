@@ -1,0 +1,22 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "postcode6",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many m2 of ground covered by buildings per 1,000 inhabitants does buurt Hoefkwartier in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of m2 of ground covered by buildings, \"denominator\", the number of inhabitants, and \"ratio\". Take the ground area of each building of the BAG that stands today. Inhabitants are those of the CBS postcode areas of the buurt added up; a missing number counts as 0.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "footprint and inhabitants of buurt BU03072500",
+    "absence": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bgt",
+    "wijkenbuurten",
+    "expert",
+    "op-nearest-then-buurt",
+    "new-operation",
+    "mark",
+    "dev"
+  ],
+  "input": "Take the care facility nearest to Het Langhuis 67, 3823JM Amersfoort, measured between the two locations. In which buurt does it lie, and how many parking bays does that buurt have? Answer with only a JSON object with the keys \"unit\", the identification of the care facility in the BAG, \"buurt\", its name, and \"value\". A parking bay is a road part of the BGT of today that serves as a parking bay.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Four steps that each depend on the one before: the address, the nearest unit of a kind, the buurt of that unit, a number for that buurt. Likely failures: the buurt of the address used, a unit that is not the nearest.",
+    "expected_variant": 1,
+    "location": "verblijfsobject 0307010000485534, the nearest unit used as care facility, and parking of its buurt BU03072105",
+    "absence": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "task": "query",
+  "standard": "dsfl",
+  "tags": [
+    "bag",
+    "wijkenbuurten",
+    "hard",
+    "op-ratio",
+    "seen",
+    "mark",
+    "train"
+  ],
+  "input": "How many homes per hectare does buurt Paddenstoelenbuurt in Amersfoort have? Answer with only a JSON object with the keys \"numerator\", the number of homes, \"denominator\", the number of hectares of the buurt, and \"ratio\". A home is a unit of the BAG that is used for living and is in use today.",
+  "metadata": {
+    "status": "draft",
+    "hypothesis": "Two numbers from different collections or registrations over the same area, and a division. Likely failures: one of the two guessed, units mixed up, the factor forgotten.",
+    "expected_variant": 1,
+    "location": "homes and hectare of buurt BU03072101",
+    "absence": false
+  }
+}
