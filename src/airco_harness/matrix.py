@@ -58,7 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--agents",
         default="model",
-        help="comma-separated agents: model (the model alone), inspect (Inspect's react agent with web search and fetch), claude-code (Claude Code in a Docker sandbox)",
+        help="comma-separated agents: model (the model alone), inspect (Inspect's react agent with web search and fetch), claude-code (Claude Code in a Docker sandbox), mini-swe-agent (mini-swe-agent, a shell alone, in a Docker sandbox)",
     )
     parser.add_argument(
         "--name",
@@ -103,6 +103,9 @@ def main() -> None:
         build_parser().error(f"unknown agents {', '.join(unknown)}; choose from {', '.join(get_args(AgentName))}")
     ids = args.ids.split(",") if args.ids else None
     tags = args.tags.split(",") if args.tags else None
+    if "mini-swe-agent" in agents and (dataset.asks_for_map(args.testset) or dataset.asks_for_series(args.testset)):
+        agents = [a for a in agents if a != "mini-swe-agent"]
+        print(f"mini-swe-agent has no tool to show a map or plot a series, which test set {args.testset} asks for; skipped")
 
     n_samples = {v: len(samples(args.testset, v, ids=ids, tags=tags)) for v in variants}
     pairs = [(a, m) for a in agents for m in models if a != "claude-code" or m.startswith(CLAUDE_CODE_PROVIDERS)]

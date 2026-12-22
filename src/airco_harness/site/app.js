@@ -165,7 +165,7 @@ function sortedModels(runs) {
   return [...new Set(runs.map(r => r.model))].sort(byModel);
 }
 function sortedAgents(runs) {
-  const order = ["model", "inspect", "claude-code"];
+  const order = ["model", "inspect", "claude-code", "mini-swe-agent"];
   return [...new Set(runs.map(r => r.agent))].sort((a, b) => (order.indexOf(a) + 99 * (order.indexOf(a) < 0)) - (order.indexOf(b) + 99 * (order.indexOf(b) < 0)) || a.localeCompare(b));
 }
 /** The question the agent got, as the reader should see it first: large for one sample, a list to choose from for several. */
