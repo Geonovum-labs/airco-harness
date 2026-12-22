@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import re
 import urllib.parse
+from collections import Counter
 
 import httpx
 from inspect_ai.tool import MCPServer, Tool, ToolDef, ToolError, ToolSource, tool
@@ -163,14 +164,36 @@ class ProviderNamedTools(ToolSource):
 
     Anthropic, OpenAI and Mistral take letters, digits, _ and - in a tool name; an
     MCP server may use more, such as groundwater-monitoring.tubes.search, which
-    becomes groundwater-monitoring_tubes_search. The server still gets its own name.
+    becomes groundwater-monitoring_tubes_search. A name in `shared`, which another
+    server of the same run also uses, gets `prefix` in front. The server still gets
+    its own name.
     """
 
-    def __init__(self, server: MCPServer) -> None:
+    def __init__(self, server: MCPServer, prefix: str = "", shared: frozenset[str] = frozenset()) -> None:
         self.server = server
+        self.prefix = prefix
+        self.shared = shared
 
     async def tools(self) -> list[Tool]:
-        return [ToolDef(t, name=re.sub(r"[^A-Za-z0-9_-]", "_", ToolDef(t).name)).as_tool() for t in await self.server.tools()]
+        named = []
+        for t in await self.server.tools():
+            name = re.sub(r"[^A-Za-z0-9_-]", "_", ToolDef(t).name)
+            named.append(ToolDef(t, name=self.prefix + name if name in self.shared else name).as_tool())
+        return named
+
+
+async def provider_named_tools(servers: list[tuple[str, MCPServer]]) -> list[ProviderNamedTools]:
+    """The tools of the servers of one run, each server under its name.
+
+    A model API refuses two tools of the same name. The ldproxy servers each have
+    collection_query and collection_describe, so when a run joins bgt and
+    wijkenbuurten, those become bgt_collection_query and wijkenbuurten_collection_query.
+    A name that only one server uses stays as it is.
+    """
+    plain = [await ProviderNamedTools(server).tools() for _, server in servers]
+    counts = Counter(ToolDef(t).name for tools in plain for t in tools)
+    shared = frozenset(name for name, count in counts.items() if count > 1)
+    return [ProviderNamedTools(server, f"{name}_", shared) for name, server in servers]
 
 
 @tool(name="plot_series")
