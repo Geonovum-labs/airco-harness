@@ -36,7 +36,7 @@ from . import dataset, mcpwire, pinned
 from .mcpwire import McpRecorder
 from .models import register_costs
 from .scorers import quality, source
-from .tools import ProviderNamedTools, fetch, plot_series, show_on_map
+from .tools import fetch, plot_series, provider_named_tools, show_on_map
 
 
 @dataclass(frozen=True)
@@ -459,7 +459,7 @@ def _with_mcp(tools: list[Tool], mcp: tuple[McpServer, ...]) -> Agent:
                 sessions = [c._session for c in connected]
                 record_mcp_servers(mcp, [s.server_info for s in sessions])
                 prompt = AgentPrompt(instructions=server_instructions([(s.server_info.name, s.instructions) for s in sessions]))
-                sources = [ProviderNamedTools(c) for c in connected]
+                sources = await provider_named_tools([(server.name, c) for server, c in zip(mcp, connected)])
                 every = [*tools, *sources]
                 first = react(prompt=prompt, tools=every, submit=AgentSubmit(answer_only=True))
                 return await _answer(state, first, react(prompt=None, tools=[], submit=AgentSubmit(answer_only=True)))

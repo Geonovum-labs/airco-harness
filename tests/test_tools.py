@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 from inspect_ai import eval
 from inspect_ai.model import ModelOutput, get_model
-from inspect_ai.tool import ToolError
+from inspect_ai.tool import ToolDef, ToolError
 
 from airco_harness import tools
 from airco_harness.tasks import airco
@@ -216,3 +216,37 @@ def test_plot_series_validates_and_agent_scores_the_call_not_the_answer(tmp_path
     [sample] = log.samples
     assert sample.scores["quality"].value == {"correct": 1, "complete": 1.0, "invented": 0, "parseable": 1}
     assert dataset.asks_for_series("dsfl") and not dataset.asks_for_series("imgeo")
+
+
+class FakeServer:
+    """An MCP server that only lists tools, under the names it gives them."""
+
+    def __init__(self, *names: str) -> None:
+        self.names = names
+
+    async def tools(self):
+        return [ToolDef(self._call(), name=name, description=f"The tool {name}.").as_tool() for name in self.names]
+
+    @staticmethod
+    def _call():
+        # A function of its own per tool: a tool's name is registered on its function.
+        async def call() -> str:
+            return ""
+
+        return call
+
+
+def test_tools_two_joined_servers_share_get_the_server_name_in_front():
+    bgt = FakeServer("collection_query", "query_wat-ligt-hier")
+    wijkenbuurten = FakeServer("collection_query")
+    groundwater = FakeServer("groundwater-monitoring.tubes.search")
+
+    async def names():
+        sources = await tools.provider_named_tools([("bgt", bgt), ("wijkenbuurten", wijkenbuurten), ("groundwater", groundwater)])
+        return [[ToolDef(t).name for t in await source.tools()] for source in sources]
+
+    assert asyncio.run(names()) == [
+        ["bgt_collection_query", "query_wat-ligt-hier"],
+        ["wijkenbuurten_collection_query"],
+        ["groundwater-monitoring_tubes_search"],
+    ]
