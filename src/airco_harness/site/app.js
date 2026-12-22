@@ -186,6 +186,9 @@ function testsetLabel(m) {
 
 // ---------- overview ----------
 
+/** The samples of a measurement for the list of measurements: each one by name, or for a long list the first and the last. */
+const samplesText = samples => samples.length > 12 ? `${samples.length} samples, ${samples[0]} to ${samples.at(-1)}` : samples.join(", ");
+
 function overview() {
   if (!data.measurements.length) return [h("h1", {text: "Measurements"}), h("p", {class: "empty", text: "No measurements yet."})];
   const p = params();
@@ -236,7 +239,7 @@ function overview() {
     ms.map(m => h("tr", {},
       h("td", {class: "nowrap"}, h("a", {href: `${m.name}/report.html`, text: when(m.name)}), h("div", {class: "muted", style: "font-size:0.78rem", text: m.name}),
         m.imported?.length ? h("span", {class: "tag", text: "imported"}) : null),
-      h("td", {}, h("div", {class: "nowrap", text: testsetLabel(m)}), h("div", {class: "muted", style: "font-size:0.85rem", text: m.samples.join(", ")})),
+      h("td", {}, h("div", {class: "nowrap", text: testsetLabel(m)}), h("div", {class: "muted", style: "font-size:0.85rem", text: samplesText(m.samples)})),
       h("td", {class: "nowrap"}, m.agents.map(a => h("div", {text: a}))),
       h("td", {}, m.models.map(x => h("span", {class: "chip", text: x}))),
       h("td", {class: "num", text: String(m.runs)}),
